@@ -12,3 +12,5 @@ __pycache__/
 .venv/
 public/data/
 dev-dist/
+playwright-report/
+test-results/

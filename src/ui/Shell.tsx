@@ -13,7 +13,6 @@ export function SearchBar() {
         type="button"
         onClick={() => dispatch({ type: "tab", tab: "search" })}
         className="glass pointer-events-auto flex h-12 w-full items-center gap-2 rounded-2xl px-4 text-left text-[17px] text-ink-2"
-        aria-label="Cerca binari, servizi, ingressi"
       >
         <IconSearch />
         <span>Cerca binario, bagni, bar…</span>

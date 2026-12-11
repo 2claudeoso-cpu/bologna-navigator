@@ -128,8 +128,12 @@ export function AppProvider({ data, blockedAssets, children }: { data: AppData; 
   const [graph, setGraph] = useState<Graph | null>(null);
 
   // il grafo serve solo per i percorsi e per scegliere punti sulla mappa: caricato in background
+  // (2,2 MB + validazione): rimandato a quando il browser è libero, per non rallentare la prima mappa
   useEffect(() => {
-    loadGraph().then(setGraph, (e) => console.error("grafo non caricato", e));
+    const go = () => loadGraph().then(setGraph, (e) => console.error("grafo non caricato", e));
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) ric(go, { timeout: 3000 });
+    else setTimeout(go, 1500);
   }, []);
 
   const router = useMemo(() => (graph ? new Router(graph) : null), [graph]);

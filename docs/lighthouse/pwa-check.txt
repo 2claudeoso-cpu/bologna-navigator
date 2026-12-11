@@ -1,0 +1,12 @@
+﻿✓ manifest presente
+✓ manifest senza errori
+✓ nome e short_name
+✓ display standalone
+✓ icona ≥ 512 px
+✓ icona maskable
+✓ service worker che controlla la pagina
+✓ nessun errore di installabilità
+✓ apple-touch-icon
+✓ schermate di avvio iOS: 8
+✓ viewport-fit=cover
+✓ si apre offline

@@ -95,8 +95,9 @@ body,
   height: 26px;
   padding: 0 4px;
   border-radius: 5px;
-  background: var(--fs-blue);
-  color: var(--fs-blue-ink);
+  /* blu scuro anche in tema scuro: contrasto del numero bianco ≥ 7:1 */
+  background: #0b4ea2;
+  color: #fff;
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -226,6 +227,9 @@ body,
 .maplibregl-ctrl-attrib {
   font-family: var(--font-sans);
   font-size: 11px;
+}
+.maplibregl-ctrl-attrib a {
+  text-decoration: underline;
 }
 .maplibregl-ctrl-bottom-left,
 .maplibregl-ctrl-bottom-right {

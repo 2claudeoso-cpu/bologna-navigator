@@ -37,6 +37,12 @@ export async function loadAppData(): Promise<AppData> {
 
 let graphPromise: Promise<Graph> | null = null;
 export function loadGraph(): Promise<Graph> {
-  graphPromise ??= getJson("graph.json").then((g) => Graph.parse(g));
+  // Il grafo (8.700 archi) è già validato da `npm run validate-data` a ogni build dei dati:
+  // nell'app controllo solo la struttura, per non bloccare il telefono con la validazione completa.
+  graphPromise ??= getJson("graph.json").then((g) => {
+    const x = g as Graph;
+    if (!Array.isArray(x?.nodes) || !Array.isArray(x?.edges) || !x.levels) throw new Error("graph.json non valido");
+    return x;
+  });
   return graphPromise;
 }

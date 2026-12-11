@@ -3,7 +3,7 @@
 Requisito: l'app deve essere pubblicata su un indirizzo **HTTPS** (GitHub Pages o Vercel, Fase 8). Il service worker, la bussola e i sensori di movimento non funzionano su `http://`.
 
 1. Apri l'indirizzo dell'app in **Safari**. Le altre app di navigazione su iOS non installano le PWA allo stesso modo.
-2. Aspetta che la mappa sia caricata. Poi vai in **Preferiti → Uso offline** e tocca **«Scarica per l'offline»**. Lo stato deve indicare 8/8 file.
+2. Aspetta che la mappa sia caricata. Poi vai in **Preferiti → Uso offline** e tocca **«Scarica per l'offline»**. Lo stato deve indicare 9/9 file.
 3. Tocca il pulsante **Condividi** (il quadrato con la freccia) → **«Aggiungi alla schermata Home»** → **Aggiungi**.
 4. Apri l'app dall'icona nella schermata Home: si apre a tutto schermo, con la sua schermata di avvio.
 5. Prova in **modalità aereo**: mappa, ricerca e percorsi devono funzionare.

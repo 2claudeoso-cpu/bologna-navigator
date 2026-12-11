@@ -12,6 +12,7 @@
     "route-demo": "tsx scripts/ts/route-demo.ts",
     "merge-overrides": "tsx scripts/ts/merge-overrides.ts",
     "test": "vitest run",
+    "e2e": "playwright test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
+    "lighthouse": "^13.8.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
