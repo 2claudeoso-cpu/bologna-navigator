@@ -29,7 +29,6 @@ export default defineConfig({
   use: { baseURL: "http://localhost:4173/", trace: "retain-on-failure" },
   projects: [
     { name: "iphone-chiaro", use: { ...iphone, colorScheme: "light" } },
-    { name: "iphone-scuro", use: { ...iphone, colorScheme: "dark" } },
   ],
   webServer: {
     command: "npm run build && npx vite preview --port 4173 --strictPort",

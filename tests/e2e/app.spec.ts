@@ -131,7 +131,7 @@ test("offline: dopo la prima visita app, mappa, ricerca e percorsi funzionano se
   await expect(sec).toContainText("cambi di piano");
   await tab(page, "Preferiti").click();
   await expect(page.getByTestId("offline-card")).toContainText("Senza rete");
-  await expect(page.getByTestId("offline-card")).toContainText("9/9 file");
+  await expect(page.getByTestId("offline-card")).toContainText("10/10 file");
   await shot(page, "13-offline");
   await context.setOffline(false);
 });
