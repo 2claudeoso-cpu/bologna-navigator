@@ -1,0 +1,287 @@
+﻿fetched: {"endpoint": "https://overpass.kumi.systems/api/interpreter", "bbox": "44.5020,11.3330,44.5100,11.3520", "utc": "2026-12-11T10:29:33.864233+00:00"}
+osm3s timestamp: 2026-07-28T02:16:18Z
+
+## railway=station / public_transport=station (5)
+  n12294207487 @44.507188,11.342818 name=Bologna Centrale railway=station public_transport=station wheelchair=yes
+  n12294207488 @44.505878,11.343343 name=Bologna Centrale railway=station public_transport=station wheelchair=yes
+  n13980802947 @44.507242,11.342917 name=Bologna Centrale Alta Velocit� railway=station public_transport=station wheelchair=yes
+  w447910981 @44.507249,11.342907 name=Bologna Centrale Alta Velocit� layer=0 public_transport=station wheelchair=yes
+  r19201185 @44.504127,11.346364 name=Autostazione di Bologna public_transport=station amenity=bus_station wheelchair=yes
+
+## platform treni (railway=platform o public_transport=platform+train) (26)
+  w447736881 @44.505291,11.346964 name=Piazzale Est railway=platform public_transport=platform
+  w1410163355 @44.507114,11.346125 name=Giacomo Matteotti-Stazione AV railway=platform highway=platform public_transport=platform
+  w1443718367 @44.501945,11.340963 name=Mille railway=platform public_transport=platform
+  w1446338795 @44.509719,11.346912 name=Piazza dell'Unit� railway=platform highway=platform public_transport=platform
+  w1446499948 @44.504347,11.345290 name=Stazione Centrale railway=platform highway=platform public_transport=platform
+  w448003989 @44.505063,11.348988 ref=1/2 Est railway=platform public_transport=platform
+  w448003996 @44.505149,11.348000 ref=3/4 Est railway=platform public_transport=platform
+  w1209349791 @44.511481,11.336117 ref=4 railway=platform public_transport=platform
+  w447910982 @44.507097,11.342063 ref=16;17 level=-4 layer=-4 railway=platform public_transport=platform
+  w1233912859 @44.507230,11.342100 ref=18;19 level=-4 layer=-4 railway=platform public_transport=platform
+  w448003995 @44.506082,11.342621 ref=1 level=0 railway=platform public_transport=platform
+  w1173387758 @44.506453,11.339767 ref=1 Ovest level=0 railway=platform public_transport=platform
+  w447736892 @44.506769,11.342283 ref=10 level=0 railway=platform public_transport=platform
+  w1173688418 @44.506709,11.342854 ref=11 level=0 railway=platform public_transport=platform
+  w448003998 @44.506258,11.340414 ref=2 Ovest level=0 railway=platform public_transport=platform
+  w1173646865 @44.506306,11.342282 ref=3 level=0 railway=platform public_transport=platform
+  w1173688405 @44.506298,11.339933 ref=3 Ovest level=0 railway=platform public_transport=platform
+  w447736890 @44.506304,11.342553 ref=4 level=0 railway=platform public_transport=platform
+  w1173688404 @44.506225,11.339707 ref=4 Ovest level=0 railway=platform public_transport=platform
+  w448004001 @44.506177,11.339802 ref=5 Ovest level=0 railway=platform public_transport=platform
+  w447736885 @44.506535,11.341891 ref=6 level=0 railway=platform public_transport=platform
+  w448003993 @44.506110,11.339544 ref=6/7 Ovest level=0 railway=platform public_transport=platform
+  w1173646866 @44.506523,11.342219 ref=7 level=0 railway=platform public_transport=platform
+  w447736887 @44.506669,11.341991 ref=8 level=0 railway=platform public_transport=platform
+  w1173646867 @44.506667,11.342219 ref=9 level=0 railway=platform public_transport=platform
+  w1233796555 @44.507186,11.342780 level=1 railway=platform public_transport=platform
+
+## railway=stop (25)
+  n8926017597 @44.507183,11.342862 name=Bologna Centrale railway=stop public_transport=stop_position
+  n4449687701 @44.506941,11.342878 name=Bologna Centrale Alta Velocit� ref=16 railway=stop public_transport=stop_position wheelchair=yes
+  n4449687702 @44.507032,11.342902 name=Bologna Centrale Alta Velocit� ref=17 railway=stop public_transport=stop_position wheelchair=yes
+  n4449687703 @44.507070,11.342912 name=Bologna Centrale Alta Velocit� ref=18 railway=stop public_transport=stop_position wheelchair=yes
+  n4449687704 @44.507156,11.342942 name=Bologna Centrale Alta Velocit� ref=19 railway=stop public_transport=stop_position wheelchair=yes
+  n1460493942 @44.505389,11.347646 name=Bologna Centrale local_ref=1 Est level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009859 @44.505182,11.347594 name=Bologna Centrale local_ref=4 Est level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009860 @44.505244,11.347612 name=Bologna Centrale local_ref=3 Est level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009861 @44.505283,11.347626 name=Bologna Centrale local_ref=2 Est level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n3819923956 @44.506055,11.343345 name=Bologna Centrale ref=1 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009866 @44.506326,11.340498 name=Bologna Centrale ref=1 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009868 @44.506580,11.343500 name=Bologna Centrale ref=10 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009869 @44.506688,11.343532 name=Bologna Centrale ref=11 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009865 @44.506289,11.340489 name=Bologna Centrale ref=2 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n3819925257 @44.506127,11.343365 name=Bologna Centrale ref=3 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009864 @44.506180,11.340463 name=Bologna Centrale ref=3 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n1882504762 @44.506229,11.343397 name=Bologna Centrale ref=4 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009863 @44.506143,11.340447 name=Bologna Centrale ref=4 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n1460463247 @44.506042,11.340427 name=Bologna Centrale ref=5 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n1882504763 @44.506298,11.343417 name=Bologna Centrale ref=6 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n254626453 @44.506004,11.340417 name=Bologna Centrale ref=6 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n2939924092 @44.506401,11.343447 name=Bologna Centrale ref=7 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009862 @44.505933,11.340393 name=Bologna Centrale ref=7 Ovest level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n2939924093 @44.506438,11.343459 name=Bologna Centrale ref=8 level=0 railway=stop public_transport=stop_position wheelchair=yes
+  n4448009867 @44.506544,11.343489 name=Bologna Centrale ref=9 level=0 railway=stop public_transport=stop_position wheelchair=yes
+
+## elevator (15)
+  n4449687959 @44.506740,11.345557 level=-1;-2 highway=elevator
+  n4449736608 @44.506978,11.342890 level=-3;-4 indoor=yes highway=elevator
+  n4449736613 @44.506996,11.342895 level=-3;-4 indoor=yes highway=elevator
+  n4449736624 @44.507102,11.342921 level=-3;-4 indoor=yes highway=elevator
+  n4449736628 @44.507125,11.342928 level=-3;-4 indoor=yes highway=elevator
+  n11450611594 @44.507391,11.340893 level=-3;-4 indoor=yes highway=elevator
+  n11450611612 @44.507259,11.340857 level=-3;-4 indoor=yes highway=elevator
+  n4450635716 @44.506220,11.343063 level=0;-1 highway=elevator wheelchair=yes
+  n4450635725 @44.506390,11.343108 level=0;-1 highway=elevator
+  n11446895675 @44.505903,11.343173 level=0;-1 highway=elevator
+  n11449682548 @44.507103,11.343303 level=0;-1 indoor=yes highway=elevator
+  n11450611375 @44.506531,11.343144 level=0;-1 highway=elevator
+  n11450611388 @44.506672,11.343181 level=0;-1 highway=elevator
+  n4449722085 @44.507240,11.342735 level=0;-2;-3 indoor=yes highway=elevator
+  n4449722086 @44.507262,11.342740 level=0;-2;-3 indoor=yes highway=elevator
+
+## conveying (scale mobili / tappeti) (43)
+  w447917335 @44.506854,11.343263 level=-1;-2 indoor=yes highway=steps conveying=forward incline=down
+  w448004037 @44.507108,11.341987 level=-1;-2 indoor=yes highway=steps conveying=forward incline=up
+  w448004068 @44.507061,11.342314 level=-1;-2 indoor=yes highway=steps conveying=forward incline=down
+  w447915589 @44.507019,11.341957 level=-2;-3 indoor=yes highway=steps conveying=forward incline=up
+  w447915593 @44.507033,11.341960 level=-2;-3 indoor=yes highway=steps conveying=forward incline=down
+  w447915600 @44.507108,11.343856 level=-2;-3 indoor=yes highway=steps conveying=backward incline=up
+  w447915602 @44.507085,11.343850 level=-2;-3 indoor=yes highway=steps conveying=forward incline=down
+  w447917334 @44.506768,11.343775 level=-2;-3 indoor=yes highway=steps conveying=forward incline=up
+  w447917351 @44.506790,11.343785 level=-2;-3 indoor=yes highway=steps conveying=forward incline=down
+  w1337476618 @44.507334,11.342026 level=-2;-3 indoor=yes highway=steps conveying=forward incline=down
+  w1337476619 @44.507357,11.342032 level=-2;-3 indoor=yes highway=steps conveying=backward incline=up
+  w447917332 @44.506982,11.343829 level=-3;-4 indoor=yes highway=steps conveying=forward incline=up
+  w447917333 @44.506931,11.343384 level=-3;-4 indoor=yes highway=steps conveying=forward incline=down
+  w447917338 @44.506876,11.343811 level=-3;-4 indoor=yes highway=steps conveying=forward incline=up
+  w447917339 @44.507005,11.343837 level=-3;-4 indoor=yes highway=steps conveying=forward incline=up
+  w447917341 @44.507061,11.343411 level=-3;-4 indoor=yes highway=steps conveying=forward incline=down
+  w447917344 @44.507039,11.343403 level=-3;-4 indoor=yes highway=steps conveying=forward incline=down
+  w447917345 @44.506910,11.343378 level=-3;-4 indoor=yes highway=steps conveying=forward incline=down
+  w447917346 @44.506854,11.343803 level=-3;-4 indoor=yes highway=steps conveying=forward incline=up
+  w1233912864 @44.507484,11.340294 level=-4;-3 highway=steps conveying=forward incline=up
+  w1233912865 @44.507461,11.340288 level=-4;-3 highway=steps conveying=forward incline=up
+  w1233912868 @44.507352,11.340258 level=-4;-3 highway=steps conveying=forward incline=up
+  w1233912869 @44.507329,11.340252 level=-4;-3 highway=steps conveying=forward incline=up
+  w1233912871 @44.507327,11.341460 level=-4;-3 highway=steps conveying=backward incline=down
+  w1233912872 @44.507305,11.341454 level=-4;-3 highway=steps conveying=backward incline=down
+  w1233912874 @44.507195,11.341423 level=-4;-3 highway=steps conveying=backward incline=down
+  w1233912875 @44.507173,11.341417 level=-4;-3 highway=steps conveying=backward incline=down
+  w447915598 @44.507292,11.342329 level=0;-1 highway=steps conveying=forward incline=up
+  w447915599 @44.507315,11.342334 level=0;-1 highway=steps conveying=forward incline=down
+  w448004053 @44.505761,11.341811 level=0;-1 highway=steps conveying=forward incline=up
+  w448004075 @44.506533,11.341982 level=0;-1 highway=steps conveying=forward incline=down
+  w448004078 @44.505748,11.341808 level=0;-1 highway=steps conveying=forward incline=down
+  w448004097 @44.506545,11.341985 level=0;-1 highway=steps conveying=forward incline=up
+  w1173688371 @44.506685,11.342021 level=0;-1 highway=steps conveying=forward incline=up
+  w1173688372 @44.506672,11.342018 level=0;-1 highway=steps conveying=forward incline=down
+  w1173688377 @44.506825,11.342056 level=0;-1 highway=steps conveying=forward incline=up
+  w1173688378 @44.506814,11.342054 level=0;-1 highway=steps conveying=forward incline=down
+  w1173688383 @44.506376,11.341942 level=0;-1 highway=steps conveying=forward incline=up
+  w1173688384 @44.506363,11.341938 level=0;-1 highway=steps conveying=forward incline=down
+  w447915597 @44.507288,11.342358 level=0;-2 indoor=yes highway=steps conveying=backward incline=down
+  w447915603 @44.507311,11.342364 level=0;-2 indoor=yes highway=steps conveying=backward incline=down
+  w1233796551 @44.507159,11.343503 level=0;-2 indoor=yes highway=steps conveying=backward incline=down
+  w1233796552 @44.507136,11.343495 level=0;-2 indoor=yes highway=steps conveying=backward incline=down
+
+## entrance / subway_entrance / train_station_entrance (28)
+  n1618801934 @44.507629,11.349949 entrance=yes
+  n1618801980 @44.507833,11.347403 entrance=yes
+  n1618801984 @44.507867,11.348164 entrance=yes
+  n1618801992 @44.507961,11.347437 entrance=yes
+  n1628372535 @44.505642,11.342626 entrance=yes
+  n1704603614 @44.503357,11.335290 entrance=main
+  n4446681623 @44.503715,11.348760 name=Parcheggio del Centro amenity=parking_entrance entrance=service
+  n4448014950 @44.504234,11.346190 entrance=yes
+  n4450636010 @44.505172,11.346537 entrance=main
+  n9033333059 @44.504095,11.342250 entrance=main
+  n10879545195 @44.503785,11.345828 entrance=secondary
+  n10911979031 @44.502794,11.334974 entrance=yes
+  n10911979120 @44.502896,11.335273 entrance=yes
+  n11592226325 @44.503364,11.345255 entrance=main door=yes
+  n11592226336 @44.503647,11.345980 entrance=secondary
+  n12480846498 @44.506880,11.350443 entrance=yes
+  n12887535911 @44.503655,11.345795 entrance=secondary
+  n13395452232 @44.508019,11.346097 entrance=main
+  n13517050494 @44.508443,11.340272 entrance=main
+  n13524387598 @44.504012,11.343322 entrance=main
+  n13524391729 @44.502492,11.342362 entrance=main
+  n1628372693 @44.505794,11.343326 level=0 wheelchair=yes entrance=main door=yes
+  n4447991418 @44.504141,11.346665 level=0 entrance=yes
+  n4449684604 @44.507366,11.342625 level=0 entrance=yes door=yes
+  n4449688292 @44.507278,11.343277 level=0 entrance=yes door=yes
+  n11401804434 @44.505522,11.341519 level=0 wheelchair=yes entrance=yes door=yes
+  n11449269326 @44.507334,11.342901 level=0 entrance=yes door=yes
+  n11449682520 @44.505530,11.341456 level=0 entrance=yes door=yes
+
+## indoor=room/area con nome (30)
+  w447736856 @44.503963,11.346265 name=BusCenter level=0 indoor=room shop=ticket
+  w447736857 @44.504089,11.346577 name=Ticketbus level=0 indoor=room shop=ticket
+  w447736858 @44.504124,11.346593 name=Atlassib Italia level=0 indoor=room shop=ticket
+  w447736859 @44.504053,11.346561 name=Flixbus level=0 indoor=room shop=ticket
+  w447736862 @44.503957,11.346518 name=Gelateria Oasi level=0 indoor=room
+  w447736870 @44.504106,11.346195 name=BNL level=0 indoor=room amenity=bank
+  w447736871 @44.503867,11.346363 name=Biglietteria TPER level=0 indoor=room shop=ticket
+  w447736899 @44.504273,11.346521 name=Bar bistrot New Line level=0 indoor=room amenity=restaurant
+  w447736953 @44.504016,11.346544 name=Deposito bagagli level=0 indoor=room amenity=luggage_locker
+  w447736954 @44.503976,11.346146 name=UnipolSai level=0 indoor=room
+  w1233591946 @44.505676,11.342366 name=Edicola piazzale ovest level=0 indoor=room shop=kiosk
+  w1233591947 @44.505718,11.342047 name=Iginio Massari Alta Pasticcera level=0 indoor=room shop=pastry
+  w1233591948 @44.506069,11.342250 name=Freccia Club level=0 indoor=room wheelchair=yes
+  w1233591952 @44.505768,11.342499 name=Vyta level=0 indoor=room amenity=bar
+  w1233591953 @44.505854,11.342580 name=Camomilla level=0 indoor=room shop=clothes
+  w1233591954 @44.505504,11.342444 name=KFC level=0 indoor=room amenity=fast_food
+  w1233591955 @44.505542,11.342279 name=ODStore level=0 indoor=room shop=confectionery
+  w1233591956 @44.505528,11.342100 name=Farmacia della Stazione Centrale level=0 indoor=room amenity=pharmacy wheelchair=yes
+  w1233591957 @44.505549,11.342012 name=Casa .Italo level=0 indoor=room shop=ticket
+  w1233591958 @44.505611,11.342111 name=ForeXchange level=0 indoor=room amenity=bureau_de_change
+  w1233591960 @44.505596,11.341827 name=Tally Weijl level=0 indoor=room shop=clothes
+  w1233591961 @44.505599,11.341653 name=Dispensa Emilia level=0 indoor=room amenity=restaurant
+  w1233591963 @44.505703,11.341348 name=Ki Point level=0 indoor=room amenity=luggage_locker
+  w1233591964 @44.505996,11.342772 name=KIKO Milano level=0 indoor=room shop=cosmetics
+  w1233591970 @44.505952,11.343039 name=Autogrill Caf� level=0 indoor=room amenity=cafe
+  w1233591974 @44.505869,11.341893 name=Legami level=0 indoor=room shop=gift
+  w1233591975 @44.505903,11.343535 name=Biglietteria Italo level=0 indoor=room shop=ticket
+  w1233591976 @44.505824,11.343522 name=Biglietteria Trenitalia level=0 indoor=room shop=ticket wheelchair=yes
+  w1233591977 @44.505938,11.343182 name=Tabacchi level=0 indoor=room shop=tobacco
+  w1233591981 @44.505886,11.342219 name=Goldenpoint level=0 indoor=room shop=clothes
+
+## amenity/shop con livello (44)
+  n4449749684 @44.505985,11.342877 level=-1 indoor=yes amenity=toilets wheelchair=yes
+  n11591410933 @44.505895,11.342937 level=-1 amenity=atm
+  n4449687705 @44.506984,11.343291 name=Kiss & Ride level=-2 layer=-2 amenity=parking wheelchair=yes
+  n4449687706 @44.507014,11.343299 name=Kiss & Ride level=-2 amenity=taxi
+  n11726698814 @44.506833,11.344591 name=Chef Express level=-3 amenity=cafe wheelchair=yes
+  n1704619279 @44.504624,11.341269 name=River level=0 amenity=bar
+  n3538173468 @44.503957,11.349088 name=Caff� Attibassi level=0 amenity=cafe wheelchair=yes
+  n4447991424 @44.504201,11.346418 level=0 amenity=post_box
+  n11766772560 @44.508810,11.340668 name=da Gi� level=0 amenity=restaurant
+  n12157432879 @44.505520,11.339754 name=Stow Your Bags level=0 indoor=yes amenity=luggage_locker
+  n12702989557 @44.505632,11.342592 level=0 amenity=vending_machine
+  n13316426401 @44.504645,11.343769 name=Bologna Food Gallery level=0 amenity=restaurant
+  n13871447594 @44.507230,11.345984 name=Primo level=0 amenity=dentist
+  w149904772 @44.503910,11.347683 level=0 amenity=shelter
+  w447736856 @44.503963,11.346265 name=BusCenter level=0 indoor=room shop=ticket
+  w447736857 @44.504089,11.346577 name=Ticketbus level=0 indoor=room shop=ticket
+  w447736858 @44.504124,11.346593 name=Atlassib Italia level=0 indoor=room shop=ticket
+  w447736859 @44.504053,11.346561 name=Flixbus level=0 indoor=room shop=ticket
+  w447736863 @44.503778,11.346650 level=0 indoor=room amenity=toilets wheelchair=yes
+  w447736865 @44.504109,11.346313 level=0 indoor=room shop=newsagent
+  w447736870 @44.504106,11.346195 name=BNL level=0 indoor=room amenity=bank
+  w447736871 @44.503867,11.346363 name=Biglietteria TPER level=0 indoor=room shop=ticket
+  w447736899 @44.504273,11.346521 name=Bar bistrot New Line level=0 indoor=room amenity=restaurant
+  w447736953 @44.504016,11.346544 name=Deposito bagagli level=0 indoor=room amenity=luggage_locker
+  w1233591946 @44.505676,11.342366 name=Edicola piazzale ovest level=0 indoor=room shop=kiosk
+  w1233591947 @44.505718,11.342047 name=Iginio Massari Alta Pasticcera level=0 indoor=room shop=pastry
+  w1233591952 @44.505768,11.342499 name=Vyta level=0 indoor=room amenity=bar
+  w1233591953 @44.505854,11.342580 name=Camomilla level=0 indoor=room shop=clothes
+  w1233591954 @44.505504,11.342444 name=KFC level=0 indoor=room amenity=fast_food
+  w1233591955 @44.505542,11.342279 name=ODStore level=0 indoor=room shop=confectionery
+  w1233591956 @44.505528,11.342100 name=Farmacia della Stazione Centrale level=0 indoor=room amenity=pharmacy wheelchair=yes
+  w1233591957 @44.505549,11.342012 name=Casa .Italo level=0 indoor=room shop=ticket
+  w1233591958 @44.505611,11.342111 name=ForeXchange level=0 indoor=room amenity=bureau_de_change
+  w1233591960 @44.505596,11.341827 name=Tally Weijl level=0 indoor=room shop=clothes
+  w1233591961 @44.505599,11.341653 name=Dispensa Emilia level=0 indoor=room amenity=restaurant
+  w1233591963 @44.505703,11.341348 name=Ki Point level=0 indoor=room amenity=luggage_locker
+  w1233591964 @44.505996,11.342772 name=KIKO Milano level=0 indoor=room shop=cosmetics
+  w1233591970 @44.505952,11.343039 name=Autogrill Caf� level=0 indoor=room amenity=cafe
+  w1233591974 @44.505869,11.341893 name=Legami level=0 indoor=room shop=gift
+  w1233591975 @44.505903,11.343535 name=Biglietteria Italo level=0 indoor=room shop=ticket
+  w1233591976 @44.505824,11.343522 name=Biglietteria Trenitalia level=0 indoor=room shop=ticket wheelchair=yes
+  w1233591977 @44.505938,11.343182 name=Tabacchi level=0 indoor=room shop=tobacco
+  w1233591981 @44.505886,11.342219 name=Goldenpoint level=0 indoor=room shop=clothes
+  w148808954 @44.506332,11.348562 name=Parcheggio P1 level=0;-1;-2;-3 amenity=parking
+
+## toilets/ticket/taxi/police/left_luggage/waiting (31)
+  n1625837934 @44.503007,11.350164 name=II Gruppo Bologna Guardia di Finanza amenity=police wheelchair=no
+  n1704144153 @44.507791,11.343957 name=Posto di Polizia amenity=police
+  n1704621763 @44.504993,11.334491 name=Questura di Bologna - Ufficio immigrazione amenity=police
+  n3181344006 @44.505239,11.337768 name=Compartimento Polizia Ferroviaria per l'Emilia Romagna amenity=police
+  n4708388390 @44.505736,11.341948 name=Trenitalia indoor=yes amenity=vending_machine
+  n5930885747 @44.505680,11.334248 name=Servizi Igienici Comunali amenity=toilets wheelchair=no
+  n11458344086 @44.504498,11.335024 name=Reparto Prevenzione Crimine Emilia Romagna Sezione Bologna amenity=police
+  n13315473814 @44.504810,11.335107 name=VII Reparto Mobile Polizia di Stato amenity=police
+  n13457955239 @44.506119,11.342013 name=Kibag amenity=left_luggage
+  n13529249514 @44.503475,11.345593 amenity=toilets
+  w151535487 @44.504934,11.334892 name=Caserma Carlo Smiraglia amenity=police
+  w447736853 @44.505517,11.342706 amenity=taxi
+  w771831148 @44.505182,11.333741 name=Compartimento Polizia Stradale Emilia Romagna amenity=police
+  w1195378392 @44.503101,11.350030 name=Caserma Giorgio M. Barbarisi amenity=police
+  w1234489408 @44.504164,11.335026 name=Comando Stazione Bologna Navile amenity=police
+  n4267146590 @44.504041,11.335605 name=Comando Stazione Bologna Porta Lame ref=294I62 amenity=police
+  n4449749684 @44.505985,11.342877 level=-1 indoor=yes amenity=toilets wheelchair=yes
+  n4449687706 @44.507014,11.343299 name=Kiss & Ride level=-2 amenity=taxi
+  n12157432879 @44.505520,11.339754 name=Stow Your Bags level=0 indoor=yes amenity=luggage_locker
+  n12702989557 @44.505632,11.342592 level=0 amenity=vending_machine
+  w447736856 @44.503963,11.346265 name=BusCenter level=0 indoor=room shop=ticket
+  w447736857 @44.504089,11.346577 name=Ticketbus level=0 indoor=room shop=ticket
+  w447736858 @44.504124,11.346593 name=Atlassib Italia level=0 indoor=room shop=ticket
+  w447736859 @44.504053,11.346561 name=Flixbus level=0 indoor=room shop=ticket
+  w447736863 @44.503778,11.346650 level=0 indoor=room amenity=toilets wheelchair=yes
+  w447736871 @44.503867,11.346363 name=Biglietteria TPER level=0 indoor=room shop=ticket
+  w447736953 @44.504016,11.346544 name=Deposito bagagli level=0 indoor=room amenity=luggage_locker
+  w1233591957 @44.505549,11.342012 name=Casa .Italo level=0 indoor=room shop=ticket
+  w1233591963 @44.505703,11.341348 name=Ki Point level=0 indoor=room amenity=luggage_locker
+  w1233591975 @44.505903,11.343535 name=Biglietteria Italo level=0 indoor=room shop=ticket
+  w1233591976 @44.505824,11.343522 name=Biglietteria Trenitalia level=0 indoor=room shop=ticket wheelchair=yes
+
+## Conteggio per livello e tipo indoor/highway
+  level=-1: indoor=yes:49, highway=footway:4, indoor=corridor:2, amenity=atm:1
+  level=-1;-2: indoor=yes:7, highway=elevator:1, highway=steps:1
+  level=-2: highway=service:6, indoor=yes:6, amenity=parking:1, amenity=taxi:1, other:1, highway=footway:1
+  level=-2;-3: indoor=yes:10
+  level=-3: indoor=yes:7, indoor=column:4, amenity=cafe:1, indoor=corridor:1
+  level=-3;-4: indoor=yes:16, indoor=room:2
+  level=-4: railway=rail:18, railway=platform:2, indoor=yes:2
+  level=-4;-3: highway=steps:8, indoor=room:4
+  level=0: other:50, indoor=room:39, highway=service:37, railway=rail:34, indoor=yes:28, highway=bus_stop:27, highway=platform:26, indoor=column:26, railway=stop:20, railway=platform:15, highway=footway:6, indoor=corridor:4, highway=crossing:2, amenity=restaurant:2, highway=pedestrian:2, amenity=bar:1, amenity=cafe:1, amenity=post_box:1, amenity=vending_machine:1, amenity=dentist:1, amenity=shelter:1, indoor=steps:1
+  level=0;-1: highway=steps:45, indoor=room:40, highway=elevator:5, indoor=yes:2
+  level=0;-1;-2;-3: amenity=parking:1
+  level=0;-2: indoor=yes:4
+  level=0;-2;-3: indoor=yes:2
+  level=0;1: highway=steps:1, indoor=yes:1, indoor=corridor:1, indoor=wall:1
+  level=1: highway=footway:2, other:1, railway=platform:1, indoor=yes:1, railway=monorail:1
+  level=2: other:1
+  level=3: other:1
+  level=8: other:1

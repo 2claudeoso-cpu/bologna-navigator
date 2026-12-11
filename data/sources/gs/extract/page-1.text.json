@@ -1,0 +1,658 @@
+[
+ {
+  "text": "BOLOGNA CENTRALE - PIANO TERRA",
+  "bbox": [
+   42.63,
+   45.69,
+   340.91,
+   64.86
+  ],
+  "size": 16.0,
+  "font": "FuturaBT-Bold",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "STRADA STATALE PORRETTANA",
+  "bbox": [
+   534.96,
+   495.56,
+   661.21,
+   507.13
+  ],
+  "size": 9.53,
+  "font": "Verdana",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Piano Terra ",
+  "bbox": [
+   863.45,
+   703.84,
+   944.14,
+   723.26
+  ],
+  "size": 16.0,
+  "font": "Verdana",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "PIANO ALTA VELOCITÀ",
+  "bbox": [
+   863.95,
+   695.68,
+   940.34,
+   705.4
+  ],
+  "size": 8.0,
+  "font": "Verdana",
+  "color": "#7490a6",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 3",
+  "bbox": [
+   192.55,
+   270.96,
+   213.65,
+   280.54
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 4",
+  "bbox": [
+   192.55,
+   259.16,
+   213.65,
+   268.74
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 3",
+  "bbox": [
+   192.55,
+   270.96,
+   213.65,
+   280.54
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 4",
+  "bbox": [
+   192.55,
+   259.16,
+   213.65,
+   268.74
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin.",
+  "bbox": [
+   192.12,
+   230.61,
+   205.98,
+   240.18
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "6",
+  "bbox": [
+   208.4,
+   230.61,
+   213.24,
+   240.18
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin.",
+  "bbox": [
+   192.12,
+   218.8,
+   205.98,
+   228.38
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "7",
+  "bbox": [
+   208.4,
+   218.8,
+   213.24,
+   228.38
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 8",
+  "bbox": [
+   192.98,
+   197.55,
+   214.08,
+   207.12
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 9",
+  "bbox": [
+   192.98,
+   185.74,
+   214.08,
+   195.32
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 10",
+  "bbox": [
+   192.79,
+   163.96,
+   218.71,
+   173.54
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "bin. 11",
+  "bbox": [
+   192.79,
+   152.16,
+   218.71,
+   161.73
+  ],
+  "size": 8.0,
+  "font": "FuturaBT-Medium",
+  "color": "#131e33",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "n.1",
+  "bbox": [
+   278.42,
+   153.41,
+   291.85,
+   164.18
+  ],
+  "size": 9.0,
+  "font": "FuturaBT-Medium",
+  "color": "#ff0000",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "n.2",
+  "bbox": [
+   278.42,
+   188.87,
+   291.85,
+   199.64
+  ],
+  "size": 9.0,
+  "font": "FuturaBT-Medium",
+  "color": "#ff0000",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "n.3",
+  "bbox": [
+   278.42,
+   222.11,
+   291.85,
+   232.88
+  ],
+  "size": 9.0,
+  "font": "FuturaBT-Medium",
+  "color": "#ff0000",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "n.4",
+  "bbox": [
+   278.42,
+   262.88,
+   291.85,
+   273.66
+  ],
+  "size": 9.0,
+  "font": "FuturaBT-Medium",
+  "color": "#ff0000",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "n.5",
+  "bbox": [
+   585.75,
+   320.55,
+   599.18,
+   331.32
+  ],
+  "size": 9.0,
+  "font": "FuturaBT-Medium",
+  "color": "#ff0000",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "SCALE MOBILI",
+  "bbox": [
+   61.33,
+   698.2,
+   125.88,
+   710.19
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "SERVIZI IGIENICI",
+  "bbox": [
+   70.46,
+   731.39,
+   139.94,
+   743.53
+  ],
+  "size": 10.17,
+  "font": "FuturaBQ-Book",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Toilet",
+  "bbox": [
+   70.46,
+   744.23,
+   94.05,
+   756.42
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "AREA DI ATTESA",
+  "bbox": [
+   182.1,
+   731.08,
+   255.48,
+   743.28
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Waiting area",
+  "bbox": [
+   182.1,
+   744.45,
+   240.55,
+   756.64
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "ASCENSORE",
+  "bbox": [
+   296.53,
+   731.08,
+   355.23,
+   743.26
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-Medium",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Lift",
+  "bbox": [
+   296.53,
+   743.8,
+   310.07,
+   755.99
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "POLFER",
+  "bbox": [
+   395.52,
+   731.06,
+   427.07,
+   743.2
+  ],
+  "size": 10.17,
+  "font": "FuturaBQ-Book",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Railway Police",
+  "bbox": [
+   395.52,
+   743.9,
+   459.8,
+   756.1
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "SERVIZI ASSISTENZA",
+  "bbox": [
+   500.52,
+   731.21,
+   585.93,
+   743.2
+  ],
+  "size": 10.17,
+  "font": "FuturaBQ-BookOblique",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Assistance service",
+  "bbox": [
+   500.52,
+   743.85,
+   580.38,
+   756.05
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "METROPOLITANA",
+  "bbox": [
+   629.38,
+   730.75,
+   710.41,
+   742.95
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "Subway",
+  "bbox": [
+   629.38,
+   744.12,
+   664.54,
+   756.32
+  ],
+  "size": 10.17,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "TOTEM ASSISTENZA CLIENTI",
+  "bbox": [
+   395.52,
+   696.08,
+   513.59,
+   708.22
+  ],
+  "size": 10.17,
+  "font": "FuturaBQ-Book",
+  "color": "#0c1f3e",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "BUS",
+  "bbox": [
+   66.87,
+   668.08,
+   85.03,
+   680.07
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "SCALE",
+  "bbox": [
+   159.89,
+   698.2,
+   188.15,
+   710.19
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "ACCESSI PEDONALI PRINCIPALI",
+  "bbox": [
+   213.63,
+   698.2,
+   355.74,
+   710.19
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "TAXI",
+  "bbox": [
+   119.51,
+   668.08,
+   138.52,
+   680.07
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "TRENI",
+  "bbox": [
+   183.7,
+   668.08,
+   210.51,
+   680.07
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "text": "TERMINAL BUS PER AEROPORTO",
+  "bbox": [
+   245.64,
+   668.08,
+   394.12,
+   680.07
+  ],
+  "size": 10.0,
+  "font": "FuturaBT-MediumItalic",
+  "color": "#666666",
+  "dir": [
+   1.0,
+   0.0
+  ]
+ }
+]
