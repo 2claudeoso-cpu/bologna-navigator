@@ -8,6 +8,14 @@ import { DEPTH_M, LEVEL_ORDER } from "../map/stack3d";
 import { connectorsOnLevel } from "../map/connectors";
 import { connectorBox } from "../map/connectorBox";
 import { COLORS, buildStation, v3, type StationModel } from "./build";
+import { WalkGraph, Walker, type Hop } from "./walk";
+import type { GraphNode } from "../data/schema";
+
+export interface WalkState {
+  node: GraphNode;
+  hops: Hop[];
+  moving: boolean;
+}
 
 export interface SceneApi {
   setLevel(l: Level): void;
@@ -20,6 +28,14 @@ export interface SceneApi {
   northUp(): void;
   /** vista dall'alto (pianta) o inclinata */
   setTopView(on: boolean): void;
+  /** nodi del percorso calcolato (per le frecce arancioni nella vista omino) */
+  setRouteNodes(ids: string[] | null): void;
+  /** entra nella vista omino; false se sul piano non ci sono punti del grafo */
+  enterWalk(): boolean;
+  exitWalk(): void;
+  walkGo(key: string): void;
+  walkAhead(): void;
+  walkTurn(deg: number): void;
   dispose(): void;
 }
 
@@ -32,6 +48,8 @@ export interface SceneOpts {
   onPickLevel: (l: Level) => void;
   /** direzione della vista in gradi (0 = nord in alto), per la bussola */
   onHeading: (deg: number) => void;
+  /** stato della vista omino (null = vista dall'esterno) */
+  onWalk: (s: WalkState | null) => void;
 }
 
 const TILT = (50 * Math.PI) / 180;
@@ -104,7 +122,7 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   const start = onLevel(v3(opts.center, DEPTH_M[opts.level]), opts.level);
   controls.target.copy(start);
   const dist0 = w() < 560 ? 95 : 130;
-  const sph = new THREE.Spherical(dist0, TILT, (opts.bearing * Math.PI) / 180);
+  const sph = new THREE.Spherical(dist0, TILT, (-opts.bearing * Math.PI) / 180);
   camera.position.copy(start).add(new THREE.Vector3().setFromSpherical(sph));
   controls.update();
 
@@ -117,6 +135,19 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   const routeActive = new THREE.MeshLambertMaterial({ color: 0x0b4ea2 });
 
   let current = opts.level;
+  let wg: WalkGraph | null = null;
+  let walker: Walker | null = null;
+  let routeIds = new Set<string>();
+  let mePos: { coord: [number, number]; level: Level } | null = null;
+  const WALL_K = 2.5; // nella vista omino le pareti passano da 1,2 a 3 m
+  function setWalls(k: number) {
+    for (const l of LEVEL_ORDER)
+      for (const o of model.levels[l].group.children) {
+        if (o.userData.kind !== "wall") continue;
+        o.scale.y = k;
+        o.position.y = DEPTH_M[l] * (1 - k); // scala attorno al pavimento del piano
+      }
+  }
   let showAbove = false;
   const connLabels = new Map<Level, THREE.Object3D[]>();
 
@@ -167,12 +198,12 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   let lastHeading = NaN;
   const loop = () => {
     raf = requestAnimationFrame(loop);
-    const moved = controls.update();
+    const moved = walker ? false : controls.update();
     if (moved || dirty) {
       renderer.render(scene, camera);
       labels.render(scene, camera);
       dirty = false;
-      const hd = Math.round(((controls.getAzimuthalAngle() * 180) / Math.PI + 360) % 360);
+      const hd = walker ? Math.round((360 - walker.yaw) % 360) : Math.round(((controls.getAzimuthalAngle() * 180) / Math.PI + 360) % 360);
       if (hd !== lastHeading) {
         lastHeading = hd;
         opts.onHeading(hd);
@@ -196,11 +227,27 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   const ray = new THREE.Raycaster();
   let down: { x: number; y: number } | null = null;
   const el = renderer.domElement;
-  const onDown = (e: PointerEvent) => (down = { x: e.clientX, y: e.clientY });
+  let last: { x: number; y: number } | null = null;
+  const onDown = (e: PointerEvent) => {
+    down = { x: e.clientX, y: e.clientY };
+    last = { ...down };
+    if (walker) el.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: PointerEvent) => {
+    if (!walker || !last) return;
+    // trascinare = girare la testa (come in Street View: si "tira" la scena)
+    walker.look(-(e.clientX - last.x) * 0.25, (e.clientY - last.y) * 0.2);
+    last = { x: e.clientX, y: e.clientY };
+  };
   const onUp = (e: PointerEvent) => {
+    last = null;
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
     const r = el.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+    if (walker) {
+      walker.pick(ray);
+      return;
+    }
     const order = [current, ...LEVEL_ORDER.slice().reverse().filter((l) => l !== current && model.levels[l].group.visible)];
     for (const l of order) {
       const hit = ray.intersectObjects(model.levels[l].pickables, false)[0];
@@ -213,6 +260,7 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   };
   el.addEventListener("pointerdown", onDown);
   el.addEventListener("pointerup", onUp);
+  el.addEventListener("pointermove", onMove);
 
   let anim = 0;
   /** Sposta bersaglio e/o orientamento della camera con un'animazione breve. */
@@ -251,7 +299,7 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
       if (l === current) return;
       current = l;
       styleLevels();
-      glide(onLevel(controls.target, l));
+      if (!walker) glide(onLevel(controls.target, l));
     },
     setShowAbove(on) {
       showAbove = on;
@@ -265,6 +313,7 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
       glide(controls.target.clone(), { phi: on ? 0.0001 : TILT });
     },
     setGraph(g) {
+      wg = g ? new WalkGraph(g) : null;
       for (const [l, list] of connLabels) for (const o of list) model.levels[l].group.remove(o);
       connLabels.clear();
       if (!g) return;
@@ -305,7 +354,62 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
       }
       dirty = true;
     },
+    setRouteNodes(ids) {
+      routeIds = new Set(ids ?? []);
+      walker?.setRoute(routeIds);
+    },
+    enterWalk() {
+      if (!wg || walker) return !!walker;
+      // si parte dalla propria posizione se è su questo piano, altrimenti dal punto inquadrato
+      const t = controls.target;
+      const at: [number, number] = mePos && mePos.level === current ? mePos.coord : [11.3428 + t.x / 78_000, 44.5063 - t.z / 111_000];
+      const start = wg.nearest(at, current);
+      if (!start) return false;
+      cancelAnimationFrame(anim);
+      controls.enabled = false;
+      camera.fov = camera.aspect < 0.8 ? 78 : 65; // telefono in verticale: campo più ampio
+      camera.near = 0.1;
+      camera.updateProjectionMatrix();
+      setWalls(WALL_K);
+      const yaw = (360 - (controls.getAzimuthalAngle() * 180) / Math.PI) % 360; // stessa direzione in cui si guardava
+      walker = new Walker(wg, scene, camera, start, yaw, {
+        onLevel: (l) => opts.onPickLevel(l),
+        onState: (s) => opts.onWalk(s),
+        invalidate: () => (dirty = true),
+      }, opts.reducedMotion);
+      walker.setRoute(routeIds);
+      return true;
+    },
+    exitWalk() {
+      if (!walker) return;
+      const n = walker.node;
+      walker.dispose();
+      walker = null;
+      setWalls(1);
+      camera.fov = 45;
+      camera.near = 0.5;
+      camera.updateProjectionMatrix();
+      controls.enabled = true;
+      // si torna fuori sopra il punto in cui si era arrivati
+      const p = v3(n.coord, DEPTH_M[n.level]);
+      controls.target.copy(p);
+      camera.position.copy(p).add(new THREE.Vector3().setFromSpherical(new THREE.Spherical(60, TILT, controls.getAzimuthalAngle())));
+      controls.update();
+      opts.onWalk(null);
+      dirty = true;
+    },
+    walkGo(key) {
+      walker?.go(key);
+    },
+    walkAhead() {
+      const h = walker?.ahead();
+      if (h) walker!.go(h.key);
+    },
+    walkTurn(deg) {
+      walker?.look(deg, 0);
+    },
     setMe(p) {
+      mePos = p;
       for (const c of meGroup.children) (c as THREE.Mesh).geometry.dispose();
       meGroup.clear();
       if (p) {
@@ -324,6 +428,8 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
       ro.disconnect();
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointermove", onMove);
+      walker?.dispose();
       controls.dispose();
       scene.traverse((o) => {
         const m = o as THREE.Mesh;

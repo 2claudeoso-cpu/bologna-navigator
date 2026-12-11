@@ -427,3 +427,47 @@ body,
 .three-host {
   isolation: isolate; /* le etichette 3D restano sotto i tasti */
 }
+/* vista omino */
+.walk-panel {
+  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.2);
+}
+.walk-chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid #c9ced6;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d232b;
+}
+.walk-main {
+  background: #1d232b;
+  border-color: #1d232b;
+  color: #fff;
+}
+.walk-vert {
+  border-color: var(--fs-blue, #0b4ea2);
+  color: var(--fs-blue, #0b4ea2);
+}
+.walk-vert.on-route {
+  border-color: #e5600a;
+  background: #e5600a;
+  color: #fff;
+}
+.walk-exit {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #eceef1;
+  font-weight: 700;
+  font-size: 14px;
+}
+.three-host canvas {
+  touch-action: none;
+}

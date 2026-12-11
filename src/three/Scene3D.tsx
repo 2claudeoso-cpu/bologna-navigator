@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useApp } from "../app/state";
 import { usePosition } from "../app/position";
 import { loadStairs3D } from "../data/load";
-import type { SceneApi } from "./scene";
+import type { SceneApi, WalkState } from "./scene";
+import { FLOOR, fmtFloor } from "../data/floors";
 import { INITIAL_VIEW } from "../map/MapView";
 
 /**
@@ -18,6 +19,8 @@ export function Scene3D() {
   const [heading, setHeading] = useState(0);
   const [top, setTop] = useState(false);
   const [above, setAbove] = useState(false);
+  const [walk, setWalk] = useState<WalkState | null>(null);
+  const [walkMsg, setWalkMsg] = useState<string | null>(null);
   const latest = useRef({ state, routeState, pos });
   latest.current = { state, routeState, pos };
 
@@ -36,6 +39,7 @@ export function Scene3D() {
           reducedMotion,
           onPickLevel: (l) => dispatch({ type: "level", level: l }),
           onHeading: setHeading,
+          onWalk: setWalk,
         });
         api.current.setRoute(s.routeState.status === "ok" ? s.routeState.instructions : null, s.state.travel ? s.state.stepIndex : null);
         api.current.setMe(s.pos.position);
@@ -58,6 +62,19 @@ export function Scene3D() {
   useEffect(() => api.current?.setMe(pos.position), [pos.position, status]);
   useEffect(() => api.current?.setGraph(graph), [graph, status]);
   useEffect(() => api.current?.setShowAbove(above), [above, status]);
+  useEffect(() => api.current?.setRouteNodes(routeState.status === "ok" ? routeState.route.nodes.map((n) => n.id) : null), [routeState, status]);
+  // si esce dalla vista omino anche lasciando il 3D (smontaggio) o con Esc
+  useEffect(() => {
+    if (!walk) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") api.current?.exitWalk();
+      else if (e.key === "ArrowUp") api.current?.walkAhead();
+      else if (e.key === "ArrowLeft") api.current?.walkTurn(-30);
+      else if (e.key === "ArrowRight") api.current?.walkTurn(30);
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [walk]);
 
   return (
     <div className="absolute inset-0 z-[5]" data-testid="scene3d">
@@ -81,6 +98,23 @@ export function Scene3D() {
           <button
             type="button"
             className="three-btn"
+            aria-pressed={!!walk}
+            aria-label={walk ? "Esci dalla vista omino" : "Vista omino: guarda la stazione dall'interno"}
+            onClick={() => {
+              if (walk) return api.current?.exitWalk();
+              const ok = api.current?.enterWalk();
+              setWalkMsg(ok ? null : "Su questo piano non ci sono percorsi mappati da cui guardare.");
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden fill="currentColor">
+              <circle cx="12" cy="4.5" r="2.5" />
+              <path d="M9 8.5h6l1.2 6.5h-2.2l-.6 7h-2.8l-.6-7H7.8z" />
+            </svg>
+          </button>
+          {!walk && (
+          <button
+            type="button"
+            className="three-btn"
             aria-pressed={top}
             aria-label={top ? "Torna alla vista inclinata" : "Vista dall'alto"}
             onClick={() => {
@@ -90,6 +124,7 @@ export function Scene3D() {
           >
             <span className="text-[13px] font-bold">{top ? "3D" : "Alto"}</span>
           </button>
+          )}
           <button
             type="button"
             className="three-btn"
@@ -102,6 +137,50 @@ export function Scene3D() {
               <path d="M3 13 L12 18 L21 13" />
             </svg>
           </button>
+        </div>
+      )}
+      {walkMsg && !walk && (
+        <div role="status" className="absolute inset-x-3 z-[6] rounded-xl bg-white p-3 text-[14px] font-semibold shadow" style={{ bottom: "calc(env(safe-area-inset-bottom) + 92px)" }}>
+          {walkMsg}
+        </div>
+      )}
+      {walk && (
+        <div className="walk-panel absolute inset-x-3 z-[6]" role="region" aria-label="Vista omino">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[13px] font-semibold text-ink-2" aria-live="polite">
+              {walk.moving ? "Cammino…" : `Piano ${fmtFloor(FLOOR[walk.node.level])} · trascina per guardarti intorno, tocca una freccia per andare`}
+            </p>
+            <button type="button" className="walk-exit" onClick={() => api.current?.exitWalk()}>
+              Esci
+            </button>
+          </div>
+          {!walk.moving && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button type="button" className="walk-chip" aria-label="Gira a sinistra" onClick={() => api.current?.walkTurn(-45)}>
+                ↺
+              </button>
+              <button type="button" className="walk-chip walk-main" onClick={() => api.current?.walkAhead()}>
+                ▲ Avanti
+              </button>
+              <button type="button" className="walk-chip" aria-label="Gira a destra" onClick={() => api.current?.walkTurn(45)}>
+                ↻
+              </button>
+              {walk.hops
+                .filter((h) => h.toLevel)
+                .map((h) => (
+                  <button key={h.key} type="button" className={`walk-chip walk-vert${h.onRoute ? " on-route" : ""}`} onClick={() => api.current?.walkGo(h.key)}>
+                    {h.label}
+                  </button>
+                ))}
+              {walk.hops
+                .filter((h) => !h.toLevel)
+                .map((h) => (
+                  <button key={h.key} type="button" className="sr-only" onClick={() => api.current?.walkGo(h.key)}>
+                    {`Cammina ${h.label} verso ${Math.round(h.bearing)} gradi${h.onRoute ? ", sul percorso" : ""}`}
+                  </button>
+                ))}
+            </div>
+          )}
         </div>
       )}
       {status !== "ready" && (

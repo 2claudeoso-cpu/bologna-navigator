@@ -138,6 +138,7 @@ function addBuckets(target: THREE.Group, b: Bucket, materials: Record<string, TH
     if (pickables && (k === "slab" || k === "platform" || k === "floorPath" || k === "approxFloor" || k === "corridor")) pickables.push(mesh);
     if (edgeMat && edgeKinds.has(k)) {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 28), edgeMat);
+      e.userData.kind = k;
       target.add(e);
     }
   }

@@ -157,3 +157,9 @@ Fase 9 (2D leggibile), poi 10 (3D), poi 11A (omino nel modello), poi 11B (foto),
   - Cartelli dei collegamenti in 3D (gli stessi della mappa: ▲/▼ e piano), nomi degli edifici al piano 0 e dei piani sotto. Hall AV indicata come "area stimata".
   - Bussola (tocco: nord in alto) e tasto per la vista dall'alto.
   - Pensiline dalle tettoie OSM (building=roof) dentro la stazione, a 4 m: altezza dichiarata come stima. Pavimenti dei corridoi chiari con contorno.
+- Fase 11A: vista omino nel modello (`src/three/walk.ts`).
+  - Tasto con l'omino nella vista 3D: si entra a 1,6 m di altezza sul piano scelto, dalla propria posizione se è su quel piano, altrimenti dal punto del grafo più vicino a quello inquadrato (preferendo punti di solo cammino).
+  - Si cammina solo sui nodi del grafo di navigazione: nessuna posizione nuova. I tratti a piedi sono raggruppati per direzione (settori di 40°, passi di circa 18 m); scale, scale mobili e ascensori sono sempre offerti, uno per tipo e piano d'arrivo. Le scale mobili solo nel loro verso.
+  - Frecce a terra: bianche (a piedi), blu (cambio piano), arancioni (sul percorso calcolato). Trascinare gira lo sguardo; tasti Avanti, gira a sinistra e a destra, e un tasto per ogni cambio piano. Da tastiera: frecce ed Esc.
+  - Nella vista omino le pareti dei locali passano da 1,2 a 3 m (altezza indicativa, non misurata).
+  - Resta da fare: foto reali posizionate (11B, serve il token Mapillary dell'utente per le sequenze; Commons senza token).
