@@ -1,0 +1,3293 @@
+{
+ "generated": "2026-12-11",
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+ "riserM": 0.16,
+ "defaults": {
+  "stairs": 2.4,
+  "escalator": 1.6
+ },
+ "items": [
+  {
+   "id": "s3d-70130986",
+   "osm": "way/70130986",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3454045,
+     44.5036883
+    ],
+    [
+     11.3454458,
+     44.503645
+    ],
+    [
+     11.3454677,
+     44.5036221
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 7,
+   "stepSource": "tag OSM step_count",
+   "handrail": "no",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-148753599",
+   "osm": "way/148753599",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3401038,
+     44.5096341
+    ],
+    [
+     11.3401002,
+     44.5097015
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 24,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-148753600",
+   "osm": "way/148753600",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3395897,
+     44.5094851
+    ],
+    [
+     11.3397265,
+     44.5095017
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 28,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-148753601",
+   "osm": "way/148753601",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3402018,
+     44.50951
+    ],
+    [
+     11.340363,
+     44.5092324
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 39,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-149876448",
+   "osm": "way/149876448",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3458201,
+     44.5035264
+    ],
+    [
+     11.3457084,
+     44.5034749
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 23,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-149876460",
+   "osm": "way/149876460",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3454313,
+     44.503347
+    ],
+    [
+     11.3455521,
+     44.5034027
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 23,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-149876472",
+   "osm": "way/149876472",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3451616,
+     44.5029299
+    ],
+    [
+     11.3451239,
+     44.5029384
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 3,
+   "stepSource": "tag OSM step_count",
+   "handrail": "no",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-149876480",
+   "osm": "way/149876480",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.34539,
+     44.5035863
+    ],
+    [
+     11.3453144,
+     44.5035526
+    ],
+    [
+     11.3452848,
+     44.5034506
+    ],
+    [
+     11.3453305,
+     44.5034008
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 46,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-149876483",
+   "osm": "way/149876483",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3455324,
+     44.5036527
+    ],
+    [
+     11.3455974,
+     44.5036808
+    ],
+    [
+     11.345743,
+     44.5036594
+    ],
+    [
+     11.3457869,
+     44.5036123
+    ]
+   ],
+   "width": 7.0,
+   "widthStatus": "osm",
+   "widthSource": "tag OSM width",
+   "stepCount": 46,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-322432084",
+   "osm": "way/322432084",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3424097,
+     44.5056722
+    ],
+    [
+     11.3425042,
+     44.5056588
+    ]
+   ],
+   "width": 4.4,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1173756092",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447911014",
+   "osm": "way/447911014",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3433422,
+     44.5072502
+    ],
+    [
+     11.3434539,
+     44.5072329
+    ]
+   ],
+   "width": 2.7,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233796554",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447911019",
+   "osm": "way/447911019",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.345197,
+     44.5067407
+    ],
+    [
+     11.345265,
+     44.5069883
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447911020",
+   "osm": "way/447911020",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3435407,
+     44.5072134
+    ],
+    [
+     11.3436711,
+     44.5071948
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447911037",
+   "osm": "way/447911037",
+   "type": "stairs",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3455326,
+     44.5067433
+    ],
+    [
+     11.3455338,
+     44.5067475
+    ],
+    [
+     11.3455553,
+     44.5067443
+    ],
+    [
+     11.3455566,
+     44.5067486
+    ],
+    [
+     11.3455329,
+     44.5067521
+    ],
+    [
+     11.3455307,
+     44.5067447
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915589",
+   "osm": "way/447915589",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3418129,
+     44.5070392
+    ],
+    [
+     11.3421019,
+     44.506998
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915593",
+   "osm": "way/447915593",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3418142,
+     44.507054
+    ],
+    [
+     11.3421059,
+     44.5070124
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915597",
+   "osm": "way/447915597",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3422633,
+     44.507301
+    ],
+    [
+     11.3422886,
+     44.5072975
+    ],
+    [
+     11.3423685,
+     44.5072865
+    ],
+    [
+     11.3425103,
+     44.507267
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915598",
+   "osm": "way/447915598",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3422886,
+     44.5072975
+    ],
+    [
+     11.3423685,
+     44.5072865
+    ]
+   ],
+   "width": 2.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233796547",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915599",
+   "osm": "way/447915599",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3422938,
+     44.5073206
+    ],
+    [
+     11.3423749,
+     44.5073091
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233796547",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915600",
+   "osm": "way/447915600",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3440225,
+     44.5070848
+    ],
+    [
+     11.3436902,
+     44.5071315
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915602",
+   "osm": "way/447915602",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436836,
+     44.5071081
+    ],
+    [
+     11.3440155,
+     44.507062
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447915603",
+   "osm": "way/447915603",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3422693,
+     44.507324
+    ],
+    [
+     11.3422938,
+     44.5073206
+    ],
+    [
+     11.3423749,
+     44.5073091
+    ],
+    [
+     11.342517,
+     44.507289
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917332",
+   "osm": "way/447917332",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436622,
+     44.507004
+    ],
+    [
+     11.3439955,
+     44.506961
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917333",
+   "osm": "way/447917333",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3432186,
+     44.5069529
+    ],
+    [
+     11.3435495,
+     44.5069089
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917334",
+   "osm": "way/447917334",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3439414,
+     44.5067452
+    ],
+    [
+     11.3436091,
+     44.5067911
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917335",
+   "osm": "way/447917335",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3433385,
+     44.5068434
+    ],
+    [
+     11.343188,
+     44.5068638
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917338",
+   "osm": "way/447917338",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436448,
+     44.5068974
+    ],
+    [
+     11.3439781,
+     44.5068543
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917339",
+   "osm": "way/447917339",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436703,
+     44.507026
+    ],
+    [
+     11.3440036,
+     44.506983
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917340",
+   "osm": "way/447917340",
+   "type": "stairs",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.342937,
+     44.5071193
+    ],
+    [
+     11.3431037,
+     44.5070976
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917341",
+   "osm": "way/447917341",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3432448,
+     44.5070824
+    ],
+    [
+     11.3435779,
+     44.5070389
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917342",
+   "osm": "way/447917342",
+   "type": "stairs",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3429017,
+     44.5069859
+    ],
+    [
+     11.3430691,
+     44.5069631
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917344",
+   "osm": "way/447917344",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3432366,
+     44.5070604
+    ],
+    [
+     11.3435698,
+     44.5070169
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917345",
+   "osm": "way/447917345",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3432127,
+     44.5069316
+    ],
+    [
+     11.343544,
+     44.5068883
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917346",
+   "osm": "way/447917346",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436368,
+     44.5068754
+    ],
+    [
+     11.34397,
+     44.5068323
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-447917351",
+   "osm": "way/447917351",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436185,
+     44.5068114
+    ],
+    [
+     11.3439518,
+     44.5067684
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004033",
+   "osm": "way/448004033",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3463271,
+     44.5052338
+    ],
+    [
+     11.3465447,
+     44.5051985
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 14,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004037",
+   "osm": "way/448004037",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3418786,
+     44.5071224
+    ],
+    [
+     11.3420947,
+     44.507093
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004040",
+   "osm": "way/448004040",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421715,
+     44.5073782
+    ],
+    [
+     11.3420277,
+     44.5073983
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 23,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004052",
+   "osm": "way/448004052",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3430215,
+     44.5060155
+    ],
+    [
+     11.3431288,
+     44.5060007
+    ]
+   ],
+   "width": 1.7,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840043",
+   "stepCount": 15,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004053",
+   "osm": "way/448004053",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3418425,
+     44.5057567
+    ],
+    [
+     11.3417794,
+     44.5057648
+    ]
+   ],
+   "width": 1.5,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233591959",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004055",
+   "osm": "way/448004055",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3430873,
+     44.5062167
+    ],
+    [
+     11.3431971,
+     44.5062019
+    ]
+   ],
+   "width": 1.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840066",
+   "stepCount": 19,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004060",
+   "osm": "way/448004060",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3429901,
+     44.5062297
+    ],
+    [
+     11.3428492,
+     44.5062488
+    ]
+   ],
+   "width": 1.4,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840069",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004065",
+   "osm": "way/448004065",
+   "type": "stairs",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3424365,
+     44.5071798
+    ],
+    [
+     11.3422474,
+     44.5072055
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004066",
+   "osm": "way/448004066",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3418703,
+     44.5061214
+    ],
+    [
+     11.3418592,
+     44.506123
+    ],
+    [
+     11.341874,
+     44.5061777
+    ]
+   ],
+   "width": 1.8,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912835",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004067",
+   "osm": "way/448004067",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421199,
+     44.5065208
+    ],
+    [
+     11.3421924,
+     44.5065112
+    ]
+   ],
+   "width": 1.0,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840060",
+   "stepCount": 15,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004068",
+   "osm": "way/448004068",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3424137,
+     44.5070468
+    ],
+    [
+     11.3422145,
+     44.5070751
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004075",
+   "osm": "way/448004075",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3420331,
+     44.5065261
+    ],
+    [
+     11.3419308,
+     44.50654
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840061",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004078",
+   "osm": "way/448004078",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.341839,
+     44.5057439
+    ],
+    [
+     11.3417761,
+     44.5057519
+    ]
+   ],
+   "width": 1.5,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233591959",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004092",
+   "osm": "way/448004092",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3431313,
+     44.5063862
+    ],
+    [
+     11.3431382,
+     44.5063853
+    ],
+    [
+     11.3432425,
+     44.5063709
+    ]
+   ],
+   "width": 1.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840070",
+   "stepCount": 19,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004094",
+   "osm": "way/448004094",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3430345,
+     44.5064005
+    ],
+    [
+     11.3428929,
+     44.5064204
+    ]
+   ],
+   "width": 1.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840072",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004097",
+   "osm": "way/448004097",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3420363,
+     44.5065384
+    ],
+    [
+     11.341934,
+     44.5065522
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840061",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004103",
+   "osm": "way/448004103",
+   "type": "stairs",
+   "levels": [
+    "K",
+    "S"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421383,
+     44.5072043
+    ],
+    [
+     11.3420034,
+     44.507223
+    ],
+    [
+     11.3420124,
+     44.5072565
+    ],
+    [
+     11.3421343,
+     44.5072399
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004104",
+   "osm": "way/448004104",
+   "type": "stairs",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.342139,
+     44.5072067
+    ],
+    [
+     11.3420076,
+     44.5072248
+    ],
+    [
+     11.3420153,
+     44.5072534
+    ],
+    [
+     11.3421469,
+     44.5072356
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448004105",
+   "osm": "way/448004105",
+   "type": "stairs",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421398,
+     44.5072092
+    ],
+    [
+     11.3420121,
+     44.5072267
+    ],
+    [
+     11.3420185,
+     44.5072507
+    ],
+    [
+     11.3421462,
+     44.5072332
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448518353",
+   "osm": "way/448518353",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3410772,
+     44.5066607
+    ],
+    [
+     11.3411774,
+     44.5066467
+    ]
+   ],
+   "width": 1.2,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840035",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448518378",
+   "osm": "way/448518378",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3412676,
+     44.5075046
+    ],
+    [
+     11.3410922,
+     44.5075302
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-448518380",
+   "osm": "way/448518380",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3412676,
+     44.5075046
+    ],
+    [
+     11.3414496,
+     44.5074794
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-914392204",
+   "osm": "way/914392204",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3368219,
+     44.5041273
+    ],
+    [
+     11.3368263,
+     44.5041342
+    ],
+    [
+     11.3368213,
+     44.5041368
+    ],
+    [
+     11.336816,
+     44.5041413
+    ],
+    [
+     11.3368109,
+     44.5041466
+    ],
+    [
+     11.3368069,
+     44.5041532
+    ],
+    [
+     11.3368046,
+     44.5041596
+    ],
+    [
+     11.3368039,
+     44.5041674
+    ],
+    [
+     11.3368052,
+     44.5041745
+    ],
+    [
+     11.3368096,
+     44.5041822
+    ],
+    [
+     11.3368139,
+     44.5041873
+    ],
+    [
+     11.3368203,
+     44.5041918
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 15,
+   "stepSource": "tag OSM step_count",
+   "handrail": "no",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1171747720",
+   "osm": "way/1171747720",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3454499,
+     44.5020299
+    ],
+    [
+     11.3453878,
+     44.5020449
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 3,
+   "stepSource": "tag OSM step_count",
+   "handrail": "no",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173234684",
+   "osm": "way/1173234684",
+   "type": "stairs",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421083,
+     44.5070783
+    ],
+    [
+     11.3419813,
+     44.5070956
+    ],
+    [
+     11.3419877,
+     44.5071196
+    ],
+    [
+     11.3421151,
+     44.5071022
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173234685",
+   "osm": "way/1173234685",
+   "type": "stairs",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421079,
+     44.5070758
+    ],
+    [
+     11.3419768,
+     44.5070938
+    ],
+    [
+     11.3419845,
+     44.5071224
+    ],
+    [
+     11.3421156,
+     44.5071045
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688371",
+   "osm": "way/1173688371",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3420719,
+     44.5066779
+    ],
+    [
+     11.3419699,
+     44.5066918
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840058",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688372",
+   "osm": "way/1173688372",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3420685,
+     44.5066655
+    ],
+    [
+     11.3419666,
+     44.5066794
+    ]
+   ],
+   "width": 1.0,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840058",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688373",
+   "osm": "way/1173688373",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421552,
+     44.5066602
+    ],
+    [
+     11.3422281,
+     44.5066506
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840059",
+   "stepCount": 15,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688377",
+   "osm": "way/1173688377",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421076,
+     44.5068185
+    ],
+    [
+     11.3420053,
+     44.5068324
+    ]
+   ],
+   "width": 1.2,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840056",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688378",
+   "osm": "way/1173688378",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421046,
+     44.5068074
+    ],
+    [
+     11.3420024,
+     44.5068214
+    ]
+   ],
+   "width": 1.2,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840056",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688379",
+   "osm": "way/1173688379",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421912,
+     44.5068016
+    ],
+    [
+     11.3422638,
+     44.506792
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840057",
+   "stepCount": 15,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688383",
+   "osm": "way/1173688383",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3419929,
+     44.5063689
+    ],
+    [
+     11.3418901,
+     44.5063824
+    ]
+   ],
+   "width": 1.2,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840062",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688384",
+   "osm": "way/1173688384",
+   "type": "escalator",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3419896,
+     44.506356
+    ],
+    [
+     11.3418867,
+     44.5063695
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840062",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688385",
+   "osm": "way/1173688385",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3420759,
+     44.5063508
+    ],
+    [
+     11.3421489,
+     44.5063413
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840063",
+   "stepCount": 15,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688387",
+   "osm": "way/1173688387",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3411137,
+     44.5067977
+    ],
+    [
+     11.3412142,
+     44.5067837
+    ]
+   ],
+   "width": 1.0,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840036",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688389",
+   "osm": "way/1173688389",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3411519,
+     44.5069415
+    ],
+    [
+     11.3412527,
+     44.5069274
+    ]
+   ],
+   "width": 1.2,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840029",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688391",
+   "osm": "way/1173688391",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3410316,
+     44.5064905
+    ],
+    [
+     11.3411315,
+     44.5064769
+    ]
+   ],
+   "width": 0.9,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840034",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688393",
+   "osm": "way/1173688393",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3409832,
+     44.5063078
+    ],
+    [
+     11.3410824,
+     44.5062939
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840033",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688395",
+   "osm": "way/1173688395",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3409464,
+     44.5061708
+    ],
+    [
+     11.341045,
+     44.5061577
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840032",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688397",
+   "osm": "way/1173688397",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3409095,
+     44.5060297
+    ],
+    [
+     11.3410084,
+     44.5060166
+    ]
+   ],
+   "width": 1.1,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840031",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1173688399",
+   "osm": "way/1173688399",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3408629,
+     44.5058547
+    ],
+    [
+     11.3409604,
+     44.5058422
+    ]
+   ],
+   "width": 1.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233840030",
+   "stepCount": 21,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1226982298",
+   "osm": "way/1226982298",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3401847,
+     44.5082578
+    ],
+    [
+     11.3401686,
+     44.5081951
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 5,
+   "stepSource": "tag OSM step_count",
+   "handrail": "no",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233591973",
+   "osm": "way/1233591973",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3431115,
+     44.5058776
+    ],
+    [
+     11.3431748,
+     44.5058683
+    ]
+   ],
+   "width": 3.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233591972",
+   "stepCount": 24,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233796551",
+   "osm": "way/1233796551",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436199,
+     44.5071416
+    ],
+    [
+     11.3435048,
+     44.5071584
+    ],
+    [
+     11.3433842,
+     44.5071761
+    ]
+   ],
+   "width": 2.5,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233796553",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233796552",
+   "osm": "way/1233796552",
+   "type": "escalator",
+   "levels": [
+    "K",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3436119,
+     44.5071188
+    ],
+    [
+     11.3434959,
+     44.5071355
+    ],
+    [
+     11.3433777,
+     44.5071524
+    ]
+   ],
+   "width": 2.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233796553",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233840068",
+   "osm": "way/1233840068",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3430528,
+     44.5062094
+    ],
+    [
+     11.3430842,
+     44.5062053
+    ],
+    [
+     11.3430873,
+     44.5062167
+    ],
+    [
+     11.3430903,
+     44.5062277
+    ],
+    [
+     11.3430588,
+     44.506232
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233840071",
+   "osm": "way/1233840071",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3430968,
+     44.5063796
+    ],
+    [
+     11.3431282,
+     44.5063752
+    ],
+    [
+     11.3431313,
+     44.5063862
+    ],
+    [
+     11.3431344,
+     44.5063977
+    ],
+    [
+     11.3431026,
+     44.506402
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912840",
+   "osm": "way/1233912840",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3430715,
+     44.5065406
+    ],
+    [
+     11.3429308,
+     44.5065597
+    ]
+   ],
+   "width": 1.4,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912839",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912846",
+   "osm": "way/1233912846",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3431083,
+     44.5066814
+    ],
+    [
+     11.3429672,
+     44.5067005
+    ]
+   ],
+   "width": 1.4,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912845",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912851",
+   "osm": "way/1233912851",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3431686,
+     44.5065273
+    ],
+    [
+     11.3432785,
+     44.5065124
+    ]
+   ],
+   "width": 1.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912844",
+   "stepCount": 19,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912852",
+   "osm": "way/1233912852",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3431336,
+     44.50652
+    ],
+    [
+     11.3431655,
+     44.5065159
+    ],
+    [
+     11.3431686,
+     44.5065273
+    ],
+    [
+     11.3431716,
+     44.5065383
+    ],
+    [
+     11.3431395,
+     44.5065427
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912854",
+   "osm": "way/1233912854",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3432053,
+     44.5066682
+    ],
+    [
+     11.3433149,
+     44.5066532
+    ]
+   ],
+   "width": 1.3,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912850",
+   "stepCount": 19,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912855",
+   "osm": "way/1233912855",
+   "type": "stairs",
+   "levels": [
+    "S",
+    "L0"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3431708,
+     44.5066609
+    ],
+    [
+     11.3432022,
+     44.5066568
+    ],
+    [
+     11.3432053,
+     44.5066682
+    ],
+    [
+     11.3432083,
+     44.5066792
+    ],
+    [
+     11.3431764,
+     44.5066835
+    ]
+   ],
+   "width": 0.8,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912850",
+   "stepCount": 20,
+   "stepSource": "tag OSM step_count",
+   "handrail": "yes",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912864",
+   "osm": "way/1233912864",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.34017,
+     44.5075016
+    ],
+    [
+     11.3404185,
+     44.5074669
+    ]
+   ],
+   "width": 1.8,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912866",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912865",
+   "osm": "way/1233912865",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3401639,
+     44.5074786
+    ],
+    [
+     11.3404125,
+     44.5074444
+    ]
+   ],
+   "width": 1.9,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912866",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912868",
+   "osm": "way/1233912868",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3401337,
+     44.5073692
+    ],
+    [
+     11.3403821,
+     44.5073345
+    ]
+   ],
+   "width": 1.8,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912867",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912869",
+   "osm": "way/1233912869",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3401275,
+     44.5073462
+    ],
+    [
+     11.3403761,
+     44.507312
+    ]
+   ],
+   "width": 1.9,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912867",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912871",
+   "osm": "way/1233912871",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3413354,
+     44.5073446
+    ],
+    [
+     11.3415839,
+     44.5073099
+    ]
+   ],
+   "width": 1.8,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912870",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912872",
+   "osm": "way/1233912872",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3413292,
+     44.5073216
+    ],
+    [
+     11.3415778,
+     44.5072874
+    ]
+   ],
+   "width": 1.9,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912870",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912874",
+   "osm": "way/1233912874",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3412991,
+     44.5072128
+    ],
+    [
+     11.3415475,
+     44.5071781
+    ]
+   ],
+   "width": 1.8,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912873",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1233912875",
+   "osm": "way/1233912875",
+   "type": "escalator",
+   "levels": [
+    "AV",
+    "H"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3412931,
+     44.5071899
+    ],
+    [
+     11.3415415,
+     44.5071556
+    ]
+   ],
+   "width": 1.9,
+   "widthStatus": "derived",
+   "widthSource": "misurata nella sagoma OSM room=stairs way/1233912873",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1266815389",
+   "osm": "way/1266815389",
+   "type": "stairs",
+   "levels": [
+    "L0"
+   ],
+   "sameLevel": true,
+   "coords": [
+    [
+     11.3348649,
+     44.5029259
+    ],
+    [
+     11.3348521,
+     44.5029382
+    ]
+   ],
+   "width": 2.4,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": 3,
+   "stepSource": "tag OSM step_count",
+   "handrail": "no",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1337476618",
+   "osm": "way/1337476618",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3421914,
+     44.5073103
+    ],
+    [
+     11.3418597,
+     44.5073572
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "s3d-1337476619",
+   "osm": "way/1337476619",
+   "type": "escalator",
+   "levels": [
+    "H",
+    "K"
+   ],
+   "sameLevel": false,
+   "coords": [
+    [
+     11.3418653,
+     44.5073802
+    ],
+    [
+     11.3421977,
+     44.5073338
+    ]
+   ],
+   "width": 1.6,
+   "widthStatus": "approximate",
+   "widthSource": "valore standard (nessuna misura in OSM)",
+   "stepCount": null,
+   "stepSource": "calcolati dal dislivello (alzata 16 cm)",
+   "handrail": null,
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  }
+ ]
+}

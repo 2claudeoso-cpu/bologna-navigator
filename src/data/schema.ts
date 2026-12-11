@@ -127,6 +127,28 @@ export const LandmarkFile = z.object({
 });
 export type LandmarkFile = z.infer<typeof LandmarkFile>;
 
+/** Scale fisse e mobili in 3D (scripts/py/build_stairs3d.py): tracciato dal piano basso al piano alto. */
+export const Stair3D = z.object({
+  id: z.string(),
+  osm: z.string(),
+  type: z.enum(["stairs", "escalator"]),
+  levels: z.array(Level).min(1),
+  sameLevel: z.boolean(),
+  coords: z.array(LonLat).min(2),
+  width: z.number().positive(),
+  widthStatus: z.enum(["osm", "derived", "approximate"]),
+  widthSource: z.string(),
+  stepCount: z.number().int().positive().nullable(),
+  stepSource: z.string(),
+  handrail: z.string().nullable().optional(),
+  existence: Existence,
+  position: Position,
+  sources: z.array(z.string()),
+});
+export type Stair3D = z.infer<typeof Stair3D>;
+export const Stairs3DFile = z.object({ generated: z.string(), attribution: z.string(), riserM: z.number(), items: z.array(Stair3D) });
+export type Stairs3DFile = z.infer<typeof Stairs3DFile>;
+
 export const AssetStatus = z.enum(["unknown", "in_service", "out_of_service"]);
 export type AssetStatus = z.infer<typeof AssetStatus>;
 

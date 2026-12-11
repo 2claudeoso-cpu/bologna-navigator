@@ -107,8 +107,12 @@ function layers3d(p: Palette): LayerSpecification[] {
     ["room", "indoor-room"], p.room,
     "indoor-column", p.column,
     "hall-envelope", p.approx,
-    "elevator", "#0b4ea2",
+    "elevator", "#7fa6d6",
     "escalator", p.escalator,
+    "stair-step", "#a8a296",
+    "esc-step", "#5f6873",
+    "handrail", "#2b2f36",
+    "esc-glass", "#9fc3e8",
     "path", "#a8a397",
     "steps", p.steps,
     p.walk,
@@ -128,7 +132,9 @@ function layers3d(p: Palette): LayerSpecification[] {
     ),
     // ingombro stimato della hall AV: sempre tenue, per non sembrare un pavimento mappato
     extr("3d:approx", "stack3d", ["==", ["get", "kind"], "hall-envelope"], { "fill-extrusion-color": p.approx, "fill-extrusion-opacity": 0.18 }),
-    extr("3d:vertical", "stack3d", ["==", ["get", "level"], "vertical"], { "fill-extrusion-color": color, "fill-extrusion-opacity": 0.9 }),
+    // scale e scale mobili a gradini (piene) · vetri delle balaustre e vani ascensore (trasparenti)
+    extr("3d:stairs", "stack3d", ["in", ["get", "kind"], ["literal", ["stair-step", "esc-step", "handrail"]]], { "fill-extrusion-color": color, "fill-extrusion-opacity": 1 }),
+    extr("3d:glass", "stack3d", ["in", ["get", "kind"], ["literal", ["esc-glass", "elevator"]]], { "fill-extrusion-color": color, "fill-extrusion-opacity": 0.38 }),
     extr("3d:route", "route3d", ["boolean", true], {
       "fill-extrusion-color": ["case", ["get", "active"], p.approx, ["==", ["get", "kind"], "route-approx"], p.approx, "#0b4ea2"] as never,
       "fill-extrusion-opacity": 0.95,

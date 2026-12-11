@@ -33,7 +33,7 @@ export function registerSw() {
 }
 
 /** URL dei dati essenziali per l'uso offline (oltre all'app). */
-export const OFFLINE_DATA = ["data/pois.json", "data/assets.json", "data/landmarks.json", "data/graph.json", ...["L0", "S", "K", "H", "AV"].map((l) => `data/levels/${l}.geojson`)];
+export const OFFLINE_DATA = ["data/pois.json", "data/assets.json", "data/landmarks.json", "data/stairs3d.json", "data/graph.json", ...["L0", "S", "K", "H", "AV"].map((l) => `data/levels/${l}.geojson`)];
 
 export interface OfflineReport {
   cachedFiles: number;

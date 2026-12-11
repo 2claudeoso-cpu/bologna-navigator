@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { LEVEL_BASE, LEVEL_ORDER, buildStack, routeStack, segmentRect, square } from "../../src/map/stack3d";
+import { DEPTH_M, LEVEL_BASE, LEVEL_ORDER, Z_OFFSET, buildStack, routeStack, segmentRect, square, stairFeatures, stairZ } from "../../src/map/stack3d";
+import { Stairs3DFile } from "../../src/data/schema";
 import { horizontalDistanceM, Router } from "../../src/routing/router";
 import { buildInstructions } from "../../src/routing/instructions";
 import { assetFile, graph, poi } from "./data";
@@ -20,7 +21,39 @@ describe("vista 3D", () => {
     expect(LEVEL_BASE.S).toBeLessThan(LEVEL_BASE.L0);
   });
 
-  const stack = buildStack(levels, assetFile.assets);
+  it("quote in scala vera: uguali a quelle di graph.json (con la loro fonte)", () => {
+    for (const l of LEVEL_ORDER) {
+      expect(DEPTH_M[l]).toBe(graph.levels[l]!.z);
+      expect(LEVEL_BASE[l]).toBe(Z_OFFSET + graph.levels[l]!.z);
+    }
+  });
+
+  const stairs = Stairs3DFile.parse(JSON.parse(readFileSync(join(__dirname, "..", "..", "data", "processed", "stairs3d.json"), "utf-8"))).items;
+
+  it("scale 3D: gradini alla larghezza della rampa, dal piano basso a quello alto", () => {
+    expect(stairs.length).toBeGreaterThan(80);
+    for (const s of stairs) {
+      const f = stairFeatures(s);
+      const steps = f.filter((x) => x.properties.kind === "stair-step" || x.properties.kind === "esc-step");
+      expect(steps.length, s.id).toBeGreaterThan(0);
+      const { z0, z1, steps: n } = stairZ(s);
+      expect(Math.max(...steps.map((x) => x.properties.top))).toBeCloseTo(z1, 5);
+      expect(Math.min(...steps.map((x) => x.properties.top))).toBeGreaterThan(z0);
+      if (s.type === "stairs" && s.stepCount) expect(steps.length).toBe(s.stepCount);
+      if (s.type === "stairs") expect(n).toBe(steps.length);
+      // larghezza del gradino = larghezza della rampa
+      const ring = steps[0]!.geometry.coordinates[0] as Array<[number, number]>;
+      expect(horizontalDistanceM(ring[0]!, ring[3]!)).toBeCloseTo(s.width, 1);
+    }
+  });
+
+  it("larghezze: misura OSM o dalla sagoma dove c'è, altrimenti stimata e dichiarata", () => {
+    const derived = stairs.filter((s) => s.widthStatus !== "approximate");
+    expect(derived.length).toBeGreaterThan(40);
+    for (const s of stairs) expect(s.widthSource.length).toBeGreaterThan(5);
+  });
+
+  const stack = buildStack(levels, assetFile.assets, stairs);
 
   it("ogni piano ha prismi e ognuno sta tra la base del suo piano e quella successiva", () => {
     for (const l of LEVEL_ORDER) {
@@ -34,8 +67,9 @@ describe("vista 3D", () => {
     }
   });
 
-  it("gli ascensori sono colonne che coprono tutti i piani che servono", () => {
+  it("gli ascensori sono vani vuoti che coprono tutti i piani che servono", () => {
     const cols = stack.features.filter((f) => f.properties.kind === "elevator");
+    for (const c of cols) expect((c.geometry as { coordinates: unknown[] }).coordinates).toHaveLength(2);
     expect(cols).toHaveLength(assetFile.assets.filter((a) => a.type === "elevator").length);
     const lk = assetFile.assets.find((a) => a.levels.join() === "L0,K,H")!;
     const col = cols.find((c) => c.properties.name === lk.name)!;

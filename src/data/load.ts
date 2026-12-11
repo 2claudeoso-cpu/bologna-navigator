@@ -1,5 +1,5 @@
 import type { FeatureCollection } from "geojson";
-import { AssetFile, Graph, LandmarkFile, Level, PoiFile } from "./schema";
+import { AssetFile, Graph, LandmarkFile, Level, PoiFile, Stairs3DFile } from "./schema";
 
 export const LEVELS: Level[] = ["L0", "S", "K", "H", "AV"];
 
@@ -47,4 +47,11 @@ export function loadGraph(): Promise<Graph> {
     return x;
   });
   return graphPromise;
+}
+
+let stairsPromise: Promise<Stairs3DFile> | null = null;
+/** Scale 3D: servono solo nella vista 3D, quindi si caricano la prima volta che la si apre. */
+export function loadStairs3D(): Promise<Stairs3DFile> {
+  stairsPromise ??= getJson("stairs3d.json").then((s) => Stairs3DFile.parse(s));
+  return stairsPromise;
 }

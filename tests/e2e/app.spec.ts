@@ -106,7 +106,7 @@ test("collegamenti tra piani e sezione verticale", async ({ page }) => {
 
 test("vista 3D con piani impilati", async ({ page }) => {
   await page.getByRole("button", { name: "Passa alla vista 3D" }).click();
-  await expect(page.getByText(/piani distanziati di \d+ m, non in scala/)).toBeVisible();
+  await expect(page.getByText(/quote reali/)).toBeVisible();
   await page.waitForTimeout(1500);
   await shot(page, "09-3d");
 });
@@ -142,7 +142,7 @@ test("offline: dopo la prima visita app, mappa, ricerca e percorsi funzionano se
   await expect(sec).toContainText("cambi di piano");
   await tab(page, "Preferiti").click();
   await expect(page.getByTestId("offline-card")).toContainText("Senza rete");
-  await expect(page.getByTestId("offline-card")).toContainText("10/10 file");
+  await expect(page.getByTestId("offline-card")).toContainText("11/11 file");
   await shot(page, "13-offline");
   await context.setOffline(false);
 });

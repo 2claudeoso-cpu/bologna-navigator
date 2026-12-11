@@ -1,7 +1,6 @@
 import { useApp } from "../app/state";
 import { LEVELS } from "../data/load";
 import type { Level } from "../data/schema";
-import { LEVEL_SPACING_M } from "../map/stack3d";
 import { FLOOR, fmtFloor, floorLabel } from "../data/floors";
 
 /** Etichette brevi per il selettore (verticale, dall'alto al basso come i piani reali): il numero del piano. */
@@ -43,7 +42,7 @@ export function LevelTitle() {
       </div>
       {state.mode3d && (
         <div className="glass pointer-events-none rounded-full px-3 py-0.5 text-[12px] font-semibold text-ink-2">
-          3D: piani distanziati di {LEVEL_SPACING_M} m, non in scala · tocca un piano
+          3D: quote reali (0 … −23 m), scale a misura · tocca un piano
         </div>
       )}
       {!state.mode3d && hasEnvelope && (

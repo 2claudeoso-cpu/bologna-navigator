@@ -5,8 +5,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./worker";
 import { useApp } from "../app/state";
 import { LAYERS_3D_LEVELS, applyLevelVisibility, buildStyle } from "./style";
-import { buildStack, meStack, routeStack } from "./stack3d";
-import type { Level } from "../data/schema";
+import { LEVEL_BASE, buildStack, meStack, routeStack } from "./stack3d";
+import type { Level, Stair3D } from "../data/schema";
+import { loadStairs3D } from "../data/load";
 import { renderMarkers } from "./markers";
 import { escalatorArrows } from "./connectors";
 import { applyRouteFilters, routeGeoJSON, setRouteData } from "./route";
@@ -51,6 +52,8 @@ export function MapView() {
   const sync3dRef = useRef<() => void>(() => {});
   const stackRef = useRef<ReturnType<typeof buildStack> | null>(null);
   const stackLoadedRef = useRef(new WeakSet<object>());
+  const stairsRef = useRef<Stair3D[] | null>(null);
+  const stairsLoadingRef = useRef(false);
   const meFc = useRef<FeatureCollection>({ type: "FeatureCollection", features: [] });
 
   const instructions = routeState.status === "ok" ? routeState.instructions : null;
@@ -74,6 +77,8 @@ export function MapView() {
       attributionControl: { compact: true },
     });
     map.touchZoomRotate.enableRotation();
+    // in 3D la camera punta a metà profondità della stazione (i piani sono alzati di Z_OFFSET)
+    map.setCenterClampedToGround(false);
     // barra della scala in metri (in basso a sinistra, sopra la barra delle sezioni)
     map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 110 }), "bottom-left");
     // freccia per il verso delle scale mobili, disegnata al volo (lo stile non ha sprite)
@@ -167,8 +172,20 @@ export function MapView() {
       const a = appRef.current;
       if (!a.state.mode3d) return;
       const src = map.getSource("stack3d") as GeoJSONSource | undefined;
+      // scale 3D: caricate alla prima apertura del 3D, poi la pila si ricostruisce con i gradini
+      if (!stairsRef.current && !stairsLoadingRef.current) {
+        stairsLoadingRef.current = true;
+        loadStairs3D()
+          .then((f) => {
+            stairsRef.current = f.items;
+            stackRef.current = null;
+            stackLoadedRef.current = new WeakSet();
+            sync3d();
+          })
+          .catch(() => showToast("Scale 3D non disponibili: mostro solo i piani."));
+      }
       if (src && !stackLoadedRef.current.has(src)) {
-        stackRef.current ??= buildStack(a.data.levels, a.data.assets.assets);
+        stackRef.current ??= buildStack(a.data.levels, a.data.assets.assets, stairsRef.current ?? []);
         src.setData(stackRef.current as never);
         stackLoadedRef.current.add(src);
       }
@@ -195,6 +212,8 @@ export function MapView() {
     applyLevelVisibility(map, state.level, state.mode3d);
     applyRouteFilters(map, state.level, state.travel ? state.stepIndex : null);
     sync3dRef.current();
+    if (state.mode3d) map.easeTo({ elevation: LEVEL_BASE[state.level] - 4, duration: reducedMotion ? 0 : 500 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.level, state.mode3d, state.travel, state.stepIndex]);
 
   // dati 3D dinamici: percorso e posizione
@@ -325,9 +344,9 @@ export function MapView() {
     const z = map.getZoom();
     map.easeTo(
       state.mode3d
-        ? // la pila è sopra il terreno (fino a ~140 m): il padding in alto abbassa la scena sullo schermo
-          { pitch: 58, zoom: Math.min(z, 16.9), padding: { top: 320, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 700 }
-        : { pitch: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 500 },
+        ? // quote vere: la stazione è profonda 23 m, serve avvicinarsi per vedere scale e gradini
+          { pitch: 62, zoom: Math.max(z, 17.8), elevation: LEVEL_BASE[appRef.current.state.level] - 4, padding: { top: 120, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 700 }
+        : { pitch: 0, elevation: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 500 },
     );
   }, [state.mode3d, reducedMotion]);
 

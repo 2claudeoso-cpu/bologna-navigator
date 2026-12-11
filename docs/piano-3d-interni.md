@@ -131,3 +131,11 @@ Due modi che si completano.
 ## Ordine consigliato
 
 Fase 9 (2D leggibile), poi 10 (3D), poi 11A (omino nel modello), poi 11B (foto), poi 12. La 9 da sola risolve gran parte del "non si capisce nulla".
+- Fase 10 (prima parte, su richiesta: "leva le colonne, scale in 3D a dimensione reale"). Fatta con MapLibre, Three.js non è ancora servito:
+  - quote verticali vere;
+  - 100 rampe costruite gradino per gradino. Larghezza: 1 da OSM, 48 misurate nelle sagome `room=stairs`, 51 stimate e dichiarate;
+  - scale mobili con balaustre in vetro;
+  - corrimano;
+  - vani ascensore trasparenti.
+
+  Resta da fare: pareti e banchine con il bordo giallo, contorni neri, Three.js per la vista interna (Fase 11).
