@@ -1,0 +1,3042 @@
+{
+ "generated": "2026-12-11",
+ "osmBase": "2026-07-28T02:16:18Z",
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+ "sources": [
+  {
+   "id": "osm",
+   "label": "OpenStreetMap (ODbL)",
+   "url": "https://www.openstreetmap.org",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "rfi-boc",
+   "label": "RFI – Bologna Centrale",
+   "url": "https://www.rfi.it/it/stazioni/bologna-centrale.html",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "rfi-boc-av",
+   "label": "RFI – Bologna Centrale AV",
+   "url": "https://www.rfi.it/it/stazioni/bologna-centrale-av.html",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "fs-av",
+   "label": "FS Italiane – Bologna Centrale AV",
+   "url": "https://www.fsitaliane.it/it/innovazione/tecnologie-per-i-trasporti/le-principali-stazioni-av/bologna-centrale-av.html",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "gs-pt",
+   "label": "Grandi Stazioni – planimetria Piano Terra (ART 106)",
+   "url": "https://www.grandistazioni.it/content/dam/gs_rail/allegati/grandistazioni_2014/ART106_BOC_PT.pdf",
+   "accessed": "2026-12-11"
+  }
+ ],
+ "pois": [
+  {
+   "id": "plat-1",
+   "name": "Binario 1",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3422966,
+     44.5061429
+    ]
+   },
+   "nodeId": "plat-1@L0",
+   "info": {
+    "ref": "1",
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003995"
+  },
+  {
+   "id": "plat-1e",
+   "name": "Binario 1 Est",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3488451,
+     44.5051148
+    ]
+   },
+   "nodeId": "plat-1e@L0",
+   "info": {
+    "ref": "1/2 Est",
+    "accessDerivation": "nessuna via OSM sulla banchina: accesso dedotto per prossimità (da verificare)",
+    "sharedWith": [
+     "2 Est"
+    ],
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003989"
+  },
+  {
+   "id": "plat-1w",
+   "name": "Binario 1 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3399945,
+     44.5064237
+    ]
+   },
+   "nodeId": "plat-1w@L0",
+   "info": {
+    "ref": "1 Ovest",
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173387758"
+  },
+  {
+   "id": "plat-10",
+   "name": "Binario 10",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3422931,
+     44.5067698
+    ]
+   },
+   "nodeId": "plat-10@L0",
+   "info": {
+    "ref": "10",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447736892"
+  },
+  {
+   "id": "plat-11",
+   "name": "Binario 11",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3436025,
+     44.5066338
+    ]
+   },
+   "nodeId": "plat-11@L0",
+   "info": {
+    "ref": "11",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173688418"
+  },
+  {
+   "id": "plat-16",
+   "name": "Binario 16",
+   "category": "platform",
+   "level": "AV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3412758,
+     44.5072029
+    ]
+   },
+   "nodeId": "plat-16@AV",
+   "info": {
+    "ref": "16;17",
+    "hallNote": "Il tratto centrale della hall AV (−15 m) non è mappato su OSM: il percorso lo attraversa con archi approssimati.",
+    "sharedWith": [
+     "17"
+    ],
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc-av",
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447910982"
+  },
+  {
+   "id": "plat-17",
+   "name": "Binario 17",
+   "category": "platform",
+   "level": "AV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3412758,
+     44.5072029
+    ]
+   },
+   "nodeId": "plat-17@AV",
+   "info": {
+    "ref": "16;17",
+    "hallNote": "Il tratto centrale della hall AV (−15 m) non è mappato su OSM: il percorso lo attraversa con archi approssimati.",
+    "sharedWith": [
+     "16"
+    ],
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc-av",
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447910982"
+  },
+  {
+   "id": "plat-18",
+   "name": "Binario 18",
+   "category": "platform",
+   "level": "AV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3430861,
+     44.507096
+    ]
+   },
+   "nodeId": "plat-18@AV",
+   "info": {
+    "ref": "18;19",
+    "hallNote": "Il tratto centrale della hall AV (−15 m) non è mappato su OSM: il percorso lo attraversa con archi approssimati.",
+    "sharedWith": [
+     "19"
+    ],
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc-av",
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233912859"
+  },
+  {
+   "id": "plat-19",
+   "name": "Binario 19",
+   "category": "platform",
+   "level": "AV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3430861,
+     44.507096
+    ]
+   },
+   "nodeId": "plat-19@AV",
+   "info": {
+    "ref": "18;19",
+    "hallNote": "Il tratto centrale della hall AV (−15 m) non è mappato su OSM: il percorso lo attraversa con archi approssimati.",
+    "sharedWith": [
+     "18"
+    ],
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc-av",
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233912859"
+  },
+  {
+   "id": "plat-2e",
+   "name": "Binario 2 Est",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3488451,
+     44.5051148
+    ]
+   },
+   "nodeId": "plat-2e@L0",
+   "info": {
+    "ref": "1/2 Est",
+    "accessDerivation": "nessuna via OSM sulla banchina: accesso dedotto per prossimità (da verificare)",
+    "sharedWith": [
+     "1 Est"
+    ],
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003989"
+  },
+  {
+   "id": "plat-2w",
+   "name": "Binario 2 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3402612,
+     44.5062841
+    ]
+   },
+   "nodeId": "plat-2w@L0",
+   "info": {
+    "ref": "2 Ovest",
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003998"
+  },
+  {
+   "id": "plat-3",
+   "name": "Binario 3",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3427996,
+     44.5062329
+    ]
+   },
+   "nodeId": "plat-3@L0",
+   "info": {
+    "ref": "3",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173646865"
+  },
+  {
+   "id": "plat-3e",
+   "name": "Binario 3 Est",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3478861,
+     44.505166
+    ]
+   },
+   "nodeId": "plat-3e@L0",
+   "info": {
+    "ref": "3/4 Est",
+    "accessDerivation": "nessuna via OSM sulla banchina: accesso dedotto per prossimità (da verificare)",
+    "sharedWith": [
+     "4 Est"
+    ],
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003996"
+  },
+  {
+   "id": "plat-3w",
+   "name": "Binario 3 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3398646,
+     44.5062965
+    ]
+   },
+   "nodeId": "plat-3w@L0",
+   "info": {
+    "ref": "3 Ovest",
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173688405"
+  },
+  {
+   "id": "plat-4",
+   "name": "Binario 4",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3425862,
+     44.5063028
+    ]
+   },
+   "nodeId": "plat-4@L0",
+   "info": {
+    "ref": "4",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447736890"
+  },
+  {
+   "id": "plat-4e",
+   "name": "Binario 4 Est",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3478861,
+     44.505166
+    ]
+   },
+   "nodeId": "plat-4e@L0",
+   "info": {
+    "ref": "3/4 Est",
+    "accessDerivation": "nessuna via OSM sulla banchina: accesso dedotto per prossimità (da verificare)",
+    "sharedWith": [
+     "3 Est"
+    ],
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003996"
+  },
+  {
+   "id": "plat-4w",
+   "name": "Binario 4 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3393179,
+     44.5062669
+    ]
+   },
+   "nodeId": "plat-4w@L0",
+   "info": {
+    "ref": "4 Ovest",
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173688404"
+  },
+  {
+   "id": "plat-5w",
+   "name": "Binario 5 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3393203,
+     44.5062315
+    ]
+   },
+   "nodeId": "plat-5w@L0",
+   "info": {
+    "ref": "5 Ovest",
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448004001"
+  },
+  {
+   "id": "plat-6",
+   "name": "Binario 6",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3421316,
+     44.506501
+    ]
+   },
+   "nodeId": "plat-6@L0",
+   "info": {
+    "ref": "6",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447736885"
+  },
+  {
+   "id": "plat-6w",
+   "name": "Binario 6 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.338715,
+     44.5062353
+    ]
+   },
+   "nodeId": "plat-6w@L0",
+   "info": {
+    "ref": "6/7 Ovest",
+    "accessDerivation": "nessuna via OSM sulla banchina: accesso dedotto per prossimità (da verificare)",
+    "sharedWith": [
+     "7 Ovest"
+    ],
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003993"
+  },
+  {
+   "id": "plat-7",
+   "name": "Binario 7",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3423501,
+     44.5065097
+    ]
+   },
+   "nodeId": "plat-7@L0",
+   "info": {
+    "ref": "7",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173646866"
+  },
+  {
+   "id": "plat-7w",
+   "name": "Binario 7 Ovest",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.338715,
+     44.5062353
+    ]
+   },
+   "nodeId": "plat-7w@L0",
+   "info": {
+    "ref": "6/7 Ovest",
+    "accessDerivation": "nessuna via OSM sulla banchina: accesso dedotto per prossimità (da verificare)",
+    "sharedWith": [
+     "6 Ovest"
+    ],
+    "rfiAccess": [
+     "in piano o rampa"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/448003993"
+  },
+  {
+   "id": "plat-8",
+   "name": "Binario 8",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3415284,
+     44.5067256
+    ]
+   },
+   "nodeId": "plat-8@L0",
+   "info": {
+    "ref": "8",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447736887"
+  },
+  {
+   "id": "plat-9",
+   "name": "Binario 9",
+   "category": "platform",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3417308,
+     44.5067355
+    ]
+   },
+   "nodeId": "plat-9@L0",
+   "info": {
+    "ref": "9",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "osm",
+    "rfi-boc",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1173646867"
+  },
+  {
+   "id": "plat-2",
+   "name": "Binario 2",
+   "category": "platform",
+   "level": "L0",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Esistenza confermata da RFI (elenco binari con ascensore) ma nessuna banchina con questo numero su OSM né sulla planimetria GS: posizione da rilevare.",
+    "rfiAccess": [
+     "ascensore"
+    ]
+   },
+   "sources": [
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "poi-node-1223006474",
+   "name": "Burger King",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3438866,
+     44.5052204
+    ]
+   },
+   "nodeId": "poi-node-1223006474@L0",
+   "info": {
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "brand": "Burger King",
+    "website": "https://www.burgerking.it/ristoranti/emilia-romagna/bologna/burger-king-bologna-stazione/",
+    "phone": "+39 051 251603",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1223006474"
+  },
+  {
+   "id": "poi-node-2552540099",
+   "name": "Patelli",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3457142,
+     44.5050716
+    ]
+   },
+   "nodeId": "poi-node-2552540099@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/2552540099"
+  },
+  {
+   "id": "poi-node-2558820997",
+   "name": "Scambio",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3437914,
+     44.5057873
+    ]
+   },
+   "nodeId": "poi-node-2558820997@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/2558820997"
+  },
+  {
+   "id": "poi-node-2942610556",
+   "name": "La Bottega",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3441839,
+     44.507274
+    ]
+   },
+   "nodeId": "poi-node-2942610556@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/2942610556"
+  },
+  {
+   "id": "poi-node-2942610557",
+   "name": "Bar Tabacchi \"Dè Carracci\"",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3418397,
+     44.5075886
+    ]
+   },
+   "nodeId": "poi-node-2942610557@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/2942610557"
+  },
+  {
+   "id": "poi-node-4265119875",
+   "name": "Bar Stazione",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3412397,
+     44.505293
+    ]
+   },
+   "nodeId": "poi-node-4265119875@L0",
+   "info": {
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4265119875"
+  },
+  {
+   "id": "poi-node-4265119876",
+   "name": "Trattoria Da Romano",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3392871,
+     44.5052925
+    ]
+   },
+   "nodeId": "poi-node-4265119876@L0",
+   "info": {
+    "opening_hours": "Mo-Sa 12:00-14:30,19:00-22:30",
+    "website": "https://www.trattoriaromano.it/",
+    "phone": "+39 051 255504",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4265119876"
+  },
+  {
+   "id": "poi-node-4449687705",
+   "name": "Kiss & Ride",
+   "category": "parking",
+   "level": "K",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3432914,
+     44.5069839
+    ]
+   },
+   "nodeId": "poi-node-4449687705@K",
+   "info": {
+    "wheelchair": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4449687705"
+  },
+  {
+   "id": "poi-node-4449687706",
+   "name": "Kiss & Ride",
+   "category": "taxi",
+   "level": "K",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3432992,
+     44.5070137
+    ]
+   },
+   "nodeId": "poi-node-4449687706@K",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4449687706"
+  },
+  {
+   "id": "poi-node-4449749684",
+   "name": "Servizi igienici",
+   "category": "toilets",
+   "level": "S",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3428766,
+     44.5059848
+    ]
+   },
+   "nodeId": "poi-node-4449749684@S",
+   "info": {
+    "wheelchair": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4449749684"
+  },
+  {
+   "id": "poi-node-4551050190",
+   "name": "Yuzuya",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3423738,
+     44.5079588
+    ]
+   },
+   "nodeId": "poi-node-4551050190@L0",
+   "info": {
+    "opening_hours": "Tu-Sa 12:00-15:00; Tu-Th 19:00-23:00; Fr-Sa 18:30-22:00",
+    "website": "https://www.yuzuya.it/",
+    "phone": "+39 051 041 5021",
+    "linkNote": "collegato al percorso più vicino a 51 m: tratto finale approssimato",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4551050190"
+  },
+  {
+   "id": "poi-node-4688729893",
+   "name": "Chen Shi",
+   "category": "market",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3414408,
+     44.5050442
+    ]
+   },
+   "nodeId": "poi-node-4688729893@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4688729893"
+  },
+  {
+   "id": "poi-node-4688764689",
+   "name": "Caffè & Tortellini",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3415201,
+     44.505225
+    ]
+   },
+   "nodeId": "poi-node-4688764689@L0",
+   "info": {
+    "opening_hours": "Mo-Sa 07:00-22:00; Su 08:30-22:00",
+    "wheelchair": "yes",
+    "operator": "AB 1982 Srl",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4688764689"
+  },
+  {
+   "id": "poi-node-4689077491",
+   "name": "Gamberini",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3419378,
+     44.5061334
+    ]
+   },
+   "nodeId": "poi-node-4689077491@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 06:00-20:30",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4689077491"
+  },
+  {
+   "id": "poi-node-4708054502",
+   "name": "Casa del Pneumatico",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3394817,
+     44.5053966
+    ]
+   },
+   "nodeId": "poi-node-4708054502@L0",
+   "info": {
+    "opening_hours": "Mo-Fr 08:00-12:00, 14:00-18:00; Sa 08:00-12:00",
+    "website": "https://www.gommebologna.it/",
+    "phone": "+39051255522",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4708054502"
+  },
+  {
+   "id": "poi-node-4708078898",
+   "name": "Tabellini",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3411293,
+     44.505057
+    ]
+   },
+   "nodeId": "poi-node-4708078898@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4708078898"
+  },
+  {
+   "id": "poi-node-4708108290",
+   "name": "Metacasa",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3408738,
+     44.5053634
+    ]
+   },
+   "nodeId": "poi-node-4708108290@L0",
+   "info": {
+    "opening_hours": "Mo-Fr 09:00-18:00",
+    "website": "https://www.metacasa.ai/",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4708108290"
+  },
+  {
+   "id": "poi-node-4708138390",
+   "name": "Tabacchi",
+   "category": "tobacco",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3401546,
+     44.5054937
+    ]
+   },
+   "nodeId": "poi-node-4708138390@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4708138390"
+  },
+  {
+   "id": "poi-node-4708386391",
+   "name": "Bancomat",
+   "category": "atm",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3420082,
+     44.5058257
+    ]
+   },
+   "nodeId": "poi-node-4708386391@L0",
+   "info": {
+    "operator": "Intesa Sanpaolo",
+    "brand": "Intesa Sanpaolo",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4708386391"
+  },
+  {
+   "id": "poi-node-4708388390",
+   "name": "Trenitalia",
+   "category": "ticket_machine",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.341948,
+     44.5057361
+    ]
+   },
+   "nodeId": "poi-node-4708388390@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4708388390"
+  },
+  {
+   "id": "poi-node-4786546422",
+   "name": "La Bottega Tosca",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3422603,
+     44.5075213
+    ]
+   },
+   "nodeId": "poi-node-4786546422@L0",
+   "info": {
+    "opening_hours": "Mo-Su 07:00-20:00",
+    "phone": "+39 051 18898961",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4786546422"
+  },
+  {
+   "id": "poi-node-5155961648",
+   "name": "Despar",
+   "category": "market",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3440116,
+     44.505694
+    ]
+   },
+   "nodeId": "poi-node-5155961648@L0",
+   "info": {
+    "opening_hours": "Mo-Sa 07:00-21:00; Su 08:30-20:00",
+    "brand": "Despar",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/5155961648"
+  },
+  {
+   "id": "poi-node-5563812030",
+   "name": "Bella Istanbul 3",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3415834,
+     44.5076143
+    ]
+   },
+   "nodeId": "poi-node-5563812030@L0",
+   "info": {
+    "website": "https://www.facebook.com/BellaIstanbul3/",
+    "phone": "+39 328 646 4635",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/5563812030"
+  },
+  {
+   "id": "poi-node-9885107364",
+   "name": "Il Brugio",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3464559,
+     44.5076102
+    ]
+   },
+   "nodeId": "poi-node-9885107364@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/9885107364"
+  },
+  {
+   "id": "poi-node-9885107368",
+   "name": "Carusi",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3461193,
+     44.5077102
+    ]
+   },
+   "nodeId": "poi-node-9885107368@L0",
+   "info": {
+    "website": "https://www.carusi.it/",
+    "phone": "+39051357243",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/9885107368"
+  },
+  {
+   "id": "poi-node-9885107369",
+   "name": "Pane e companatico",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3460369,
+     44.5073881
+    ]
+   },
+   "nodeId": "poi-node-9885107369@L0",
+   "info": {
+    "opening_hours": "Tu-Fr 07:00-14:15,17:00-19:30; Sa 07:00-14:00,17:00-19:30; Mo 07:00-14:15,16:30-19:30",
+    "operator": "Panifico Martinelli",
+    "phone": "+39051356635",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/9885107369"
+  },
+  {
+   "id": "poi-node-9885107371",
+   "name": "Margad",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3459154,
+     44.5070572
+    ]
+   },
+   "nodeId": "poi-node-9885107371@L0",
+   "info": {
+    "opening_hours": "Mo-We,Fr,Sa 09:00-12:30,15:30-19:00; Th 09:00-12:30",
+    "phone": "+39051356636",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/9885107371"
+  },
+  {
+   "id": "poi-node-9969405841",
+   "name": "Azzurra Cafè",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3457385,
+     44.5051531
+    ]
+   },
+   "nodeId": "poi-node-9969405841@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/9969405841"
+  },
+  {
+   "id": "poi-node-10312167809",
+   "name": "Panfé",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3440706,
+     44.505494
+    ]
+   },
+   "nodeId": "poi-node-10312167809@L0",
+   "info": {
+    "operator": "Panfé S.r.l.",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/10312167809"
+  },
+  {
+   "id": "poi-node-10720768555",
+   "name": "Giunti al Punto",
+   "category": "newsstand",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3418889,
+     44.505988
+    ]
+   },
+   "nodeId": "poi-node-10720768555@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 08:00-20:00",
+    "brand": "Giunti al Punto",
+    "phone": "+39 051 422 0838",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/10720768555"
+  },
+  {
+   "id": "poi-node-10839820987",
+   "name": "Il Bazar - Futuro Star",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3397322,
+     44.5078607
+    ]
+   },
+   "nodeId": "poi-node-10839820987@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/10839820987"
+  },
+  {
+   "id": "poi-node-11014587905",
+   "name": "La Casa de las Carcasas",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3418742,
+     44.5059177
+    ]
+   },
+   "nodeId": "poi-node-11014587905@L0",
+   "info": {
+    "brand": "La Casa de las Carcasas",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11014587905"
+  },
+  {
+   "id": "poi-node-11591410933",
+   "name": "Bancomat",
+   "category": "atm",
+   "level": "S",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3429369,
+     44.5058946
+    ]
+   },
+   "nodeId": "poi-node-11591410933@S",
+   "info": {
+    "operator": "Euronet",
+    "brand": "Euronet"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11591410933"
+  },
+  {
+   "id": "poi-node-11591410934",
+   "name": "12oz",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3439071,
+     44.5054001
+    ]
+   },
+   "nodeId": "poi-node-11591410934@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11591410934"
+  },
+  {
+   "id": "poi-node-11653272702",
+   "name": "Panfè",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3419034,
+     44.5060541
+    ]
+   },
+   "nodeId": "poi-node-11653272702@L0",
+   "info": {
+    "operator": "Panfè S.r.l.",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11653272702"
+  },
+  {
+   "id": "poi-node-11653272707",
+   "name": "Rossopomodoro",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3425104,
+     44.5060486
+    ]
+   },
+   "nodeId": "poi-node-11653272707@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 11:00-22:00",
+    "brand": "Rossopomodoro",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11653272707"
+  },
+  {
+   "id": "poi-node-11726698814",
+   "name": "Chef Express",
+   "category": "cafe",
+   "level": "H",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3445911,
+     44.5068326
+    ]
+   },
+   "nodeId": "poi-node-11726698814@H",
+   "info": {
+    "wheelchair": "yes",
+    "linkNote": "collegato al percorso più vicino a 49 m: tratto finale approssimato"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11726698814"
+  },
+  {
+   "id": "poi-node-12157432879",
+   "name": "Stow Your Bags",
+   "category": "luggage",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3397538,
+     44.5055196
+    ]
+   },
+   "nodeId": "poi-node-12157432879@L0",
+   "info": {
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "operator": "Stow Your Bags"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/12157432879"
+  },
+  {
+   "id": "poi-node-12702989557",
+   "name": "ticket_machine",
+   "category": "ticket_machine",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3425916,
+     44.5056324
+    ]
+   },
+   "nodeId": "poi-node-12702989557@L0",
+   "info": {
+    "operator": "Tper"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/12702989557"
+  },
+  {
+   "id": "poi-node-12982420428",
+   "name": "Vecchia Bologna",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3420451,
+     44.5061197
+    ]
+   },
+   "nodeId": "poi-node-12982420428@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 08:00-21:00",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/12982420428"
+  },
+  {
+   "id": "poi-node-12991358433",
+   "name": "C+Farm",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3409738,
+     44.505351
+    ]
+   },
+   "nodeId": "poi-node-12991358433@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/12991358433"
+  },
+  {
+   "id": "poi-node-13208577301",
+   "name": "Beirut Snack Bolognina",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3396382,
+     44.5078679
+    ]
+   },
+   "nodeId": "poi-node-13208577301@L0",
+   "info": {
+    "opening_hours": "Mo-Sa 12:00-15:00, Su 12:00-16:00, Mo-Su 19:00-23:00",
+    "website": "https://beirutsnack.com/",
+    "phone": "+39 051 284 4977",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13208577301"
+  },
+  {
+   "id": "poi-node-13290810131",
+   "name": "Chicken Taste",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3460269,
+     44.5073495
+    ]
+   },
+   "nodeId": "poi-node-13290810131@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13290810131"
+  },
+  {
+   "id": "poi-node-13290811264",
+   "name": "Bar Limone",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3460308,
+     44.5074789
+    ]
+   },
+   "nodeId": "poi-node-13290811264@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13290811264"
+  },
+  {
+   "id": "poi-node-13457955239",
+   "name": "Kibag",
+   "category": "luggage",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3420131,
+     44.5061192
+    ]
+   },
+   "nodeId": "poi-node-13457955239@L0",
+   "info": {
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13457955239"
+  },
+  {
+   "id": "poi-node-13789615178",
+   "name": "Citta D'oro",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3416892,
+     44.5052009
+    ]
+   },
+   "nodeId": "poi-node-13789615178@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13789615178"
+  },
+  {
+   "id": "poi-node-13871509187",
+   "name": "Noordeen",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3458052,
+     44.5053882
+    ]
+   },
+   "nodeId": "poi-node-13871509187@L0",
+   "info": {
+    "wheelchair": "no",
+    "phone": "+39 388 245 9923",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13871509187"
+  },
+  {
+   "id": "poi-node-13871528588",
+   "name": "Boishakhri Alimentari",
+   "category": "market",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3457674,
+     44.5052332
+    ]
+   },
+   "nodeId": "poi-node-13871528588@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13871528588"
+  },
+  {
+   "id": "poi-node-13871542255",
+   "name": "Polyottica",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3460777,
+     44.5075783
+    ]
+   },
+   "nodeId": "poi-node-13871542255@L0",
+   "info": {
+    "opening_hours": "Mo-We,Fr,Sa 09:30-12:15, Mo-We,Fr,Sa 15:00-19:30, Th 09:30-12:15; Su off",
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13871542255"
+  },
+  {
+   "id": "poi-node-13871547068",
+   "name": "Huali Tech",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3459639,
+     44.5071692
+    ]
+   },
+   "nodeId": "poi-node-13871547068@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13871547068"
+  },
+  {
+   "id": "poi-node-13871574873",
+   "name": "Bar Don Bosco",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3461143,
+     44.5076447
+    ]
+   },
+   "nodeId": "poi-node-13871574873@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13871574873"
+  },
+  {
+   "id": "poi-node-13871575965",
+   "name": "Bridge Bar Tabaccheria",
+   "category": "tobacco",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3459367,
+     44.5071041
+    ]
+   },
+   "nodeId": "poi-node-13871575965@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/13871575965"
+  },
+  {
+   "id": "poi-way-148808954",
+   "name": "Parcheggio P1",
+   "category": "parking",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3486093,
+     44.5064042
+    ]
+   },
+   "nodeId": "poi-way-148808954@L0",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/148808954"
+  },
+  {
+   "id": "poi-way-447736853",
+   "name": "Taxi",
+   "category": "taxi",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3426943,
+     44.5054989
+    ]
+   },
+   "nodeId": "poi-way-447736853@L0",
+   "info": {
+    "levelNote": "default 0 (level mancante, superficie)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/447736853"
+  },
+  {
+   "id": "poi-way-1233591946",
+   "name": "Edicola piazzale ovest",
+   "category": "newsstand",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3423556,
+     44.5056764
+    ]
+   },
+   "nodeId": "poi-way-1233591946@L0",
+   "info": {
+    "opening_hours": "Mo-Sa 06:30-19:00; PH,Su 08:00-14:00"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591946"
+  },
+  {
+   "id": "poi-way-1233591947",
+   "name": "Iginio Massari Alta Pasticcera",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3420384,
+     44.5057228
+    ]
+   },
+   "nodeId": "poi-way-1233591947@L0",
+   "info": {
+    "opening_hours": "Mo-Su 10:00-19:00"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591947"
+  },
+  {
+   "id": "poi-way-1233591948",
+   "name": "Freccia Club",
+   "category": "lounge",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3422315,
+     44.5060761
+    ]
+   },
+   "nodeId": "poi-way-1233591948@L0",
+   "info": {
+    "wheelchair": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591948"
+  },
+  {
+   "id": "poi-way-1233591952",
+   "name": "Vyta",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3425371,
+     44.5057877
+    ]
+   },
+   "nodeId": "poi-way-1233591952@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 06:00-21:00"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591952"
+  },
+  {
+   "id": "poi-way-1233591953",
+   "name": "Camomilla",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3425569,
+     44.5058643
+    ]
+   },
+   "nodeId": "poi-way-1233591953@L0",
+   "info": {
+    "opening_hours": "Mo-Su 08:00-20:00"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591953"
+  },
+  {
+   "id": "poi-way-1233591954",
+   "name": "KFC",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3424588,
+     44.5054894
+    ]
+   },
+   "nodeId": "poi-way-1233591954@L0",
+   "info": {
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "brand": "KFC",
+    "website": "https://www.kfc.it/",
+    "phone": "+39 051 0185154"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591954"
+  },
+  {
+   "id": "poi-way-1233591955",
+   "name": "ODStore",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3422592,
+     44.5055154
+    ]
+   },
+   "nodeId": "poi-way-1233591955@L0",
+   "info": {
+    "brand": "ODStore"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591955"
+  },
+  {
+   "id": "poi-way-1233591956",
+   "name": "Farmacia della Stazione Centrale",
+   "category": "pharmacy",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3421344,
+     44.505558
+    ]
+   },
+   "nodeId": "poi-way-1233591956@L0",
+   "info": {
+    "opening_hours": "Mo-Sa 07:30-23:00; Su,PH 08:00-22:00",
+    "wheelchair": "yes",
+    "operator": "Farmacia Stazione Centrale SNC"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591956"
+  },
+  {
+   "id": "poi-way-1233591957",
+   "name": "Casa .Italo",
+   "category": "tickets",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3420006,
+     44.505561
+    ]
+   },
+   "nodeId": "poi-way-1233591957@L0",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591957"
+  },
+  {
+   "id": "poi-way-1233591958",
+   "name": "ForeXchange",
+   "category": "money",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3421142,
+     44.5056084
+    ]
+   },
+   "nodeId": "poi-way-1233591958@L0",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591958"
+  },
+  {
+   "id": "poi-way-1233591960",
+   "name": "Tally Weijl",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3418284,
+     44.505577
+    ]
+   },
+   "nodeId": "poi-way-1233591960@L0",
+   "info": {
+    "brand": "Tally Weijl"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591960"
+  },
+  {
+   "id": "poi-way-1233591961",
+   "name": "Dispensa Emilia",
+   "category": "food",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.341662,
+     44.5056014
+    ]
+   },
+   "nodeId": "poi-way-1233591961@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 06:00-22:00",
+    "website": "https://www.dispensaemilia.it/"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591961"
+  },
+  {
+   "id": "poi-way-1233591963",
+   "name": "Ki Point",
+   "category": "luggage",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3413307,
+     44.5056956
+    ]
+   },
+   "nodeId": "poi-way-1233591963@L0",
+   "info": {
+    "opening_hours": "07:00-22:00"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591963"
+  },
+  {
+   "id": "poi-way-1233591964",
+   "name": "KIKO Milano",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3427752,
+     44.5059734
+    ]
+   },
+   "nodeId": "poi-way-1233591964@L0",
+   "info": {
+    "opening_hours": "Mo-Su,PH 08:00-22:00",
+    "brand": "KIKO Milano"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591964"
+  },
+  {
+   "id": "poi-way-1233591970",
+   "name": "Autogrill Café",
+   "category": "cafe",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3430391,
+     44.505955
+    ]
+   },
+   "nodeId": "poi-way-1233591970@L0",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591970"
+  },
+  {
+   "id": "poi-way-1233591974",
+   "name": "Legami",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3419041,
+     44.505862
+    ]
+   },
+   "nodeId": "poi-way-1233591974@L0",
+   "info": {
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "operator": "Legami Srl",
+    "website": "https://www.legami.com/it_it/boutique/?storeid=00053",
+    "phone": "+39 051 0074759"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591974"
+  },
+  {
+   "id": "poi-way-1233591975",
+   "name": "Biglietteria Italo",
+   "category": "tickets",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3435452,
+     44.5058857
+    ]
+   },
+   "nodeId": "poi-way-1233591975@L0",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591975"
+  },
+  {
+   "id": "poi-way-1233591976",
+   "name": "Biglietteria Trenitalia",
+   "category": "tickets",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.343531,
+     44.505832
+    ]
+   },
+   "nodeId": "poi-way-1233591976@L0",
+   "info": {
+    "opening_hours": "Mo-Su 06:00-21:00",
+    "wheelchair": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591976"
+  },
+  {
+   "id": "poi-way-1233591977",
+   "name": "Tabacchi",
+   "category": "tobacco",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3431748,
+     44.5059583
+    ]
+   },
+   "nodeId": "poi-way-1233591977@L0",
+   "info": {},
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591977"
+  },
+  {
+   "id": "poi-way-1233591981",
+   "name": "Goldenpoint",
+   "category": "shop",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3422216,
+     44.5058962
+    ]
+   },
+   "nodeId": "poi-way-1233591981@L0",
+   "info": {
+    "brand": "Goldenpoint"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "way/1233591981"
+  },
+  {
+   "id": "ent-n1618801934",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3499487,
+     44.5076289
+    ]
+   },
+   "nodeId": "n1618801934@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1618801934"
+  },
+  {
+   "id": "ent-n1618801980",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3474027,
+     44.5078332
+    ]
+   },
+   "nodeId": "n1618801980@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1618801980"
+  },
+  {
+   "id": "ent-n1618801984",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3481637,
+     44.5078668
+    ]
+   },
+   "nodeId": "n1618801984@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1618801984"
+  },
+  {
+   "id": "ent-n1618801992",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3474371,
+     44.5079611
+    ]
+   },
+   "nodeId": "n1618801992@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1618801992"
+  },
+  {
+   "id": "ent-n1628372535",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3426257,
+     44.505642
+    ]
+   },
+   "nodeId": "n1628372535@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1628372535"
+  },
+  {
+   "id": "ent-n1628372693",
+   "name": "Ingresso principale (fabbricato viaggiatori)",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3433257,
+     44.5057935
+    ]
+   },
+   "nodeId": "n1628372693@L0",
+   "info": {
+    "entrance": "main",
+    "derivation": "entrance=main + wheelchair=yes sul fronte sud del fabbricato; coincide con l'accesso pedonale principale della planimetria GS"
+   },
+   "sources": [
+    "osm",
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/1628372693"
+  },
+  {
+   "id": "ent-n4449684604",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3426247,
+     44.5073662
+    ]
+   },
+   "nodeId": "n4449684604@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4449684604"
+  },
+  {
+   "id": "ent-n4449688292",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.343277,
+     44.5072779
+    ]
+   },
+   "nodeId": "n4449688292@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4449688292"
+  },
+  {
+   "id": "ent-n4450636010",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3465371,
+     44.5051717
+    ]
+   },
+   "nodeId": "n4450636010@L0",
+   "info": {
+    "entrance": "main"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/4450636010"
+  },
+  {
+   "id": "ent-n11401804434",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3415191,
+     44.5055215
+    ]
+   },
+   "nodeId": "n11401804434@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11401804434"
+  },
+  {
+   "id": "ent-n11449269326",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3429007,
+     44.507334
+    ]
+   },
+   "nodeId": "n11449269326@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11449269326"
+  },
+  {
+   "id": "ent-n11449682520",
+   "name": "Ingresso",
+   "category": "entrance",
+   "level": "L0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3414565,
+     44.5055304
+    ]
+   },
+   "nodeId": "n11449682520@L0",
+   "info": {
+    "entrance": "yes"
+   },
+   "sources": [
+    "osm"
+   ],
+   "existence": "secondary",
+   "position": "derived",
+   "updatedAt": "2026-12-11",
+   "osm": "node/11449682520"
+  },
+  {
+   "id": "svc-sala-blu",
+   "name": "Sala Blu (assistenza PRM)",
+   "category": "assistance",
+   "level": "L0",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "hours": "07:45–22:30",
+    "booking": "di persona o per telefono fino a 1 ora prima",
+    "note": "Posizione non presente su GS né su OSM."
+   },
+   "sources": [
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-area-attesa",
+   "name": "Area di attesa",
+   "category": "waiting",
+   "level": "L0",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Indicata sulla planimetria GS (schematica): posizione da rilevare."
+   },
+   "sources": [
+    "gs-pt",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-polfer",
+   "name": "Polfer (Polizia Ferroviaria)",
+   "category": "police",
+   "level": "L0",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Indicata sulla planimetria GS (schematica): posizione da rilevare."
+   },
+   "sources": [
+    "gs-pt",
+    "rfi-boc"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-totem",
+   "name": "Totem assistenza clienti",
+   "category": "info",
+   "level": "L0",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Indicato sulla planimetria GS vicino all'ingresso ovest del fabbricato: posizione da rilevare."
+   },
+   "sources": [
+    "gs-pt"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-av-self",
+   "name": "Biglietterie self-service (hall AV)",
+   "category": "ticket_machine",
+   "level": "H",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Citate da FS, posizione non mappata."
+   },
+   "sources": [
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-av-info",
+   "name": "Desk informazioni (hall AV)",
+   "category": "info",
+   "level": "H",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Citato da FS, posizione non mappata."
+   },
+   "sources": [
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-av-wc",
+   "name": "Servizi igienici (hall AV)",
+   "category": "toilets",
+   "level": "H",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Citati da FS e RFI, posizione non mappata."
+   },
+   "sources": [
+    "fs-av",
+    "rfi-boc-av"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": "svc-av-edicola",
+   "name": "Edicola (hall AV)",
+   "category": "newsstand",
+   "level": "H",
+   "geometry": null,
+   "nodeId": null,
+   "info": {
+    "note": "Citata da FS, posizione non mappata."
+   },
+   "sources": [
+    "fs-av"
+   ],
+   "existence": "official",
+   "position": "approximate",
+   "updatedAt": "2026-12-11"
+  }
+ ]
+}

@@ -1,0 +1,1450 @@
+{
+ "generated": "2026-12-11",
+ "osmBase": "2026-07-28T02:16:18Z",
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+ "assets": [
+  {
+   "id": "esc-w447915589",
+   "type": "escalator",
+   "name": "Scala mobile H→K",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "H",
+   "to": "K",
+   "coord": [
+    11.3419574,
+    44.5070186
+   ],
+   "osm": "way/447915589",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915593",
+   "type": "escalator",
+   "name": "Scala mobile K→H",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "K",
+   "to": "H",
+   "coord": [
+    11.3419601,
+    44.5070332
+   ],
+   "osm": "way/447915593",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915597",
+   "type": "escalator",
+   "name": "Scala mobile K→L0",
+   "levels": [
+    "L0",
+    "K"
+   ],
+   "from": "K",
+   "to": "L0",
+   "coord": [
+    11.3423577,
+    44.507288
+   ],
+   "osm": "way/447915597",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915598",
+   "type": "escalator",
+   "name": "Scala mobile S→L0",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "S",
+   "to": "L0",
+   "coord": [
+    11.3423285,
+    44.507292
+   ],
+   "osm": "way/447915598",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915599",
+   "type": "escalator",
+   "name": "Scala mobile L0→S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "L0",
+   "to": "S",
+   "coord": [
+    11.3423343,
+    44.5073149
+   ],
+   "osm": "way/447915599",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915600",
+   "type": "escalator",
+   "name": "Scala mobile K→H",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "K",
+   "to": "H",
+   "coord": [
+    11.3438563,
+    44.5071082
+   ],
+   "osm": "way/447915600",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915602",
+   "type": "escalator",
+   "name": "Scala mobile K→H",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "K",
+   "to": "H",
+   "coord": [
+    11.3438495,
+    44.5070851
+   ],
+   "osm": "way/447915602",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447915603",
+   "type": "escalator",
+   "name": "Scala mobile L0→K",
+   "levels": [
+    "L0",
+    "K"
+   ],
+   "from": "L0",
+   "to": "K",
+   "coord": [
+    11.3423638,
+    44.5073107
+   ],
+   "osm": "way/447915603",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917332",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3438289,
+    44.5069825
+   ],
+   "osm": "way/447917332",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917333",
+   "type": "escalator",
+   "name": "Scala mobile H→AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "H",
+   "to": "AV",
+   "coord": [
+    11.3433841,
+    44.5069309
+   ],
+   "osm": "way/447917333",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917334",
+   "type": "escalator",
+   "name": "Scala mobile H→K",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "H",
+   "to": "K",
+   "coord": [
+    11.3437753,
+    44.5067681
+   ],
+   "osm": "way/447917334",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917335",
+   "type": "escalator",
+   "name": "Scala mobile S→K",
+   "levels": [
+    "S",
+    "K"
+   ],
+   "from": "S",
+   "to": "K",
+   "coord": [
+    11.3432632,
+    44.5068536
+   ],
+   "osm": "way/447917335",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917338",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3438115,
+    44.5068759
+   ],
+   "osm": "way/447917338",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917339",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.343837,
+    44.5070045
+   ],
+   "osm": "way/447917339",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917341",
+   "type": "escalator",
+   "name": "Scala mobile H→AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "H",
+   "to": "AV",
+   "coord": [
+    11.3434114,
+    44.5070606
+   ],
+   "osm": "way/447917341",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917344",
+   "type": "escalator",
+   "name": "Scala mobile H→AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "H",
+   "to": "AV",
+   "coord": [
+    11.3434032,
+    44.5070386
+   ],
+   "osm": "way/447917344",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917345",
+   "type": "escalator",
+   "name": "Scala mobile H→AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "H",
+   "to": "AV",
+   "coord": [
+    11.3433784,
+    44.50691
+   ],
+   "osm": "way/447917345",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917346",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3438034,
+    44.5068538
+   ],
+   "osm": "way/447917346",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w447917351",
+   "type": "escalator",
+   "name": "Scala mobile K→H",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "K",
+   "to": "H",
+   "coord": [
+    11.3437851,
+    44.5067899
+   ],
+   "osm": "way/447917351",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w448004037",
+   "type": "escalator",
+   "name": "Scala mobile K→S",
+   "levels": [
+    "S",
+    "K"
+   ],
+   "from": "K",
+   "to": "S",
+   "coord": [
+    11.3419866,
+    44.5071077
+   ],
+   "osm": "way/448004037",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w448004053",
+   "type": "escalator",
+   "name": "Scala mobile S→L0",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "S",
+   "to": "L0",
+   "coord": [
+    11.3418109,
+    44.5057608
+   ],
+   "osm": "way/448004053",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w448004068",
+   "type": "escalator",
+   "name": "Scala mobile S→K",
+   "levels": [
+    "S",
+    "K"
+   ],
+   "from": "S",
+   "to": "K",
+   "coord": [
+    11.3423141,
+    44.5070609
+   ],
+   "osm": "way/448004068",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w448004075",
+   "type": "escalator",
+   "name": "Scala mobile L0→S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "L0",
+   "to": "S",
+   "coord": [
+    11.341982,
+    44.5065331
+   ],
+   "osm": "way/448004075",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w448004078",
+   "type": "escalator",
+   "name": "Scala mobile L0→S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "L0",
+   "to": "S",
+   "coord": [
+    11.3418076,
+    44.5057479
+   ],
+   "osm": "way/448004078",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w448004097",
+   "type": "escalator",
+   "name": "Scala mobile S→L0",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "S",
+   "to": "L0",
+   "coord": [
+    11.3419851,
+    44.5065453
+   ],
+   "osm": "way/448004097",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1173688371",
+   "type": "escalator",
+   "name": "Scala mobile S→L0",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "S",
+   "to": "L0",
+   "coord": [
+    11.3420209,
+    44.5066848
+   ],
+   "osm": "way/1173688371",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1173688372",
+   "type": "escalator",
+   "name": "Scala mobile L0→S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "L0",
+   "to": "S",
+   "coord": [
+    11.3420175,
+    44.5066724
+   ],
+   "osm": "way/1173688372",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1173688377",
+   "type": "escalator",
+   "name": "Scala mobile S→L0",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "S",
+   "to": "L0",
+   "coord": [
+    11.3420565,
+    44.5068255
+   ],
+   "osm": "way/1173688377",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1173688378",
+   "type": "escalator",
+   "name": "Scala mobile L0→S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "L0",
+   "to": "S",
+   "coord": [
+    11.3420535,
+    44.5068144
+   ],
+   "osm": "way/1173688378",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1173688383",
+   "type": "escalator",
+   "name": "Scala mobile S→L0",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "S",
+   "to": "L0",
+   "coord": [
+    11.3419415,
+    44.5063756
+   ],
+   "osm": "way/1173688383",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1173688384",
+   "type": "escalator",
+   "name": "Scala mobile L0→S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "from": "L0",
+   "to": "S",
+   "coord": [
+    11.3419382,
+    44.5063627
+   ],
+   "osm": "way/1173688384",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233796551",
+   "type": "escalator",
+   "name": "Scala mobile L0→K",
+   "levels": [
+    "L0",
+    "K"
+   ],
+   "from": "L0",
+   "to": "K",
+   "coord": [
+    11.343503,
+    44.5071587
+   ],
+   "osm": "way/1233796551",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233796552",
+   "type": "escalator",
+   "name": "Scala mobile K→L0",
+   "levels": [
+    "L0",
+    "K"
+   ],
+   "from": "K",
+   "to": "L0",
+   "coord": [
+    11.3434952,
+    44.5071356
+   ],
+   "osm": "way/1233796552",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912864",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3402942,
+    44.5074842
+   ],
+   "osm": "way/1233912864",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912865",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3402882,
+    44.5074615
+   ],
+   "osm": "way/1233912865",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912868",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3402579,
+    44.5073518
+   ],
+   "osm": "way/1233912868",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912869",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3402518,
+    44.5073291
+   ],
+   "osm": "way/1233912869",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912871",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3414597,
+    44.5073273
+   ],
+   "osm": "way/1233912871",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912872",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3414535,
+    44.5073045
+   ],
+   "osm": "way/1233912872",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912874",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3414233,
+    44.5071954
+   ],
+   "osm": "way/1233912874",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1233912875",
+   "type": "escalator",
+   "name": "Scala mobile AV→H",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "from": "AV",
+   "to": "H",
+   "coord": [
+    11.3414173,
+    44.5071727
+   ],
+   "osm": "way/1233912875",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "livello dei nodi di estremità",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1337476618",
+   "type": "escalator",
+   "name": "Scala mobile K→H",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "K",
+   "to": "H",
+   "coord": [
+    11.3420256,
+    44.5073338
+   ],
+   "osm": "way/1337476618",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=down",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "esc-w1337476619",
+   "type": "escalator",
+   "name": "Scala mobile K→H",
+   "levels": [
+    "K",
+    "H"
+   ],
+   "from": "K",
+   "to": "H",
+   "coord": [
+    11.3420315,
+    44.507357
+   ],
+   "osm": "way/1337476619",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "dedotto da incline=up",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n4449687959",
+   "type": "elevator",
+   "name": "Ascensore S–K",
+   "levels": [
+    "S",
+    "K"
+   ],
+   "coord": [
+    11.3455572,
+    44.5067403
+   ],
+   "osm": "node/4449687959",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n4449722085",
+   "type": "elevator",
+   "name": "Ascensore L0–K–H",
+   "levels": [
+    "L0",
+    "K",
+    "H"
+   ],
+   "coord": [
+    11.3427345,
+    44.5072403
+   ],
+   "osm": "node/4449722085",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n4449722086",
+   "type": "elevator",
+   "name": "Ascensore L0–K–H",
+   "levels": [
+    "L0",
+    "K",
+    "H"
+   ],
+   "coord": [
+    11.3427402,
+    44.5072623
+   ],
+   "osm": "node/4449722086",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n4449736608",
+   "type": "elevator",
+   "name": "Ascensore H–AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "coord": [
+    11.3428901,
+    44.5069782
+   ],
+   "osm": "node/4449736608",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "rfi-boc-av"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null,
+   "note": "RFI AV conferma un percorso con ascensore fino ai binari 16–19, non i singoli impianti."
+  },
+  {
+   "id": "elev-n4449736613",
+   "type": "elevator",
+   "name": "Ascensore H–AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "coord": [
+    11.3428952,
+    44.5069961
+   ],
+   "osm": "node/4449736613",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "rfi-boc-av"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null,
+   "note": "RFI AV conferma un percorso con ascensore fino ai binari 16–19, non i singoli impianti."
+  },
+  {
+   "id": "elev-n4449736624",
+   "type": "elevator",
+   "name": "Ascensore H–AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "coord": [
+    11.3429209,
+    44.5071016
+   ],
+   "osm": "node/4449736624",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "rfi-boc-av"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null,
+   "note": "RFI AV conferma un percorso con ascensore fino ai binari 16–19, non i singoli impianti."
+  },
+  {
+   "id": "elev-n4449736628",
+   "type": "elevator",
+   "name": "Ascensore H–AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "coord": [
+    11.3429279,
+    44.5071246
+   ],
+   "osm": "node/4449736628",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "rfi-boc-av"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null,
+   "note": "RFI AV conferma un percorso con ascensore fino ai binari 16–19, non i singoli impianti."
+  },
+  {
+   "id": "elev-n4450635716",
+   "type": "elevator",
+   "name": "Ascensore n.4 (binari 4/3)",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "coord": [
+    11.343063,
+    44.50622
+   ],
+   "osm": "node/4450635716",
+   "existence": "official",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "gs-pt",
+    "rfi-boc"
+   ],
+   "derivation": "nodo OSM highway=elevator; dentro la banchina ['3', '4'] → numerazione GS n.4",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n4450635725",
+   "type": "elevator",
+   "name": "Ascensore n.3 (binari 7/6)",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "coord": [
+    11.3431081,
+    44.5063903
+   ],
+   "osm": "node/4450635725",
+   "existence": "official",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "gs-pt",
+    "rfi-boc"
+   ],
+   "derivation": "nodo OSM highway=elevator; dentro la banchina ['6', '7'] → numerazione GS n.3",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n11446895675",
+   "type": "elevator",
+   "name": "Ascensore n.5 (fabbricato viaggiatori)",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "coord": [
+    11.3431728,
+    44.5059034
+   ],
+   "osm": "node/11446895675",
+   "existence": "official",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "gs-pt"
+   ],
+   "derivation": "nodo OSM highway=elevator; unico ascensore L0-S, fuori dalle banchine, a sud del baricentro della banchina 1 → n.5 GS",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n11449682548",
+   "type": "elevator",
+   "name": "Ascensore L0–S",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "coord": [
+    11.3433025,
+    44.5071032
+   ],
+   "osm": "node/11449682548",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n11450611375",
+   "type": "elevator",
+   "name": "Ascensore n.2 (binari 9/8)",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "coord": [
+    11.3431445,
+    44.5065307
+   ],
+   "osm": "node/11450611375",
+   "existence": "official",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "gs-pt",
+    "rfi-boc"
+   ],
+   "derivation": "nodo OSM highway=elevator; dentro la banchina ['8', '9'] → numerazione GS n.2",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n11450611388",
+   "type": "elevator",
+   "name": "Ascensore n.1 (binari 11/10)",
+   "levels": [
+    "L0",
+    "S"
+   ],
+   "coord": [
+    11.3431809,
+    44.5066715
+   ],
+   "osm": "node/11450611388",
+   "existence": "official",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "gs-pt",
+    "rfi-boc"
+   ],
+   "derivation": "nodo OSM highway=elevator; dentro la banchina ['10', '11'] → numerazione GS n.1",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null
+  },
+  {
+   "id": "elev-n11450611594",
+   "type": "elevator",
+   "name": "Ascensore H–AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "coord": [
+    11.340893,
+    44.507391
+   ],
+   "osm": "node/11450611594",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "rfi-boc-av"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null,
+   "note": "RFI AV conferma un percorso con ascensore fino ai binari 16–19, non i singoli impianti."
+  },
+  {
+   "id": "elev-n11450611612",
+   "type": "elevator",
+   "name": "Ascensore H–AV",
+   "levels": [
+    "H",
+    "AV"
+   ],
+   "coord": [
+    11.3408572,
+    44.5072591
+   ],
+   "osm": "node/11450611612",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm",
+    "rfi-boc-av"
+   ],
+   "derivation": "nodo OSM highway=elevator",
+   "status": "unknown",
+   "statusSource": null,
+   "statusUpdatedAt": null,
+   "note": "RFI AV conferma un percorso con ascensore fino ai binari 16–19, non i singoli impianti."
+  }
+ ]
+}

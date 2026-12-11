@@ -1,0 +1,93 @@
+{
+ "generated": "2026-12-11",
+ "osmBase": "2026-07-28T02:16:18Z",
+ "warnings": [
+  "binario 2: ufficiale ma senza geometria (geometry=null)"
+ ],
+ "stats": {
+  "visibilityEdgesPedAreas": 615,
+  "walkableIndoorAreas": 8,
+  "visibilityEdgesIndoorAreas": 4588,
+  "avHull": {
+   "lengthM": 571.5,
+   "widthM": 22.7,
+   "padM": 16.7
+  },
+  "approxHallEdges": 1058,
+  "approxKissRideEdges": 241,
+  "nodes": 1603,
+  "edges": 8722,
+  "isolatedRemoved": 0,
+  "pois": 119,
+  "poisNoGeometry": 9,
+  "assets": 58,
+  "edgesByType": {
+   "walk": 8611,
+   "stairs": 45,
+   "escalator": 43,
+   "elevator": 19,
+   "ramp": 4
+  }
+ },
+ "reachability": {
+  "from": "ent-n1628372693",
+  "platformsReachable": [
+   "Binario 1",
+   "Binario 1 Ovest",
+   "Binario 10",
+   "Binario 11",
+   "Binario 16",
+   "Binario 17",
+   "Binario 18",
+   "Binario 19",
+   "Binario 2 Ovest",
+   "Binario 3",
+   "Binario 3 Est",
+   "Binario 3 Ovest",
+   "Binario 4",
+   "Binario 4 Est",
+   "Binario 4 Ovest",
+   "Binario 5 Ovest",
+   "Binario 6",
+   "Binario 6 Ovest",
+   "Binario 7",
+   "Binario 7 Ovest",
+   "Binario 8",
+   "Binario 9"
+  ],
+  "platformsUnreachable": [
+   "Binario 1 Est",
+   "Binario 2 Est"
+  ],
+  "platformsReachableStepFree": [
+   "Binario 1",
+   "Binario 1 Ovest",
+   "Binario 10",
+   "Binario 11",
+   "Binario 16",
+   "Binario 17",
+   "Binario 18",
+   "Binario 19",
+   "Binario 3",
+   "Binario 3 Est",
+   "Binario 4",
+   "Binario 4 Est",
+   "Binario 6",
+   "Binario 6 Ovest",
+   "Binario 7",
+   "Binario 7 Ovest",
+   "Binario 8",
+   "Binario 9"
+  ],
+  "platformsNotStepFree": [
+   "Binario 1 Est",
+   "Binario 2 Est",
+   "Binario 2 Ovest",
+   "Binario 3 Ovest",
+   "Binario 4 Ovest",
+   "Binario 5 Ovest"
+  ],
+  "nodesReachable": 1314,
+  "nodesTotal": 1603
+ }
+}
