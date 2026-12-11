@@ -110,6 +110,7 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
     sources[`lvl-${l}`] = { type: "geojson", data: levels[l] as never, attribution: OSM_ATTRIBUTION };
   }
   sources.route = { type: "geojson", data: EMPTY_FC as never };
+  sources.me = { type: "geojson", data: EMPTY_FC as never };
   return {
     version: 8,
     name: dark ? "bcn-dark" : "bcn-light",
@@ -119,6 +120,8 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
       ...contextLayers(p, current),
       ...LEVELS.flatMap((l) => levelLayers(l, p, l === current)),
       ...routeLayers(dark ? "#3d84e6" : "#0b4ea2", p.approx, dark ? "#0b1d36" : "#ffffff"),
+      // cerchio di incertezza della posizione (GPS)
+      { id: "me:acc", type: "fill", source: "me", paint: { "fill-color": "#2a7de1", "fill-opacity": 0.12, "fill-outline-color": "#2a7de1" } },
     ],
   };
 }

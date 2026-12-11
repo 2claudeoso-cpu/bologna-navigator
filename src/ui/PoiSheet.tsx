@@ -1,4 +1,7 @@
 import { endpointFromItem, useApp } from "../app/state";
+import { showToast, useUser } from "../app/user";
+import { usePosition } from "../app/position";
+import { IconStar } from "./icons";
 import { catInfo } from "./categories";
 import { ExistenceBadge, PositionBadge } from "./Badges";
 import { IconClose } from "./icons";
@@ -26,16 +29,20 @@ const INFO_LABELS: Record<string, string> = {
   ref: "Riferimento OSM",
   entrance: "Tipo di ingresso",
 };
-const NOTE_KEYS = ["note", "accessDerivation", "hallNote", "linkNote", "levelNote", "derivation"];
+const NOTE_KEYS = ["note", "accessDerivation", "hallNote", "linkNote", "levelNote", "derivation", "localOverride"];
 
 function useSelected(): SheetItem | null {
   const { state, data } = useApp();
+  const { reports } = useUser();
   const id = state.selectedPoiId;
   if (!id) return null;
   if (id.startsWith("asset:")) {
     const a = data.assets.assets.find((x) => `asset:${x.id}` === id);
     if (!a) return null;
-    const statusLabel = { unknown: "sconosciuto (nessuna fonte live)", in_service: "in servizio", out_of_service: "fuori servizio" }[a.status];
+    const rep = reports.find((r) => r.assetId === a.id);
+    const statusLabel = rep
+      ? `fuori servizio (segnalato da te il ${rep.createdAt.slice(0, 10)})`
+      : { unknown: "sconosciuto (nessuna fonte live)", in_service: "in servizio", out_of_service: "fuori servizio" }[a.status];
     return {
       id,
       name: a.name,
@@ -77,12 +84,20 @@ function useSelected(): SheetItem | null {
 }
 
 export function PoiSheet() {
-  const { dispatch, data, searchIndex, state } = useApp();
+  const { dispatch, data, searchIndex, state, graph } = useApp();
+  const user = useUser();
+  const pos = usePosition();
   const item = useSelected();
   if (!item) return null;
+  const isAsset = item.id.startsWith("asset:");
+  const assetId = isAsset ? item.id.slice(6) : null;
+  const reported = assetId ? user.reports.some((r) => r.assetId === assetId) : false;
+  const fav = user.favorites.includes(item.id);
+  const poi = data.pois.pois.find((x) => x.id === item.id);
+  const coordOf = (): [number, number] | null => (poi?.geometry ? poi.geometry.coordinates : isAsset ? data.assets.assets.find((a) => a.id === assetId)!.coord : null);
   const go = (which: "from" | "to") => {
     const it = searchIndex.find((x) => x.id === item.id);
-    let ep = it ? endpointFromItem(it) : null;
+    let ep = it ? endpointFromItem(it, graph) : null;
     // impianto aperto su un piano specifico: parto/arrivo a quel piano
     if (ep && it?.kind === "asset" && it.asset!.levels.includes(state.level)) {
       ep = { ...ep, nodeId: ep.nodeId.replace(/@\w+$/, `@${state.level}`), level: state.level, label: `${ep.label} (${data.levels[state.level].name})` };
@@ -111,6 +126,15 @@ export function PoiSheet() {
             {c.label} · {data.levels[item.level].name}
           </p>
         </div>
+        <button
+          type="button"
+          aria-label={fav ? "Togli dai preferiti" : "Aggiungi ai preferiti"}
+          aria-pressed={fav}
+          onClick={() => user.toggleFavorite(item.id)}
+          className={`-m-1 grid h-11 w-11 place-items-center rounded-full ${fav ? "text-warn" : "text-ink-2"}`}
+        >
+          <IconStar fill={fav ? "currentColor" : "none"} />
+        </button>
         <button type="button" aria-label="Chiudi" onClick={() => dispatch({ type: "select", id: null })} className="-m-1 grid h-11 w-11 place-items-center rounded-full text-ink-2">
           <IconClose />
         </button>
@@ -147,12 +171,12 @@ export function PoiSheet() {
           return (
             <span key={s}>
               {i > 0 && " · "}
-              {src ? (
+              {src?.url ? (
                 <a className="underline" href={src.url} target="_blank" rel="noopener">
                   {src.label}
                 </a>
               ) : (
-                s
+                (src?.label ?? s)
               )}
             </span>
           );
@@ -171,6 +195,49 @@ export function PoiSheet() {
           </button>
         </div>
       )}
+
+      <div className="mt-2 flex flex-wrap gap-2 text-[14px] font-semibold">
+        {!item.missing && (
+          <button
+            type="button"
+            className="h-11 rounded-xl bg-black/5 px-3 dark:bg-white/10"
+            onClick={() => {
+              const c = coordOf();
+              if (!c) return;
+              pos.setManual(c, isAsset ? state.level : item.level, item.name);
+              showToast(`Posizione impostata: ${item.name}`);
+            }}
+          >
+            Sono qui
+          </button>
+        )}
+        {item.category === "platform" && (
+          <button
+            type="button"
+            className={`h-11 rounded-xl px-3 ${user.favoritePlatform === item.id ? "bg-fs text-white" : "bg-black/5 dark:bg-white/10"}`}
+            onClick={() => user.setFavoritePlatform(user.favoritePlatform === item.id ? null : item.id)}
+          >
+            {user.favoritePlatform === item.id ? "Il mio binario ✓" : "Il mio binario"}
+          </button>
+        )}
+        {!isAsset && (
+          <button type="button" className="h-11 rounded-xl bg-black/5 px-3 dark:bg-white/10" onClick={() => dispatch({ type: "pick", which: "fix", poiId: item.id })}>
+            {item.missing ? "Segna dove si trova" : "Correggi posizione"}
+          </button>
+        )}
+        {isAsset && (
+          <button
+            type="button"
+            className={`h-11 rounded-xl px-3 ${reported ? "bg-ok text-white" : "bg-warn text-white"}`}
+            onClick={() => {
+              if (reported) void user.clearReport(assetId!).then(() => showToast("Segnalazione rimossa."));
+              else void user.reportAsset(assetId!).then(() => showToast("Segnalato fuori servizio: i percorsi lo eviteranno (piano B)."));
+            }}
+          >
+            {reported ? "Funziona di nuovo" : "Segnala fuori servizio"}
+          </button>
+        )}
+      </div>
     </section>
   );
 }

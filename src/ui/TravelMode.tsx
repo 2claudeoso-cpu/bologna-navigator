@@ -1,10 +1,15 @@
-import { useApp } from "../app/state";
+import { useMemo } from "react";
+import { nearestGraphNode, useApp } from "../app/state";
+import { showToast, useUser } from "../app/user";
 import { fmtDist } from "../routing/instructions";
 import { ManeuverIcon } from "./Maneuver";
+import { PositionBadge } from "./PositionUi";
 
 /** Modalità viaggio: un'istruzione alla volta, testo grande, comandi in basso per l'uso a una mano. */
 export function TravelMode() {
-  const { state, dispatch, routeState, data } = useApp();
+  const { state, dispatch, routeState, data, graph } = useApp();
+  const user = useUser();
+  const assets = useMemo(() => new Map(data.assets.assets.map((a) => [a.id, a])), [data]);
   if (routeState.status !== "ok") return null;
   const ins = routeState.instructions;
   const i = ins[state.stepIndex] ?? ins[0]!;
@@ -26,6 +31,31 @@ export function TravelMode() {
             </div>
           </div>
           {i.approximate && <p className="mt-2 rounded-xl bg-white/20 px-3 py-1.5 text-[15px] font-semibold">≈ Tratto non mappato: segui anche la segnaletica di stazione</p>}
+          {i.assetId && (
+            <button
+              type="button"
+              onClick={() => {
+                // piano B dal punto in cui si trova l'utente: segnala l'impianto e riparte dall'inizio di questo passo
+                const start = graph ? nearestGraphNode(graph, i.coords[0]!, i.level, 30) : null;
+                void user.reportAsset(i.assetId!).then(() => {
+                  if (start && state.to) {
+                    dispatch({ type: "endpoint", which: "from", ep: { nodeId: start.id, label: `Vicino a ${assets.get(i.assetId!)?.name ?? "impianto guasto"}`, level: i.level } });
+                    dispatch({ type: "travel", on: true });
+                  }
+                  showToast("Impianto segnalato fuori servizio: percorso ricalcolato.");
+                });
+              }}
+              className="mt-2 h-11 w-full rounded-xl bg-white/20 text-[16px] font-semibold"
+            >
+              Impianto guasto? Calcola alternativa
+            </button>
+          )}
+        </div>
+        {routeState.avoided.length > 0 && (
+          <p className="glass mx-3 mt-2 rounded-2xl px-3 py-2 text-[14px] font-semibold text-warn">Piano B: evitato {routeState.avoided.join(", ")}</p>
+        )}
+        <div className="mx-3 mt-2">
+          <PositionBadge />
         </div>
         {next && (
           <div className="glass mx-3 mt-2 flex items-center gap-2 rounded-2xl px-3 py-2 text-[15px]">
@@ -77,7 +107,12 @@ export function PickBanner() {
     <div className="pt-safe absolute inset-x-0 top-0 z-20 px-3">
       <div className="glass flex items-center gap-3 rounded-2xl p-3">
         <p className="flex-1 text-[16px] font-semibold">
-          Tocca il punto di {state.pick === "from" ? "partenza" : "arrivo"} sul piano «{data.levels[state.level].name}»
+          {state.pick === "me"
+            ? "Tocca dove ti trovi"
+            : state.pick === "fix"
+              ? `Tocca la posizione corretta di «${data.pois.pois.find((p) => p.id === state.fixPoiId)?.name ?? ""}»`
+              : `Tocca il punto di ${state.pick === "from" ? "partenza" : "arrivo"}`}{" "}
+          sul piano «{data.levels[state.level].name}»
           <span className="block text-[13px] font-normal text-ink-2">Cambia piano con il selettore a destra</span>
         </p>
         <button type="button" onClick={() => dispatch({ type: "pick", which: null })} className="h-11 px-3 text-[16px] font-semibold text-fs">

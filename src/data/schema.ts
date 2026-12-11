@@ -8,6 +8,7 @@ export type Level = z.infer<typeof Level>;
 export const Existence = z.enum(["official", "secondary", "unverified"]);
 /** Posizione: da dove viene la geometria. */
 export const Position = z.enum(["surveyed", "derived", "approximate"]);
+// nota: "surveyed" arriva dalle correzioni sul posto (data/overrides, applicate da build_data.py)
 export type Existence = z.infer<typeof Existence>;
 export type Position = z.infer<typeof Position>;
 
@@ -80,10 +81,11 @@ export const Poi = z.object({
 });
 export type Poi = z.infer<typeof Poi>;
 
-export const Source = z.object({ id: z.string(), label: z.string(), url: z.string().url(), accessed: z.string() });
+export const Source = z.object({ id: z.string(), label: z.string(), url: z.string().url().optional(), accessed: z.string() });
 
 export const PoiFile = z.object({
   generated: z.string(),
+  osmBase: z.string().nullable().optional(),
   attribution: z.string(),
   sources: z.array(Source),
   pois: z.array(Poi),

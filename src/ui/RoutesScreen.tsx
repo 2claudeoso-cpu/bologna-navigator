@@ -3,6 +3,18 @@ import { endpointFromItem, useApp, type Endpoint } from "../app/state";
 import { fmtDist, turnCount, type Instruction } from "../routing/instructions";
 import { SearchInput, SearchList } from "./SearchList";
 import { ManeuverIcon } from "./Maneuver";
+import { usePosition } from "../app/position";
+import { showToast, useUser } from "../app/user";
+
+/** Avvia la navigazione e la registra tra i percorsi recenti. */
+export function useStartTravel() {
+  const { state, dispatch } = useApp();
+  const { addRecentRoute } = useUser();
+  return () => {
+    if (state.from && state.to) addRecentRoute({ from: state.from, to: state.to, avoidStairs: state.avoidStairs });
+    dispatch({ type: "travel", on: true });
+  };
+}
 
 function EndpointField({ which, ep, onEdit }: { which: "from" | "to"; ep: Endpoint | null; onEdit: () => void }) {
   return (
@@ -17,7 +29,8 @@ function EndpointField({ which, ep, onEdit }: { which: "from" | "to"; ep: Endpoi
 }
 
 function Picker({ which, onClose, onPicked }: { which: "from" | "to"; onClose: () => void; onPicked: () => void }) {
-  const { dispatch } = useApp();
+  const { dispatch, graph } = useApp();
+  const pos = usePosition();
   const [q, setQ] = useState("");
   return (
     <div className="mt-3">
@@ -27,19 +40,38 @@ function Picker({ which, onClose, onPicked }: { which: "from" | "to"; onClose: (
           Annulla
         </button>
       </div>
-      <button
-        type="button"
-        onClick={() => dispatch({ type: "pick", which })}
-        className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line text-[16px] font-semibold text-fs"
-      >
-        Scegli sulla mappa
-      </button>
+      <div className="mt-2 flex gap-2">
+        {pos.position && (
+          <button
+            type="button"
+            onClick={() => {
+              const n = pos.nearestNode();
+              if (!n || n.distanceM > 60) {
+                showToast("La tua posizione è lontana dai percorsi mappati su quel piano.");
+                return;
+              }
+              dispatch({ type: "endpoint", which, ep: { nodeId: n.nodeId, label: "La mia posizione", level: pos.position!.level } });
+              onPicked();
+            }}
+            className="flex h-12 flex-1 items-center justify-center rounded-2xl bg-fs text-[16px] font-semibold text-white"
+          >
+            La mia posizione
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => dispatch({ type: "pick", which })}
+          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-line text-[16px] font-semibold text-fs"
+        >
+          Scegli sulla mappa
+        </button>
+      </div>
       <div className="mt-2">
         <SearchList
           query={q}
           requirePosition
           onPick={(it) => {
-            const ep = endpointFromItem(it);
+            const ep = endpointFromItem(it, graph);
             if (ep) dispatch({ type: "endpoint", which, ep });
             onPicked();
           }}
@@ -67,6 +99,7 @@ export function StepList({ ins, active }: { ins: Instruction[]; active?: number 
 
 export function RoutesScreen() {
   const { state, dispatch, routeState } = useApp();
+  const startTravel = useStartTravel();
   const [editing, setEditing] = useState<"from" | "to" | null>(state.from && state.to ? null : !state.from ? "from" : "to");
 
   return (
@@ -129,11 +162,10 @@ export function RoutesScreen() {
                     <p className="mt-2 text-[14px] font-semibold text-approx">≈ Il percorso attraversa tratti non mappati: indicazioni approssimate.</p>
                   )}
                   <p className="mt-1 text-[12px] text-ink-2">Tempi stimati (passo 1,25 m/s, attesa ascensore 30 s): non misurati sul posto.</p>
-                  <button
-                    type="button"
-                    onClick={() => dispatch({ type: "travel", on: true })}
-                    className="mt-3 h-12 w-full rounded-xl bg-fs text-[17px] font-bold text-white"
-                  >
+                  {routeState.avoided.length > 0 && (
+                    <p className="mt-2 text-[14px] font-semibold text-warn">Piano B: evitato {routeState.avoided.join(", ")} (segnalato fuori servizio).</p>
+                  )}
+                  <button type="button" onClick={startTravel} className="mt-3 h-12 w-full rounded-xl bg-fs text-[17px] font-bold text-white">
                     Avvia
                   </button>
                   <button type="button" onClick={() => dispatch({ type: "tab", tab: "map" })} className="mt-2 h-11 w-full rounded-xl text-[16px] font-semibold text-fs">

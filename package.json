@@ -10,6 +10,7 @@
     "build-data": "node scripts/run-py.mjs build_data.py",
     "validate-data": "tsx scripts/ts/validate-data.ts",
     "route-demo": "tsx scripts/ts/route-demo.ts",
+    "merge-overrides": "tsx scripts/ts/merge-overrides.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -20,6 +21,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
@@ -28,6 +30,7 @@
   },
   "dependencies": {
     "@fontsource/titillium-web": "^5.3.1",
+    "idb": "^8.0.4",
     "maplibre-gl": "^6.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

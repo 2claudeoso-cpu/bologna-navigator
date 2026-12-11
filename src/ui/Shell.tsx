@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { createPortal } from "react-dom";
 import { useApp, type Tab } from "../app/state";
+import { LocateButton, PositionBadge, PositionSheet } from "./PositionUi";
 import { IconHome, IconMap, IconRoute, IconSearch, IconStar } from "./icons";
 import { LevelPicker, LevelTitle } from "./LevelPicker";
 
@@ -15,8 +18,11 @@ export function SearchBar() {
         <IconSearch />
         <span>Cerca binario, bagni, bar…</span>
       </button>
-      <div className="mt-2 flex justify-center">
+      <div className="mt-2 flex flex-col items-center gap-1">
         <LevelTitle />
+        <div className="pointer-events-auto">
+          <PositionBadge />
+        </div>
       </div>
     </div>
   );
@@ -24,9 +30,12 @@ export function SearchBar() {
 
 export function MapControls() {
   const { state, dispatch } = useApp();
+  const [posOpen, setPosOpen] = useState(false);
   return (
-    <div className="absolute right-3 z-10 flex flex-col items-end gap-2" style={{ top: "calc(max(env(safe-area-inset-top), 12px) + 104px)" }}>
+    <div className="absolute right-3 z-10 flex flex-col items-end gap-2" style={{ top: "calc(max(env(safe-area-inset-top), 12px) + 132px)" }}>
+      {posOpen && createPortal(<PositionSheet onClose={() => setPosOpen(false)} />, document.querySelector("main")!)}
       <LevelPicker />
+      <LocateButton onOpen={() => setPosOpen((x) => !x)} />
       <div className="glass flex flex-col overflow-hidden rounded-2xl">
         <button
           type="button"
@@ -58,7 +67,7 @@ export function TabBar() {
     <nav aria-label="Sezioni" className="glass pb-safe absolute inset-x-0 bottom-0 z-30 rounded-t-3xl">
       <ul className="flex">
         {TABS.map(({ id, label, Icon }) => {
-          const active = state.tab === id;
+          const active = state.tab === id || (id === "favorites" && state.tab === "data");
           return (
             <li key={id} className="flex-1">
               <button

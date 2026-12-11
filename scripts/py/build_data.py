@@ -650,6 +650,43 @@ for pid, name, cat, lvl, srcs, info in OFFICIAL_NO_GEOM:
     pois.append({"id": pid, "name": name, "category": cat, "level": lvl, "geometry": None, "nodeId": None, "info": info,
                  "sources": srcs, "existence": "official", "position": "approximate", "updatedAt": TODAY})
 
+# --------------------------------------------------------------------------- correzioni rilevate sul posto
+# data/overrides/overrides.json (da `npm run merge-overrides`): nuova posizione per un POI → position="surveyed".
+SRC_SURVEY = {"id": "survey", "label": "Rilievo sul posto (correzioni degli utenti, data/overrides)", "accessed": TODAY}
+OVR = ROOT / "data" / "overrides" / "overrides.json"
+if OVR.exists():
+    SOURCES.append(SRC_SURVEY)
+    by_id = {p["id"]: p for p in pois}
+    applied = 0
+    for o in json.loads(OVR.read_text(encoding="utf-8")):
+        p = by_id.get(o["poiId"])
+        lvl = o["level"]
+        if not p or lvl not in LEVEL_Z:
+            warn(f"correzione {o.get('poiId')} ignorata (POI o livello sconosciuto)")
+            continue
+        coord = (o["coord"][0], o["coord"][1])
+        near, d = nearest_node(coord, lvl, max_m=2 * POI_LINK_MAX_M)
+        if not near:
+            warn(f"correzione {p['id']} ignorata: nessun nodo entro {2 * POI_LINK_MAX_M:.0f} m")
+            continue
+        # rimuove il vecchio collegamento del POI e lo ricrea nella posizione rilevata
+        old = p.get("nodeId")
+        if old and old in nodes:
+            edges[:] = [e for e in edges if e["from"] != old and e["to"] != old]
+            del nodes[old]
+        pnode = f"{p['id']}@{lvl}"
+        nodes[pnode] = {"id": pnode, "level": lvl, "coord": [r6(coord[0]), r6(coord[1])], "poi": p["id"], "synthetic": "posizione rilevata sul posto"}
+        add_edge(pnode, near, "walk", d, d / WALK_MPS, True, synthetic="collegamento POI rilevato", eid=f"e-survey-{p['id']}")
+        had_no_geometry = p["geometry"] is None
+        p.update({"level": lvl, "geometry": {"type": "Point", "coordinates": [r6(coord[0]), r6(coord[1])]}, "nodeId": pnode, "position": "surveyed",
+                  "updatedAt": o["createdAt"][:10]})
+        p["sources"] = list(dict.fromkeys(p["sources"] + ["survey"]))
+        p["info"] = {**p["info"], "surveyNote": f"Posizione rilevata sul posto il {o['createdAt'][:10]}" + (f": {o['note']}" if o.get("note") else "")}
+        if had_no_geometry:
+            p["info"].pop("note", None)  # la nota "posizione da rilevare" non vale più
+        applied += 1
+    report["stats"]["overridesApplied"] = applied
+
 # --------------------------------------------------------------------------- feature di livello (visualizzazione)
 INDOOR_KINDS = {"room", "corridor", "area", "yes", "column", "wall"}
 for w in WAYS:

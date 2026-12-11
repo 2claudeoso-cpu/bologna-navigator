@@ -1,17 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppProvider, useApp } from "./app/state";
+import { UserProvider, applyOverrides, useUser } from "./app/user";
+import { PositionProvider } from "./app/position";
 import { loadAppData, type AppData } from "./data/load";
 import { MapView } from "./map/MapView";
 import { PoiSheet } from "./ui/PoiSheet";
-import { MapControls, PendingScreen, SearchBar, TabBar } from "./ui/Shell";
+import { MapControls, SearchBar, TabBar } from "./ui/Shell";
 import { SearchScreen } from "./ui/SearchScreen";
-import { RoutesScreen } from "./ui/RoutesScreen";
+import { RoutesScreen, useStartTravel } from "./ui/RoutesScreen";
 import { PickBanner, TravelMode } from "./ui/TravelMode";
-import { EXISTENCE_LABEL, POSITION_LABEL, ExistenceBadge, PositionBadge } from "./ui/Badges";
-import type { Existence, Position } from "./data/schema";
+import { FavoritesScreen } from "./ui/FavoritesScreen";
+import { DataScreen } from "./ui/DataScreen";
+import { Toasts } from "./ui/PositionUi";
 
 function Screens() {
-  const { state, data, routeState } = useApp();
+  const { state, routeState } = useApp();
+  const { addHistory } = useUser();
+  // cronologia: luoghi aperti sulla mappa
+  useEffect(() => {
+    if (state.selectedPoiId) addHistory(state.selectedPoiId);
+  }, [state.selectedPoiId, addHistory]);
   return (
     <>
       <MapView />
@@ -26,25 +34,10 @@ function Screens() {
       )}
       {state.tab === "search" && <SearchScreen />}
       {state.tab === "routes" && <RoutesScreen />}
-      {state.tab === "favorites" && (
-        <PendingScreen title="Preferiti" phase="Fase 5 (preferiti, binario preferito, cronologia)">
-          <h2 className="mt-6 text-[17px] font-bold">Legenda degli stati dei dati</h2>
-          <ul className="mt-2 space-y-2 text-[14px]">
-            {(Object.keys(EXISTENCE_LABEL) as Existence[]).map((k) => (
-              <li key={k} className="flex items-center gap-2">
-                <ExistenceBadge v={k} /> <span className="text-ink-2">{EXISTENCE_LABEL[k].hint}</span>
-              </li>
-            ))}
-            {(Object.keys(POSITION_LABEL) as Position[]).map((k) => (
-              <li key={k} className="flex items-center gap-2">
-                <PositionBadge v={k} /> <span className="text-ink-2">{POSITION_LABEL[k].hint}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-[12px] text-ink-2">{data.pois.attribution}</p>
-        </PendingScreen>
-      )}
+      {state.tab === "favorites" && <FavoritesScreen />}
+      {state.tab === "data" && <DataScreen />}
       {!state.travel && <TabBar />}
+      <Toasts />
     </>
   );
 }
@@ -52,6 +45,7 @@ function Screens() {
 /** Riepilogo compatto del percorso attivo sopra la tab bar. */
 function RouteChip() {
   const { routeState, dispatch, state } = useApp();
+  const start = useStartTravel();
   if (routeState.status !== "ok") return null;
   return (
     <div className="absolute inset-x-2 z-20" style={{ bottom: "calc(max(env(safe-area-inset-bottom), 8px) + 66px)" }}>
@@ -60,13 +54,30 @@ function RouteChip() {
           <span className="block truncate text-[15px] font-semibold">→ {state.to?.label}</span>
           <span className="block text-[13px] text-ink-2">
             {Math.max(1, Math.round(routeState.route.costS / 60))} min · {Math.round(routeState.route.lengthM)} m{state.avoidStairs ? " · senza scale" : ""}
+            {routeState.avoided.length ? " · piano B" : ""}
           </span>
         </button>
-        <button type="button" onClick={() => dispatch({ type: "travel", on: true })} className="h-11 rounded-xl bg-fs px-5 text-[16px] font-bold text-white">
+        <button type="button" onClick={start} className="h-11 rounded-xl bg-fs px-5 text-[16px] font-bold text-white">
           Avvia
         </button>
       </div>
     </div>
+  );
+}
+
+/** Applica correzioni locali e segnalazioni ai dati prima di passarli all'app. */
+function WithUserData({ data }: { data: AppData }) {
+  const { overrides, reports } = useUser();
+  const merged = useMemo(() => applyOverrides(data, overrides), [data, overrides]);
+  const blocked = useMemo(() => new Set(reports.map((r) => r.assetId)), [reports]);
+  return (
+    <AppProvider data={merged} blockedAssets={blocked}>
+      <PositionProvider>
+        <main className="relative h-full w-full overflow-hidden">
+          <Screens />
+        </main>
+      </PositionProvider>
+    </AppProvider>
   );
 }
 
@@ -87,10 +98,8 @@ export function App() {
     );
   if (!data) return <div className="grid h-full place-items-center text-ink-2">Caricamento mappa…</div>;
   return (
-    <AppProvider data={data}>
-      <main className="relative h-full w-full overflow-hidden">
-        <Screens />
-      </main>
-    </AppProvider>
+    <UserProvider>
+      <WithUserData data={data} />
+    </UserProvider>
   );
 }

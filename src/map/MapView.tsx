@@ -8,6 +8,16 @@ import { applyLevelVisibility, buildStyle } from "./style";
 import { renderMarkers } from "./markers";
 import { applyRouteFilters, routeGeoJSON, setRouteData } from "./route";
 import { horizontalDistanceM } from "../routing/router";
+import { usePosition } from "../app/position";
+import { showToast, useUser } from "../app/user";
+import { movePoint } from "../position/pdr";
+import type { FeatureCollection } from "geojson";
+import type { GeoJSONSource } from "maplibre-gl";
+
+function accuracyCircle(center: [number, number], r: number): FeatureCollection {
+  const ring = Array.from({ length: 41 }, (_, i) => movePoint(center, r, (i * 360) / 40));
+  return { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } }] };
+}
 
 /** Rotazione iniziale: asse dei binari orizzontale (banchina 10 OSM: 101,4° dal nord → 11,4°). */
 export const INITIAL_BEARING = 11.4;
@@ -29,6 +39,12 @@ export function MapView() {
   const endMarkersRef = useRef<maplibregl.Marker[]>([]);
   const appRef = useRef(app);
   appRef.current = app;
+  const pos = usePosition();
+  const user = useUser();
+  const extRef = useRef({ pos, user });
+  extRef.current = { pos, user };
+  const meMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const meFc = useRef<FeatureCollection>({ type: "FeatureCollection", features: [] });
 
   const instructions = routeState.status === "ok" ? routeState.instructions : null;
   const routeFc = useRef(routeGeoJSON(null));
@@ -60,6 +76,7 @@ export function MapView() {
       applyLevelVisibility(map, a.state.level);
       setRouteData(map, routeFc.current);
       applyRouteFilters(map, a.state.level, a.state.travel ? a.state.stepIndex : null);
+      (map.getSource("me") as GeoJSONSource | undefined)?.setData(meFc.current);
     });
     map.on("click", (e: MapMouseEvent) => {
       if ((e.originalEvent.target as HTMLElement).closest(".bcn-marker")) return;
@@ -72,7 +89,28 @@ export function MapView() {
     });
     function pickNode(at: [number, number]) {
       const a = appRef.current;
-      if (!a.graph || !a.state.pick) return;
+      if (!a.state.pick) return;
+      const lvlName = a.data.levels[a.state.level].name;
+      if (a.state.pick === "me") {
+        extRef.current.pos.setManual(at, a.state.level, `Punto sulla mappa (${lvlName})`);
+        a.dispatch({ type: "pick", which: null });
+        showToast(`Posizione impostata su ${lvlName}.`);
+        return;
+      }
+      if (a.state.pick === "fix") {
+        const poiId = a.state.fixPoiId;
+        const p = a.data.pois.pois.find((x) => x.id === poiId);
+        a.dispatch({ type: "pick", which: null });
+        if (!p) return;
+        void extRef.current.user
+          .saveOverride({ kind: "poi-position", id: p.id, poiId: p.id, poiName: p.name, level: a.state.level, coord: at, note: "", createdAt: new Date().toISOString() })
+          .then(() => {
+            showToast(`Posizione di «${p.name}» corretta. Puoi esportarla da Preferiti.`);
+            a.dispatch({ type: "select", id: p.id, level: a.state.level });
+          });
+        return;
+      }
+      if (!a.graph) return;
       let best: { id: string; d: number } | null = null;
       for (const n of a.graph.nodes) {
         if (n.level !== a.state.level) continue;
@@ -80,11 +118,11 @@ export function MapView() {
         if (!best || d < best.d) best = { id: n.id, d };
       }
       if (!best || best.d > PICK_MAX_M) {
-        alert(`Nessun percorso mappato entro ${PICK_MAX_M} m da quel punto su questo piano.`);
+        showToast(`Nessun percorso mappato entro ${PICK_MAX_M} m da quel punto su questo piano.`);
         return;
       }
       const which = a.state.pick;
-      a.dispatch({ type: "endpoint", which, ep: { nodeId: best.id, label: `Punto sulla mappa (${a.data.levels[a.state.level].name})`, level: a.state.level } });
+      a.dispatch({ type: "endpoint", which, ep: { nodeId: best.id, label: `Punto sulla mappa (${lvlName})`, level: a.state.level } });
       a.dispatch({ type: "tab", tab: "routes" });
     }
     mapRef.current = map;
@@ -147,6 +185,34 @@ export function MapView() {
       endMarkersRef.current.push(new maplibregl.Marker({ element: e, anchor: "center" }).setLngLat(n.coord).addTo(map));
     }
   }, [state.from, state.to, state.level, app.graph]);
+
+  // la mia posizione: punto blu, cono della direzione, cerchio di incertezza (GPS)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const p = pos.position;
+    if (!p) {
+      meMarkerRef.current?.remove();
+      meMarkerRef.current = null;
+    } else {
+      if (!meMarkerRef.current) {
+        const e = document.createElement("div");
+        e.className = "me-marker";
+        e.innerHTML = '<div class="me-cone"></div><div class="me-dot"></div>';
+        e.setAttribute("aria-label", "La mia posizione");
+        meMarkerRef.current = new maplibregl.Marker({ element: e, anchor: "center", rotationAlignment: "map", pitchAlignment: "map" }).setLngLat(p.coord).addTo(map);
+      }
+      const m = meMarkerRef.current;
+      m.setLngLat(p.coord);
+      m.setRotation(pos.heading ?? 0);
+      const el2 = m.getElement();
+      el2.classList.toggle("has-heading", pos.heading !== null);
+      el2.classList.toggle("other-level", p.level !== state.level);
+      el2.classList.toggle("estimated", p.source === "pdr");
+    }
+    meFc.current = p?.accuracyM && p.level === state.level ? accuracyCircle(p.coord, p.accuracyM) : { type: "FeatureCollection", features: [] };
+    if (map.isStyleLoaded()) (map.getSource("me") as GeoJSONSource | undefined)?.setData(meFc.current);
+  }, [pos.position, pos.heading, state.level]);
 
   // marker POI del livello corrente
   useEffect(() => {

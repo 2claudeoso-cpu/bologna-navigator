@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { Graph, Level } from "../data/schema";
 import { loadGraph, type AppData } from "../data/load";
-import { Router, type Route } from "../routing/router";
+import { Router, horizontalDistanceM, type Route } from "../routing/router";
 import { buildInstructions, type Instruction, type LevelInfo } from "../routing/instructions";
 import { buildIndex, type SearchItem } from "../search/search";
 
-export type Tab = "map" | "search" | "routes" | "favorites";
+export type Tab = "map" | "search" | "routes" | "favorites" | "data";
+export type PickMode = "from" | "to" | "me" | "fix";
 
 /** Estremo di un percorso: sempre un nodo del grafo. */
 export interface Endpoint {
@@ -25,8 +26,10 @@ export interface UiState {
   from: Endpoint | null;
   to: Endpoint | null;
   avoidStairs: boolean;
-  /** scelta di un estremo toccando la mappa */
-  pick: "from" | "to" | null;
+  /** scelta di un punto toccando la mappa: estremo del percorso, la mia posizione, correzione di un POI */
+  pick: PickMode | null;
+  /** POI di cui si sta correggendo la posizione (pick = "fix") */
+  fixPoiId: string | null;
   travel: boolean;
   stepIndex: number;
 }
@@ -40,7 +43,7 @@ type Action =
   | { type: "endpoint"; which: "from" | "to"; ep: Endpoint | null }
   | { type: "swap" }
   | { type: "avoidStairs"; value: boolean }
-  | { type: "pick"; which: "from" | "to" | null }
+  | { type: "pick"; which: PickMode | null; poiId?: string }
   | { type: "travel"; on: boolean }
   | { type: "step"; index: number };
 
@@ -63,7 +66,7 @@ function reducer(s: UiState, a: Action): UiState {
     case "avoidStairs":
       return { ...s, avoidStairs: a.value, travel: false, stepIndex: 0 };
     case "pick":
-      return { ...s, pick: a.which, tab: a.which ? "map" : s.tab, selectedPoiId: null };
+      return { ...s, pick: a.which, fixPoiId: a.which === "fix" ? (a.poiId ?? null) : null, tab: a.which ? "map" : s.tab, selectedPoiId: null };
     case "travel":
       return { ...s, travel: a.on, stepIndex: 0, tab: a.on ? "map" : s.tab, selectedPoiId: null };
     case "step":
@@ -81,6 +84,7 @@ const initial: UiState = {
   to: null,
   avoidStairs: false,
   pick: null,
+  fixPoiId: null,
   travel: false,
   stepIndex: 0,
 };
@@ -89,7 +93,7 @@ export type RouteState =
   | { status: "idle" }
   | { status: "loading" }
   | { status: "none"; reason: string }
-  | { status: "ok"; route: Route; instructions: Instruction[] };
+  | { status: "ok"; route: Route; instructions: Instruction[]; /** impianti segnalati evitati (piano B) */ avoided: string[] };
 
 interface Ctx {
   state: UiState;
@@ -117,7 +121,7 @@ function useMedia(q: string): boolean {
   return m;
 }
 
-export function AppProvider({ data, children }: { data: AppData; children: ReactNode }) {
+export function AppProvider({ data, blockedAssets, children }: { data: AppData; blockedAssets: ReadonlySet<string>; children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initial);
   const dark = useMedia("(prefers-color-scheme: dark)");
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
@@ -144,9 +148,14 @@ export function AppProvider({ data, children }: { data: AppData; children: React
     if (!from || !to) return { status: "idle" };
     if (!router) return { status: "loading" };
     if (from.nodeId === to.nodeId) return { status: "none", reason: "Partenza e arrivo coincidono." };
-    const route = router.route(from.nodeId, to.nodeId, { avoidStairs });
+    const route = router.route(from.nodeId, to.nodeId, { avoidStairs, blockedAssets });
+    // piano B: quali impianti segnalati sarebbero stati usati senza la segnalazione
+    const unblocked = blockedAssets.size ? router.route(from.nodeId, to.nodeId, { avoidStairs }) : null;
+    const avoided = (unblocked?.assetsUsed ?? []).filter((x) => blockedAssets.has(x)).map((x) => assets.get(x)?.name ?? x);
     if (!route) {
-      const withStairs = avoidStairs ? router.route(from.nodeId, to.nodeId) : null;
+      if (avoided.length)
+        return { status: "none", reason: `Con ${avoided.join(", ")} fuori servizio non esiste un'alternativa${avoidStairs ? " senza scale" : ""} nei dati attuali. Chiedi assistenza alla Sala Blu o rimuovi la segnalazione se l'impianto funziona.` };
+      const withStairs = avoidStairs ? router.route(from.nodeId, to.nodeId, { blockedAssets }) : null;
       return {
         status: "none",
         reason: avoidStairs
@@ -156,8 +165,8 @@ export function AppProvider({ data, children }: { data: AppData; children: React
           : "Nessun percorso trovato: in questo tratto i collegamenti pedonali non sono ancora mappati.",
       };
     }
-    return { status: "ok", route, instructions: buildInstructions(route, { levels: levelInfo, assets, fromLabel: from.label, toLabel: to.label }) };
-  }, [state.from, state.to, state.avoidStairs, router, levelInfo, assets]);
+    return { status: "ok", route, avoided, instructions: buildInstructions(route, { levels: levelInfo, assets, fromLabel: from.label, toLabel: to.label }) };
+  }, [state.from, state.to, state.avoidStairs, router, levelInfo, assets, blockedAssets]);
 
   const value = useMemo(
     () => ({ state, dispatch, data, dark, reducedMotion, graph, router, routeState, searchIndex, levelInfo }),
@@ -173,12 +182,28 @@ export function useApp(): Ctx {
 }
 
 /** Converte un risultato di ricerca in estremo di percorso (null se senza posizione). */
-export function endpointFromItem(it: SearchItem): Endpoint | null {
+export function endpointFromItem(it: SearchItem, graph?: Graph | null): Endpoint | null {
   if (it.kind === "poi") {
-    if (!it.poi?.nodeId) return null;
-    return { nodeId: it.poi.nodeId, label: it.name, level: it.level, ref: it.id };
+    const p = it.poi!;
+    // POI corretto localmente: uso il nodo del grafo più vicino alla nuova posizione
+    if (p.info.localOverride && p.geometry && graph) {
+      const n = nearestGraphNode(graph, p.geometry.coordinates, p.level);
+      if (n) return { nodeId: n.id, label: it.name, level: p.level, ref: it.id };
+    }
+    if (!p.nodeId) return null;
+    return { nodeId: p.nodeId, label: it.name, level: it.level, ref: it.id };
   }
   const a = it.asset!;
   const osm = a.osm.split("/")[1];
   return { nodeId: `n${osm}@${a.levels[0]}`, label: a.name, level: a.levels[0]!, ref: it.id };
+}
+
+export function nearestGraphNode(graph: Graph, at: [number, number], level: Level, maxM = 80) {
+  let best: { id: string; d: number } | null = null;
+  for (const n of graph.nodes) {
+    if (n.level !== level || n.poi) continue;
+    const d = horizontalDistanceM(at, n.coord);
+    if (d <= maxM && (!best || d < best.d)) best = { id: n.id, d };
+  }
+  return best;
 }
