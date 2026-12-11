@@ -163,3 +163,7 @@ Fase 9 (2D leggibile), poi 10 (3D), poi 11A (omino nel modello), poi 11B (foto),
   - Frecce a terra: bianche (a piedi), blu (cambio piano), arancioni (sul percorso calcolato). Trascinare gira lo sguardo; tasti Avanti, gira a sinistra e a destra, e un tasto per ogni cambio piano. Da tastiera: frecce ed Esc.
   - Nella vista omino le pareti dei locali passano da 1,2 a 3 m (altezza indicativa, non misurata).
   - Resta da fare: foto reali posizionate (11B, serve il token Mapillary dell'utente per le sequenze; Commons senza token).
+- Fase 11B (Commons): 63 foto con licenza libera da Wikimedia Commons (`scripts/py/fetch_commons.py`, `build_photos.py`, scelte in `photos_curation.py`). 49 file scartati con motivo: deposito locomotive, cabine, immagini storiche, dettagli tecnici, una con coordinate a 70 km.
+  - 30 foto hanno una posizione approssimativa (coordinate della fotocamera su Commons). Le altre sono legate solo al piano o ai binari citati nel testo (es. la sala dei binari AV 16–19).
+  - In app: fotocamere sulla mappa da vicino (raggruppate entro 20 m), foto nella scheda del luogo, "Foto reali qui vicino" nella vista omino, visore con autore, licenza e stato della posizione, sezione in Dati e fonti con il salvataggio offline (~21 MB). Le miniature (~2 MB) sono sempre offline.
+  - Mancano: interni della hall AV (−3) e dei sottopassaggi (−1), Kiss&Ride (−2): su Commons non ci sono. Mapillary (serve il token dell'utente) e Flickr CC restano da provare.

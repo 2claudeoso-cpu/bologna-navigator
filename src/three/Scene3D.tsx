@@ -4,6 +4,7 @@ import { usePosition } from "../app/position";
 import { loadStairs3D } from "../data/load";
 import type { SceneApi, WalkState } from "./scene";
 import { FLOOR, fmtFloor } from "../data/floors";
+import { PhotoStrip, nearbyPhotos, usePhotos } from "../photos/photos";
 import { INITIAL_VIEW } from "../map/MapView";
 
 /**
@@ -21,6 +22,8 @@ export function Scene3D() {
   const [above, setAbove] = useState(false);
   const [walk, setWalk] = useState<WalkState | null>(null);
   const [walkMsg, setWalkMsg] = useState<string | null>(null);
+  const photos = usePhotos();
+  const walkPhotos = walk && photos && !walk.moving ? nearbyPhotos(photos.items, walk.node.coord, walk.node.level, 35) : [];
   const latest = useRef({ state, routeState, pos });
   latest.current = { state, routeState, pos };
 
@@ -145,7 +148,7 @@ export function Scene3D() {
         </div>
       )}
       {walk && (
-        <div className="walk-panel absolute inset-x-3 z-[6]" role="region" aria-label="Vista omino">
+        <div className="walk-panel absolute left-3 z-[6]" role="region" aria-label="Vista omino">
           <div className="flex items-center justify-between gap-2">
             <p className="text-[13px] font-semibold text-ink-2" aria-live="polite">
               {walk.moving ? "Cammino…" : `Piano ${fmtFloor(FLOOR[walk.node.level])} · trascina per guardarti intorno, tocca una freccia per andare`}
@@ -154,6 +157,7 @@ export function Scene3D() {
               Esci
             </button>
           </div>
+          <PhotoStrip photos={walkPhotos} label="Foto reali qui vicino (Commons)" />
           {!walk.moving && (
             <div className="mt-2 flex flex-wrap gap-2">
               <button type="button" className="walk-chip" aria-label="Gira a sinistra" onClick={() => api.current?.walkTurn(-45)}>

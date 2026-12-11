@@ -16,6 +16,8 @@ import { usePosition } from "../app/position";
 import { showToast, useUser } from "../app/user";
 import { movePoint } from "../position/pdr";
 import { floorLabel } from "../data/floors";
+import { openPhotos, usePhotos } from "../photos/photos";
+import type { Photo } from "../data/schema";
 import type { FeatureCollection } from "geojson";
 import type { GeoJSONSource } from "maplibre-gl";
 
@@ -43,6 +45,8 @@ export function MapView() {
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
+  const photoMarkersRef = useRef<maplibregl.Marker[]>([]);
+  const photos = usePhotos();
   const endMarkersRef = useRef<maplibregl.Marker[]>([]);
   const appRef = useRef(app);
   appRef.current = app;
@@ -291,6 +295,35 @@ export function MapView() {
   }, [pos.position, pos.heading, state.level]);
 
   // marker POI del livello corrente
+  // foto Commons con posizione: una fotocamera per gruppo (scatti entro 20 m, visibile solo da vicino), tocco = apre le foto
+  useEffect(() => {
+    const map = mapRef.current;
+    for (const m of photoMarkersRef.current) m.remove();
+    photoMarkersRef.current = [];
+    if (!map || !photos) return;
+    const groups: { at: [number, number]; list: Photo[] }[] = [];
+    for (const p of photos.items) {
+      if (!p.coord || p.level !== state.level) continue;
+      const g = groups.find((x) => horizontalDistanceM(x.at, p.coord!) < 20);
+      if (g) g.list.push(p);
+      else groups.push({ at: p.coord, list: [p] });
+    }
+    for (const g of groups) {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "bcn-marker marker-hit zmin-hi photo-marker";
+      el.setAttribute("aria-label", g.list.length > 1 ? `${g.list.length} foto scattate qui` : `Foto: ${g.list[0]!.title}`);
+      el.innerHTML =
+        '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' +
+        (g.list.length > 1 ? `<span class="photo-count">${g.list.length}</span>` : "");
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openPhotos(g.list);
+      });
+      photoMarkersRef.current.push(new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(g.at).addTo(map));
+    }
+  }, [photos, state.level]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;

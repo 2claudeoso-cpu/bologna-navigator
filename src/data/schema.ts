@@ -151,6 +151,41 @@ export type Stair3D = z.infer<typeof Stair3D>;
 export const Stairs3DFile = z.object({ generated: z.string(), attribution: z.string(), riserM: z.number(), items: z.array(Stair3D) });
 export type Stairs3DFile = z.infer<typeof Stairs3DFile>;
 
+/** Foto con licenza libera (scripts/py/build_photos.py). Posizione solo da coordinate della fotocamera. */
+export const Photo = z.object({
+  id: z.string(),
+  file: z.string(),
+  thumb: z.string(),
+  width: z.number().nullable().optional(),
+  height: z.number().nullable().optional(),
+  title: z.string(),
+  description: z.string(),
+  author: z.string(),
+  license: z.string(),
+  licenseUrl: z.string().nullable().optional(),
+  sourceUrl: z.string().nullable().optional(),
+  date: z.string().nullable(),
+  year: z.number().nullable(),
+  level: Level.nullable(),
+  levelHow: z.string().nullable(),
+  coord: LonLat.nullable(),
+  position: z.literal("approximate").nullable(),
+  positionSource: z.string().nullable(),
+  pois: z.array(z.string()),
+  tags: z.array(z.string()),
+  existence: Existence,
+  sources: z.array(z.string()),
+});
+export type Photo = z.infer<typeof Photo>;
+export const PhotosFile = z.object({
+  generated: z.string(),
+  source: z.string(),
+  rules: z.string(),
+  items: z.array(Photo),
+  skipped: z.array(z.object({ pageid: z.number(), title: z.string(), reason: z.string() })),
+});
+export type PhotosFile = z.infer<typeof PhotosFile>;
+
 export const AssetStatus = z.enum(["unknown", "in_service", "out_of_service"]);
 export type AssetStatus = z.infer<typeof AssetStatus>;
 

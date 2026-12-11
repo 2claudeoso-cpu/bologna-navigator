@@ -1,5 +1,5 @@
 import type { FeatureCollection } from "geojson";
-import { AssetFile, Graph, LandmarkFile, Level, PoiFile, Stairs3DFile } from "./schema";
+import { AssetFile, Graph, LandmarkFile, Level, PhotosFile, PoiFile, Stairs3DFile } from "./schema";
 
 export const LEVELS: Level[] = ["L0", "S", "K", "H", "AV"];
 
@@ -48,6 +48,15 @@ export function loadGraph(): Promise<Graph> {
   });
   return graphPromise;
 }
+
+let photosPromise: Promise<PhotosFile> | null = null;
+/** Foto Commons: elenco leggero, le immagini si caricano solo quando servono. */
+export function loadPhotos(): Promise<PhotosFile> {
+  photosPromise ??= getJson("photos.json").then((s) => PhotosFile.parse(s));
+  return photosPromise;
+}
+/** Indirizzo di un file foto (relativo a data/). */
+export const photoUrl = (f: string) => url(f);
 
 let stairsPromise: Promise<Stairs3DFile> | null = null;
 /** Scale 3D: servono solo nella vista 3D, quindi si caricano la prima volta che la si apre. */

@@ -1,0 +1,2040 @@
+{
+ "generated": "2026-12-11T21:45:07+00:00",
+ "source": "Wikimedia Commons, Category:Bologna Centrale train station (letto il 2026-12-11)",
+ "rules": "scripts/py/photos_curation.py",
+ "items": [
+  {
+   "id": "ph-196875457",
+   "file": "photos/196875457.jpg",
+   "thumb": "photos/196875457-t.jpg",
+   "width": 1280,
+   "height": 800,
+   "title": "Overpass near Bologna Centrale station",
+   "description": "I captured this scene from an overpass near Bologna Centrale station, across from the signal house with its steel framework spanning the tracks. In the center of the structure a large clock was mounted, clearly visible above the converging rails and electrical lines. The design o",
+   "author": "sagesolar",
+   "license": "CC BY 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overpass_near_Bologna_Centrale_station.jpg",
+   "date": "Scattata il 27 maggio 2025, 07:43:03",
+   "year": 2025,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.345827,
+    44.505951
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-147961758",
+   "file": "photos/147961758.jpg",
+   "thumb": "photos/147961758-t.jpg",
+   "width": 1280,
+   "height": 1707,
+   "title": "Machine à café Lavazza dans al gare de Bologne",
+   "description": "Machine à café Lavazza dans al gare de Bologne",
+   "author": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Machine_%C3%A0_caf%C3%A9_Lavazza_dans_al_gare_de_Bologne.jpg",
+   "date": "2024-04-04 10:57:51",
+   "year": 2024,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343586,
+    44.505581
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "atrio",
+    "bar"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-145746550",
+   "file": "photos/145746550.jpg",
+   "thumb": "photos/145746550-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna Jun 2023",
+   "description": "Bologna, Italy",
+   "author": "Robot8A",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Jun_2023.jpeg",
+   "date": "2023-06-16 13:26:08",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343247,
+    44.505481
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-128104451",
+   "file": "photos/128104451.jpg",
+   "thumb": "photos/128104451-t.jpg",
+   "width": 1280,
+   "height": 1707,
+   "title": "Bologna 18 43 48 428000",
+   "description": "Bologna, Italy",
+   "author": "Robot8A",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_18_43_48_428000.jpeg",
+   "date": "2022-08-22 11:40:02",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343444,
+    44.5061
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-128104464",
+   "file": "photos/128104464.jpg",
+   "thumb": "photos/128104464-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna 18 44 02 318000",
+   "description": "Bologna, Italy",
+   "author": "Robot8A",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_18_44_02_318000.jpeg",
+   "date": "2022-08-22 11:35:56",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343272,
+    44.506339
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-128104467",
+   "file": "photos/128104467.jpg",
+   "thumb": "photos/128104467-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna 18 44 07 237000",
+   "description": "Bologna, Italy",
+   "author": "Robot8A",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_18_44_07_237000.jpeg",
+   "date": "2022-08-22 11:32:41",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343594,
+    44.505397
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "atrio"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-85511020",
+   "file": "photos/85511020.jpg",
+   "thumb": "photos/85511020-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Tabellone treno TT91831 Bologna-Vignola",
+   "description": "Tabellone di stazione di Bologna Centrale, con indicazione del treno 91831 in partenza per Vignola.",
+   "author": "Fabio Bettani",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tabellone_treno_TT91831_Bologna-Vignola.jpg",
+   "date": "2020-01-01 18:56:00",
+   "year": 2020,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.341624,
+    44.505943
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "tabellone"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-58024730",
+   "file": "photos/58024730.jpg",
+   "thumb": "photos/58024730-t.jpg",
+   "width": 1280,
+   "height": 720,
+   "title": "Bologna — stazione Bologna Centrale (Ovest identro)",
+   "description": "stazione Bologna Centrale, Ovest (dentro).",
+   "author": "Mattes",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_%E2%80%94_stazione_Bologna_Centrale_(Ovest_identro).jpg",
+   "date": "Scattata il 16 marzo 2017",
+   "year": 2017,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.3425,
+    44.506111
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "atrio"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-58024858",
+   "file": "photos/58024858.jpg",
+   "thumb": "photos/58024858-t.jpg",
+   "width": 1280,
+   "height": 720,
+   "title": "Bologna — stazione Bologna Centrale (sala principale dentro)",
+   "description": "stazione Bologna Centrale: sala principale dentro.",
+   "author": "Mattes",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_%E2%80%94_stazione_Bologna_Centrale_(sala_principale_dentro).jpg",
+   "date": "Scattata il 16 marzo 2017",
+   "year": 2017,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.345556,
+    44.506944
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "atrio"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-60556486",
+   "file": "photos/60556486.jpg",
+   "thumb": "photos/60556486-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna - Stazione Centrale - panoramio",
+   "description": "Bologna - Stazione Centrale",
+   "author": "Andrea Albini",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_-_Stazione_Centrale_-_panoramio.jpg",
+   "date": "Scattata il 5 marzo 2016",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343225,
+    44.505161
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-74048523",
+   "file": "photos/74048523.jpg",
+   "thumb": "photos/74048523-t.jpg",
+   "width": 1280,
+   "height": 854,
+   "title": "A Departure (136007299)",
+   "description": "500px provided description: A Departure [#city ,#sunset ,#travel ,#italy ,#train ,#urban ,#architecture ,#railway ,#station ,#italia ,#railroad ,#emilia-romagna ,#rail ,#bologna ,#bo]",
+   "author": "Sira Sripairojkul",
+   "license": "CC BY 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Departure_(136007299).jpeg",
+   "date": "13 gennaio 2016, 22:29:15 (UTC)",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.344081,
+    44.505948
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-118074459",
+   "file": "photos/118074459.jpg",
+   "thumb": "photos/118074459-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna Centrale (26070305273)",
+   "description": "Bologna Centrale",
+   "author": "Dimitris Kamaras from Athens, Greece",
+   "license": "CC BY 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale_(26070305273).jpg",
+   "date": "2016-04-26 13:14",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.342636,
+    44.506291
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-97490982",
+   "file": "photos/97490982.jpg",
+   "thumb": "photos/97490982-t.jpg",
+   "width": 1280,
+   "height": 640,
+   "title": "Bologna perron 3-3 (28367896281)",
+   "description": "Billeder fra togtur i Italien Billeder fra perron på stationen i Bolgona Pictures from train and platform.",
+   "author": "Peter Leth",
+   "license": "CC BY 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_perron_3-3_(28367896281).jpg",
+   "date": "2016-07-12 15:44",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343405,
+    44.506177
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [
+    "plat-3"
+   ],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-97490983",
+   "file": "photos/97490983.jpg",
+   "thumb": "photos/97490983-t.jpg",
+   "width": 1280,
+   "height": 640,
+   "title": "Bologna perron 3-2 (28367895871)",
+   "description": "Billeder fra togtur i Italien Billeder fra perron på stationen i Bolgona Pictures from train and platform.",
+   "author": "Peter Leth",
+   "license": "CC BY 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_perron_3-2_(28367895871).jpg",
+   "date": "2016-07-12 15:40",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343405,
+    44.506177
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [
+    "plat-3"
+   ],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-97490984",
+   "file": "photos/97490984.jpg",
+   "thumb": "photos/97490984-t.jpg",
+   "width": 1280,
+   "height": 640,
+   "title": "Bologna perron 3 (28163458960)",
+   "description": "Billeder fra togtur i Italien Billeder fra perron på stationen i Bolgona Pictures from train and platform.",
+   "author": "Peter Leth",
+   "license": "CC BY 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_perron_3_(28163458960).jpg",
+   "date": "2016-07-12 15:40",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343405,
+    44.506177
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [
+    "plat-3"
+   ],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-97490980",
+   "file": "photos/97490980.jpg",
+   "thumb": "photos/97490980-t.jpg",
+   "width": 1280,
+   "height": 640,
+   "title": "Train in Italia (28341367232)",
+   "description": "Pictures from train and platform",
+   "author": "Peter Leth",
+   "license": "CC BY 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Train_in_Italia_(28341367232).jpg",
+   "date": "2016-07-12 15:51",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343405,
+    44.506177
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-156407109",
+   "file": "photos/156407109.jpg",
+   "thumb": "photos/156407109-t.jpg",
+   "width": 1280,
+   "height": 183,
+   "title": "Wv Bologna Centrale banner",
+   "description": "Bologna Centrale",
+   "author": "Dimitris Kamaras from Athens, Greece",
+   "license": "CC BY 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wv_Bologna_Centrale_banner.jpg",
+   "date": "2016-04-26 13:14",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.342636,
+    44.506291
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-27928194",
+   "file": "photos/27928194.jpg",
+   "thumb": "photos/27928194-t.jpg",
+   "width": 1280,
+   "height": 853,
+   "title": "Binari Bologna Centrale AV",
+   "description": "Binari della stazione di Bologna Centrale AV",
+   "author": "Incola",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Binari_Bologna_Centrale_AV.jpg",
+   "date": "2013-08-28 17:21:55",
+   "year": 2013,
+   "level": "AV",
+   "levelHow": "testo o categoria Commons",
+   "coord": [
+    11.341297,
+    44.507233
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-22808486",
+   "file": "photos/22808486.jpg",
+   "thumb": "photos/22808486-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna Cle tabellone partenze 2012",
+   "description": "Tabellone della partenze alla Stazione di Bologna Centrale.",
+   "author": "Caseyjonz",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Cle_tabellone_partenze_2012.jpg",
+   "date": "2012-09-22",
+   "year": 2012,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.3432,
+    44.50605
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "tabellone"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-54779135",
+   "file": "photos/54779135.jpg",
+   "thumb": "photos/54779135-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "To-Rome .vs. to-Milan - panoramio",
+   "description": "to-Rome .vs. to-Milan",
+   "author": "Dora Dragoni",
+   "license": "CC BY 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:To-Rome_.vs._to-Milan_-_panoramio.jpg",
+   "date": "Scattata il 19 giugno 2012",
+   "year": 2012,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.342333,
+    44.506333
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-60829459",
+   "file": "photos/60829459.jpg",
+   "thumb": "photos/60829459-t.jpg",
+   "width": 1280,
+   "height": 855,
+   "title": "Bologna C.Le (6245527297)",
+   "description": "義大利國鐵 Trenitalia - Bologna C.Le站 義大利 Bologna 波隆那",
+   "author": "Richard, enjoy my life! from 台北市, ROC Taiwan",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_C.Le_(6245527297).jpg",
+   "date": "2011-06-02 16:12",
+   "year": 2011,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343287,
+    44.506453
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-60829515",
+   "file": "photos/60829515.jpg",
+   "thumb": "photos/60829515-t.jpg",
+   "width": 1280,
+   "height": 855,
+   "title": "Bologna Centrale train station lobby (6246048804)",
+   "description": "義大利國鐵 Trenitalia - Bologna C.Le站 義大利 Bologna 波隆那",
+   "author": "Richard, enjoy my life! from 台北市, ROC Taiwan",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale_train_station_lobby_(6246048804).jpg",
+   "date": "2011-06-02 16:17",
+   "year": 2011,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343319,
+    44.506036
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "atrio"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-16794752",
+   "file": "photos/16794752.jpg",
+   "thumb": "photos/16794752-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Staz Bologna Cle piazz Est ingresso",
+   "description": "Ingresso al piazzale est della stazione di Bologna Centrale",
+   "author": "Arbalete",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staz_Bologna_Cle_piazz_Est_ingresso.jpg",
+   "date": "2011-09",
+   "year": 2011,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.34666,
+    44.505
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [
+    "ingresso",
+    "piazzale"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-55108642",
+   "file": "photos/55108642.jpg",
+   "thumb": "photos/55108642-t.jpg",
+   "width": 1280,
+   "height": 721,
+   "title": "Bolognina, Bologna, Italy - panoramio",
+   "description": "Bolognina, Bologna, Italy",
+   "author": "karel291",
+   "license": "CC BY 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bolognina,_Bologna,_Italy_-_panoramio.jpg",
+   "date": "Scattata il 17 maggio 2009",
+   "year": 2009,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.343014,
+    44.506493
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-55108646",
+   "file": "photos/55108646.jpg",
+   "thumb": "photos/55108646-t.jpg",
+   "width": 1280,
+   "height": 721,
+   "title": "Bologna, Italy - panoramio (4)",
+   "description": "Bologna, Italy",
+   "author": "karel291",
+   "license": "CC BY 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna,_Italy_-_panoramio_(4).jpg",
+   "date": "Scattata il 17 maggio 2009",
+   "year": 2009,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.341654,
+    44.505797
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-56529638",
+   "file": "photos/56529638.jpg",
+   "thumb": "photos/56529638-t.jpg",
+   "width": 1280,
+   "height": 721,
+   "title": "Bologna, Italy - panoramio (93)",
+   "description": "Bologna, Italy",
+   "author": "karel291",
+   "license": "CC BY 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna,_Italy_-_panoramio_(93).jpg",
+   "date": "Scattata il 18 maggio 2009",
+   "year": 2009,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.342512,
+    44.506315
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-4708711",
+   "file": "photos/4708711.jpg",
+   "thumb": "photos/4708711-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "0086 - Bologna - Stazione - Foto Giovanni Dall'Orto, 19-Nov-2007",
+   "description": "La Stazione Centrale di Bologna. Foto di Giovanni Dall'Orto , 19 novembre 2007.",
+   "author": "Giovanni Dall'Orto",
+   "license": "Attribution",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:0086_-_Bologna_-_Stazione_-_Foto_Giovanni_Dall%27Orto,_19-Nov-2007.jpg",
+   "date": "2007-11-19",
+   "year": 2007,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.34293,
+    44.50522
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-4708713",
+   "file": "photos/4708713.jpg",
+   "thumb": "photos/4708713-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "0088 - Bologna - Stazione - Foto Giovanni Dall'Orto, 19-Nov-2007",
+   "description": "La Stazione Centrale di Bologna. Foto di Giovanni Dall'Orto , 19 novembre 2007.",
+   "author": "Giovanni Dall'Orto",
+   "license": "Attribution",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:0088_-_Bologna_-_Stazione_-_Foto_Giovanni_Dall%27Orto,_19-Nov-2007.jpg",
+   "date": "2007-11-19",
+   "year": 2007,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.3431,
+    44.50543
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-4708716",
+   "file": "photos/4708716.jpg",
+   "thumb": "photos/4708716-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "0089 - Bologna - Stazione - Foto Giovanni Dall'Orto, 19-Nov-2007",
+   "description": "La Stazione Centrale di Bologna. Foto di Giovanni Dall'Orto , 19 novembre 2007.",
+   "author": "Giovanni Dall'Orto",
+   "license": "Attribution",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:0089_-_Bologna_-_Stazione_-_Foto_Giovanni_Dall%27Orto,_19-Nov-2007.jpg",
+   "date": "2007-11-19",
+   "year": 2007,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.34328,
+    44.50555
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-98223136",
+   "file": "photos/98223136.jpg",
+   "thumb": "photos/98223136-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna Centrale (Bologna, Italy) (7706122666)",
+   "description": "The station of Bologna Centrale (Bologna Central Station) is among the most importan in Italy. 27.8.2007. Canon Powershot A630",
+   "author": "photobeppus",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale_(Bologna,_Italy)_(7706122666).jpg",
+   "date": "2007-08-27 11:27",
+   "year": 2007,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": [
+    11.341216,
+    44.506162
+   ],
+   "position": "approximate",
+   "positionSource": "coordinate della fotocamera su Commons (spesso messe a mano)",
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-178529039",
+   "file": "photos/178529039.jpg",
+   "thumb": "photos/178529039-t.jpg",
+   "width": 1280,
+   "height": 853,
+   "title": "L06 606 Bf Bologna C, Hochgeschwindigkeitsbahnsteiggleise",
+   "description": "Die Tunnelbahnsteighalle mit den Bahnsteiggleisen 16 bis 19, sie liegt auf der Nordseite des Bahnhofs Bologna Centrale auf der Oberfläche; die Umsteigewege zwischen beiden Bahnsteiggleisgruppen sind unerwartet lang.",
+   "author": "Falk2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:L06_606_Bf_Bologna_C,_Hochgeschwindigkeitsbahnsteiggleise.jpg",
+   "date": "2025-10-20",
+   "year": 2025,
+   "level": "AV",
+   "levelHow": "testo o categoria Commons",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [
+    "plat-16",
+    "plat-17",
+    "plat-18",
+    "plat-19"
+   ],
+   "tags": [
+    "atrio",
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-151658791",
+   "file": "photos/151658791.jpg",
+   "thumb": "photos/151658791-t.jpg",
+   "width": 1280,
+   "height": 852,
+   "title": "Bologna Centrale Rail Station",
+   "description": "Railroad tracks systems at Bologna Centrale rail station, april 2024.",
+   "author": "Thyrome",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale_Rail_Station.jpg",
+   "date": "2024-04-28 11:30:14",
+   "year": 2024,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [
+    "binari"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-132564581",
+   "file": "photos/132564581.jpg",
+   "thumb": "photos/132564581-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna railway station in 2023.02",
+   "description": "Bologna railway station",
+   "author": "CAPTAIN RAJU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_railway_station_in_2023.02.jpg",
+   "date": "2023-05-29 19:00:08",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-132564582",
+   "file": "photos/132564582.jpg",
+   "thumb": "photos/132564582-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna railway station in 2023.01",
+   "description": "Bologna railway station",
+   "author": "CAPTAIN RAJU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_railway_station_in_2023.01.jpg",
+   "date": "2023-05-29 19:00:14",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-132564583",
+   "file": "photos/132564583.jpg",
+   "thumb": "photos/132564583-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna railway station in 2023.03",
+   "description": "Bologna railway station",
+   "author": "CAPTAIN RAJU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_railway_station_in_2023.03.jpg",
+   "date": "2023-05-29 19:19:16",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-138464721",
+   "file": "photos/138464721.jpg",
+   "thumb": "photos/138464721-t.jpg",
+   "width": 1280,
+   "height": 853,
+   "title": "Bologna Centrale station 2023 07",
+   "description": "Treinen in station Bologna Centrale",
+   "author": "Smiley.toerist",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale_station_2023_07.jpg",
+   "date": "2023-09-28 18:45:08",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-138465535",
+   "file": "photos/138465535.jpg",
+   "thumb": "photos/138465535-t.jpg",
+   "width": 1280,
+   "height": 853,
+   "title": "Bologna Centrale station 2023 16",
+   "description": "Oostelijk zijstation Bologna Centrale",
+   "author": "Smiley.toerist",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale_station_2023_16.jpg",
+   "date": "2023-09-29 12:04:54",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-152153983",
+   "file": "photos/152153983.jpg",
+   "thumb": "photos/152153983-t.jpg",
+   "width": 1280,
+   "height": 1280,
+   "title": "Gedenktafel Bombenanttentat Bologna",
+   "description": "Gedenktafel für den terroristischen Bombenanschlag auf den Hauptbahnhof Bologna am 2. August 1980 am Hauptbahnhof Bologna.",
+   "author": "Harvey Kneeslapper",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gedenktafel_Bombenanttentat_Bologna.jpg",
+   "date": "2023-05-09 19:20:07",
+   "year": 2023,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [
+    "lapide 2 agosto"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129131",
+   "file": "photos/125129131.jpg",
+   "thumb": "photos/125129131-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 01",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_01.jpg",
+   "date": "2022-11-05 09:48:24",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129133",
+   "file": "photos/125129133.jpg",
+   "thumb": "photos/125129133-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 04",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_04.jpg",
+   "date": "2022-11-05 09:50:43",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129155",
+   "file": "photos/125129155.jpg",
+   "thumb": "photos/125129155-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 10",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_10.jpg",
+   "date": "2022-11-05 10:09:11",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129157",
+   "file": "photos/125129157.jpg",
+   "thumb": "photos/125129157-t.jpg",
+   "width": 1280,
+   "height": 1707,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 11",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_11.jpg",
+   "date": "2022-11-05 10:10:03",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129161",
+   "file": "photos/125129161.jpg",
+   "thumb": "photos/125129161-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 13",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_13.jpg",
+   "date": "2022-11-05 10:11:57",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129162",
+   "file": "photos/125129162.jpg",
+   "thumb": "photos/125129162-t.jpg",
+   "width": 1280,
+   "height": 1707,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 12",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_12.jpg",
+   "date": "2022-11-05 10:11:33",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129164",
+   "file": "photos/125129164.jpg",
+   "thumb": "photos/125129164-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 14",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_14.jpg",
+   "date": "2022-11-05 10:12:34",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129173",
+   "file": "photos/125129173.jpg",
+   "thumb": "photos/125129173-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 16",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_16.jpg",
+   "date": "2022-11-05 10:14:51",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129176",
+   "file": "photos/125129176.jpg",
+   "thumb": "photos/125129176-t.jpg",
+   "width": 1280,
+   "height": 963,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 20",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_20.jpg",
+   "date": "2022-11-05 10:39:49",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129179",
+   "file": "photos/125129179.jpg",
+   "thumb": "photos/125129179-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 21",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_21.jpg",
+   "date": "2022-11-05 10:40:02",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125129182",
+   "file": "photos/125129182.jpg",
+   "thumb": "photos/125129182-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 22",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_22.jpg",
+   "date": "2022-11-05 10:40:13",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-125130406",
+   "file": "photos/125130406.jpg",
+   "thumb": "photos/125130406-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 23",
+   "description": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022.",
+   "author": "Threecharlie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrivo,_fermata_e_ripartenza_dalla_stazione_di_Bologna_Centrale,_5_novembre_2022_23.jpg",
+   "date": "2022-11-05 10:40:29",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-115997430",
+   "file": "photos/115997430.jpg",
+   "thumb": "photos/115997430-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna railway station in 2022.01",
+   "description": "Bologna railway station",
+   "author": "CAPTAIN RAJU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_railway_station_in_2022.01.jpg",
+   "date": "2022-01-04 09:35:17",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-115997431",
+   "file": "photos/115997431.jpg",
+   "thumb": "photos/115997431-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna railway station in 2022.02",
+   "description": "Bologna railway station",
+   "author": "CAPTAIN RAJU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_railway_station_in_2022.02.jpg",
+   "date": "2022-01-04 09:35:11",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-115997432",
+   "file": "photos/115997432.jpg",
+   "thumb": "photos/115997432-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna railway station in 2022.03",
+   "description": "Bologna railway station",
+   "author": "CAPTAIN RAJU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_railway_station_in_2022.03.jpg",
+   "date": "2022-01-04 09:35:01",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-127651038",
+   "file": "photos/127651038.jpg",
+   "thumb": "photos/127651038-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Riparazione scale mobili - stazione Bologna",
+   "description": "riparazione delle scale mobili - stazione ferroviaria, Bologna, lato via dei Carracci.",
+   "author": "Patafisik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Riparazione_scale_mobili_-_stazione_Bologna.jpg",
+   "date": "2022-07-13 10:18:28",
+   "year": 2022,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [
+    "scale mobili"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-194255391",
+   "file": "photos/194255391.jpg",
+   "thumb": "photos/194255391-t.jpg",
+   "width": 1280,
+   "height": 852,
+   "title": "Bologna terminal, concourse",
+   "description": "Bologna terminal, concourse, passage to the trains",
+   "author": "Armin Kleiner",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_terminal,_concourse.jpg",
+   "date": "2019-08-09 09:04:02",
+   "year": 2019,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [
+    "atrio"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-55860386",
+   "file": "photos/55860386.jpg",
+   "thumb": "photos/55860386-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna Centrale, stazione",
+   "description": "Bologna Centrale, stazione.",
+   "author": "Palickap",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_Centrale,_stazione.jpg",
+   "date": "2016-10-30 11:18:31",
+   "year": 2016,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-81985422",
+   "file": "photos/81985422.jpg",
+   "thumb": "photos/81985422-t.jpg",
+   "width": 1280,
+   "height": 1280,
+   "title": "Stazione bologna CAMO ph0",
+   "description": "stazione di Bologna",
+   "author": "Camo ph0",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stazione_bologna_CAMO_ph0.jpg",
+   "date": "2013-07-11 07:17:20",
+   "year": 2013,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-132036973",
+   "file": "photos/132036973.jpg",
+   "thumb": "photos/132036973-t.jpg",
+   "width": 1280,
+   "height": 1920,
+   "title": "30 Train station arrival display board - arrival information at Bologna Station, Italy",
+   "description": "Train station arrival display board - arrival information at Bologna Centrale train station, Italy. Arrivals from Milan, Naples, Venice, Ancona, Portomaggiore, Val di Sambro, Genoa and Porretta Terme.",
+   "author": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
+   "license": "CC BY 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:30_Train_station_arrival_display_board_-_arrival_information_at_Bologna_Station,_Italy.jpg",
+   "date": "2009-09-18",
+   "year": 2009,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [
+    "atrio",
+    "tabellone"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-17430822",
+   "file": "photos/17430822.jpg",
+   "thumb": "photos/17430822-t.jpg",
+   "width": 1280,
+   "height": 849,
+   "title": "Bologna stazione panoramica",
+   "description": "Stazione ferroviaria di Bologna Centrale",
+   "author": "Olatz eta Leire",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_stazione_panoramica.jpg",
+   "date": "2007-09-03 12:58:20",
+   "year": 2007,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-815154",
+   "file": "photos/815154.jpg",
+   "thumb": "photos/815154-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Bologna-Stazione Centrale-DSCF7236",
+   "description": "Bologna , maggio 2006, stazione centrale FFSS",
+   "author": "Twice25 & Rinina25",
+   "license": "CC BY 2.5",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna-Stazione_Centrale-DSCF7236.JPG",
+   "date": "2006-05-20",
+   "year": 2006,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-1075675",
+   "file": "photos/1075675.jpg",
+   "thumb": "photos/1075675-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Stazione Bologna",
+   "description": "Stazione di Bologna Centrale",
+   "author": "William Domenichini",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stazione_Bologna.JPG",
+   "date": "2006-08-19",
+   "year": 2006,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-12188685",
+   "file": "photos/12188685.jpg",
+   "thumb": "photos/12188685-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Ingresso della stazione di Bologna (entrance of Bologna Centrale railway station) - 20050212",
+   "description": "Facciata d'ingresso della stazione di Bologna.",
+   "author": "Adriano .",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ingresso_della_stazione_di_Bologna_(entrance_of_Bologna_Centrale_railway_station)_-_20050212.jpg",
+   "date": "12 febbraio 2005; original uploaded to i",
+   "year": 2005,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [
+    "facciata",
+    "ingresso"
+   ],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  },
+  {
+   "id": "ph-37716527",
+   "file": "photos/37716527.jpg",
+   "thumb": "photos/37716527-t.jpg",
+   "width": 1280,
+   "height": 960,
+   "title": "Central station, Bologna, Italy",
+   "description": "Central_station,_Bologna,_Italy.JPG",
+   "author": "Shoestring",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": null,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Central_station,_Bologna,_Italy.JPG",
+   "date": null,
+   "year": null,
+   "level": "L0",
+   "levelHow": "superficie (categoria Commons)",
+   "coord": null,
+   "position": null,
+   "positionSource": null,
+   "pois": [],
+   "tags": [],
+   "existence": "secondary",
+   "sources": [
+    "commons"
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "pageid": 8664192,
+   "title": "BO-Bologna-1949-piazzale-stazione-ferroviaria",
+   "reason": "immagine storica (1949)"
+  },
+  {
+   "pageid": 14611766,
+   "title": "Bologna Centrale 1871",
+   "reason": "cartolina storica (1871)"
+  },
+  {
+   "pageid": 57388328,
+   "title": "2017-03 Bologna Mattes Pana (3)",
+   "reason": "coordinate a ~70 km e soggetto non pertinente (veicolo di servizio)"
+  },
+  {
+   "pageid": 108149365,
+   "title": "Bologna Centrale - deposito locomotive - rimorchiata Ln 880.2001 - 03-09-1984",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 108149623,
+   "title": "Bologna Centrale - deposito locomotive - elettromotrice ALe 781.008 - 03-09-1984",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 108196005,
+   "title": "Bologna Centrale - deposito locomotive - automotrice ALn 880.2040 - 03-09-1984",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 119485032,
+   "title": "Automotore FS 213.919",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 125129134,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 05",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 125129137,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 06",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 125129144,
+   "title": "Arrivo, fermata e ripartenza dalla stazione di Bologna Centrale, 5 novembre 2022 08",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 126054510,
+   "title": "Bologna Centrale railway station in the 1900s - 2",
+   "reason": "immagine storica (1900)"
+  },
+  {
+   "pageid": 126054511,
+   "title": "Bologna Centrale railway station in the 1900s - 1",
+   "reason": "immagine storica (1900)"
+  },
+  {
+   "pageid": 150300308,
+   "title": "Bologna Centrale progetto 1871",
+   "reason": "immagine storica (1871)"
+  },
+  {
+   "pageid": 178842685,
+   "title": "14 481 Bf Bologna C, Reiterstellwerk A",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 22350244,
+   "title": "Bologna Cle dwarf PL signal 2012a",
+   "reason": "dettaglio di un segnale"
+  },
+  {
+   "pageid": 22407765,
+   "title": "Bologna Cle signal box west 2012a",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 22808043,
+   "title": "Bologna Cle segnale di partenza 2012a",
+   "reason": "dettaglio di un segnale"
+  },
+  {
+   "pageid": 53079756,
+   "title": "Cavallo con maniglie - panoramio",
+   "reason": "soggetto incerto (scultura), non collegato alla stazione nella descrizione"
+  },
+  {
+   "pageid": 58025269,
+   "title": "Bologna — stazione Bologna Centrale (estintori)",
+   "reason": "dettaglio (estintori), non aiuta a orientarsi"
+  },
+  {
+   "pageid": 118405777,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 10",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405778,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 11",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405784,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 6",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405785,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 3",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405786,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 4",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405787,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 5",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405788,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 2",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 126054513,
+   "title": "Bologna Centrale railway station in the 1900s - 4",
+   "reason": "immagine storica (1900)"
+  },
+  {
+   "pageid": 138089277,
+   "title": "Bologna overhead lines 2002 2",
+   "reason": "dettaglio della linea aerea"
+  },
+  {
+   "pageid": 138089278,
+   "title": "Bologna overhead lines 2002 1",
+   "reason": "dettaglio della linea aerea"
+  },
+  {
+   "pageid": 138465524,
+   "title": "Bologna Centrale station 2023 13",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 639049,
+   "title": "Despatcher's desk",
+   "reason": "scrivania del dirigente, ambiente non accessibile"
+  },
+  {
+   "pageid": 13295309,
+   "title": "Stazione bologna",
+   "reason": "immagine storica senza data"
+  },
+  {
+   "pageid": 17818256,
+   "title": "Una carrozza UIC-X a cuccette, revampizzata (95R, T4), con le porte ad espulsione",
+   "reason": "soggetto: una carrozza, non la stazione"
+  },
+  {
+   "pageid": 21796214,
+   "title": "Stazione di Bologna",
+   "reason": "ripresa da un ponte a ~1,4 km"
+  },
+  {
+   "pageid": 102455377,
+   "title": "Segnale ferroviario partenza linea AV",
+   "reason": "dettaglio di un segnale"
+  },
+  {
+   "pageid": 110025941,
+   "title": "Sottoattraversamento AV di Bologna",
+   "reason": "cantiere del 2006, prima dell'apertura della stazione AV"
+  },
+  {
+   "pageid": 118405779,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 9",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405782,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 7",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405783,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - 8",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405789,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405790,
+   "title": "Deposito Locomotive Bologna Centrale - Locomotore Trenitalia Tper",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405792,
+   "title": "Deposito Locomotive Bologna Centrale - Impianto manutenzione treni Pop e Rock - esterno",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 118405793,
+   "title": "Deposito Locomotive Bologna Centrale",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  },
+  {
+   "pageid": 129829698,
+   "title": "Stazione di Bologna Centrale, anni 1910",
+   "reason": "immagine storica (1910)"
+  },
+  {
+   "pageid": 137901729,
+   "title": "Signal box Bologna 2002",
+   "reason": "cabina di segnalamento, non accessibile ai viaggiatori"
+  },
+  {
+   "pageid": 175052443,
+   "title": "Stazione di Bologna Centrale - pianta dei binari - dicembre 1875",
+   "reason": "disegno storico (1875)"
+  },
+  {
+   "pageid": 175052444,
+   "title": "Stazione di Bologna Centrale - alzato del fabbricato viaggiatori - dicembre 1875",
+   "reason": "immagine storica (1875)"
+  },
+  {
+   "pageid": 175052445,
+   "title": "Stazione di Bologna Centrale - pianta del fabbricato viaggiatori - dicembre 1875 02",
+   "reason": "immagine storica (1875)"
+  },
+  {
+   "pageid": 181109420,
+   "title": "FS 680.146",
+   "reason": "deposito locomotive, fuori dalla stazione viaggiatori"
+  }
+ ]
+}

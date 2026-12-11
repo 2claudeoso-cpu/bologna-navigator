@@ -36,13 +36,22 @@ export default defineConfig({
       },
       workbox: {
         // precache: app, worker MapLibre, font, dati della stazione (circa 5 MB in tutto)
-        globPatterns: ["**/*.{js,css,html,woff2,svg,png,json,geojson}"],
+        globPatterns: ["**/*.{js,css,html,woff2,svg,png,json,geojson}", "data/photos/*-t.jpg"],
+        // + miniature delle foto (circa 2 MB); le foto grandi vanno nella cache "foto" quando si aprono
+        // o con il tasto "Salva le foto" in Dati e fonti
         globIgnores: ["splash/**"], // le schermate di avvio servono solo all'installazione su iOS
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: "index.html",
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/data\/photos\/\d+\.jpg$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: { cacheName: "foto", expiration: { maxEntries: 200 } },
+          },
+        ],
       },
       devOptions: { enabled: false },
     }),

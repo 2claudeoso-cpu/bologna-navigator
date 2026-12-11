@@ -14,3 +14,6 @@ public/data/
 dev-dist/
 playwright-report/
 test-results/
+
+# immagini Commons ridotte: si riscaricano con scripts/py/build_photos.py --download
+data/sources/photos/commons/img/

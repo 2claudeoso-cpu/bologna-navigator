@@ -7,6 +7,7 @@ import { ExistenceBadge, PositionBadge } from "./Badges";
 import { IconClose } from "./icons";
 import type { Existence, Position, Level } from "../data/schema";
 import { useMemo } from "react";
+import { PhotoStrip, nearbyPhotos, usePhotos } from "../photos/photos";
 import { fmtDist } from "../routing/instructions";
 
 interface SheetItem {
@@ -143,6 +144,7 @@ export function PoiSheet() {
       </div>
 
       {!item.missing && <DistanceFromMe itemId={item.id} />}
+      <PoiPhotos id={item.id} level={item.level} at={coordOf()} />
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         <ExistenceBadge v={item.existence} />
@@ -250,6 +252,15 @@ export function PoiSheet() {
  * Quanto dista il punto scelto dalla mia posizione: percorso vero sul grafo (non in linea d'aria),
  * con metri, minuti e cambi di piano. Senza posizione invita a impostarla.
  */
+/** Foto Commons del luogo: citate nel testo (es. "binari 16–19") o scattate entro 30 m sullo stesso piano. */
+function PoiPhotos({ id, level, at }: { id: string; level: Level; at: [number, number] | null }) {
+  const photos = usePhotos();
+  if (!photos) return null;
+  const named = photos.items.filter((p) => p.pois.includes(id));
+  const near = at ? nearbyPhotos(photos.items, at, level, 30).filter((p) => !named.includes(p)) : [];
+  return <PhotoStrip photos={[...named, ...near]} label="Foto (Wikimedia Commons)" />;
+}
+
 function DistanceFromMe({ itemId }: { itemId: string }) {
   const { router, graph, searchIndex, state, data, dispatch } = useApp();
   const pos = usePosition();

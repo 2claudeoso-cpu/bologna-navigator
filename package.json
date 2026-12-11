@@ -7,7 +7,7 @@
     "dev": "node scripts/sync-data.mjs && vite",
     "build": "node scripts/sync-data.mjs && vite build",
     "preview": "vite preview --host",
-    "build-data": "node scripts/run-py.mjs build_data.py && node scripts/run-py.mjs build_landmarks.py && node scripts/run-py.mjs build_stairs3d.py",
+    "build-data": "node scripts/run-py.mjs build_data.py && node scripts/run-py.mjs build_landmarks.py && node scripts/run-py.mjs build_stairs3d.py && node scripts/run-py.mjs build_photos.py",
     "validate-data": "tsx scripts/ts/validate-data.ts",
     "route-demo": "tsx scripts/ts/route-demo.ts",
     "merge-overrides": "tsx scripts/ts/merge-overrides.ts",

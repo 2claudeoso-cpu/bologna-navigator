@@ -1,6 +1,51 @@
 import { useApp } from "../app/state";
 import type { Existence, Position } from "../data/schema";
 import { EXISTENCE_LABEL, POSITION_LABEL, ExistenceBadge, PositionBadge } from "./Badges";
+import { useState } from "react";
+import { cacheAllPhotos, openPhotos, usePhotos } from "../photos/photos";
+
+/** Foto Commons: quante, con che licenze, galleria e salvataggio per l'uso offline. */
+function PhotosSection() {
+  const photos = usePhotos();
+  const [saved, setSaved] = useState<number | null>(null);
+  const [err, setErr] = useState(false);
+  if (!photos) return null;
+  const items = photos.items;
+  const lic = new Map<string, number>();
+  for (const p of items) lic.set(p.license, (lic.get(p.license) ?? 0) + 1);
+  const withPos = items.filter((p) => p.coord).length;
+  return (
+    <>
+      <h2 className="mt-6 text-[17px] font-bold">Foto</h2>
+      <p className="mt-2 text-[14px] text-ink-2">
+        {items.length} foto da Wikimedia Commons, tutte con licenza libera e autore citato. {withPos} hanno una posizione approssimativa (coordinate della fotocamera su Commons); le altre
+        sono collegate solo al piano o ai binari citati nella descrizione. {photos.skipped.length} file della categoria sono stati scartati (deposito locomotive, cabine, immagini storiche, dettagli
+        tecnici). Sono foto di terzi: possono non mostrare lo stato attuale.
+      </p>
+      <p className="mt-1 text-[13px] text-ink-2">
+        Licenze: {[...lic].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(", ")}.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className="h-11 rounded-xl bg-fs px-4 text-[15px] font-semibold text-white" onClick={() => openPhotos(items)}>
+          Guarda tutte le foto
+        </button>
+        <button
+          type="button"
+          className="h-11 rounded-xl border border-line bg-white px-4 text-[15px] font-semibold"
+          disabled={saved !== null && saved < items.length}
+          onClick={() => {
+            setErr(false);
+            setSaved(0);
+            cacheAllPhotos(items, setSaved).catch(() => setErr(true));
+          }}
+        >
+          {saved === null ? "Salva le foto per l'uso offline (~21 MB)" : saved < items.length ? `Salvo… ${saved}/${items.length}` : "Foto salvate sul telefono"}
+        </button>
+      </div>
+      {err && <p className="mt-2 text-[14px] font-semibold text-warn">Non riesco a salvare le foto: controlla la connessione e lo spazio libero, poi riprova.</p>}
+    </>
+  );
+}
 
 /** Schermata "Dati e fonti": legenda degli stati, fonti con link, limiti noti, attribuzione OSM. */
 export function DataScreen() {
@@ -54,6 +99,8 @@ export function DataScreen() {
             </li>
           ))}
         </ul>
+
+        <PhotosSection />
 
         <h2 className="mt-6 text-[17px] font-bold">Limiti noti</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14px] text-ink-2">
