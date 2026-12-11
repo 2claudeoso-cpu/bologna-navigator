@@ -3,6 +3,7 @@ import { useApp } from "../app/state";
 import { showToast, useUser } from "../app/user";
 import { OverrideExport, mergeOverrides } from "../data/overrides";
 import { catInfo } from "./categories";
+import { OfflineCard } from "./OfflineCard";
 
 function ItemRow({ id, onPick }: { id: string; onPick: (id: string) => void }) {
   const { searchIndex, data } = useApp();
@@ -182,6 +183,8 @@ export function FavoritesScreen() {
             />
           </div>
         </Section>
+
+        <OfflineCard />
 
         <button type="button" onClick={() => dispatch({ type: "tab", tab: "data" })} className="mt-6 flex h-14 w-full items-center justify-between rounded-2xl bg-surface-solid px-4 text-[17px] font-semibold shadow-sm">
           Dati e fonti <span aria-hidden>›</span>
