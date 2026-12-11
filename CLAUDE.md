@@ -13,6 +13,7 @@ PWA offline per orientarsi dentro la stazione di Bologna Centrale (superficie, s
 ## Dati
 - `data/sources/` è **immutabile**: file grezzi scaricati (PDF GS, `overpass.json`, PNG render), più `notes.md` con fatti estratti, URL e data di accesso.
 - `data/processed/` è generato solo dagli script (`scripts/py`, `scripts/ts`), mai editato a mano.
+- Collegamenti tra piani sulla mappa (`src/map/connectors.ts`): cartelli con il verso e il piano di arrivo, costruiti dagli impianti e dagli archi verticali del grafo. Sezione verticale in `src/ui/SectionView.tsx`. Piano 3D e vista interna in `docs/piano-3d-interni.md`.
 - `data/processed/landmarks.json`: riferimenti di orientamento da OSM (`scripts/py/build_landmarks.py`, lista curata di nomi/tag).
 - `data/overrides/` contiene export JSON delle correzioni utente; `npm run merge-overrides` li fonde marcandoli `surveyed`.
 - Coordinate WGS84 in ordine GeoJSON `[lon, lat]`. Se serve un sistema locale in metri, la trasformazione è documentata in `docs/georeferenziazione.md` e `data/processed/georef.json`.

@@ -6,6 +6,8 @@ import { catInfo } from "./categories";
 import { ExistenceBadge, PositionBadge } from "./Badges";
 import { IconClose } from "./icons";
 import type { Existence, Position, Level } from "../data/schema";
+import { useMemo } from "react";
+import { fmtDist } from "../routing/instructions";
 
 interface SheetItem {
   id: string;
@@ -140,6 +142,8 @@ export function PoiSheet() {
         </button>
       </div>
 
+      {!item.missing && <DistanceFromMe itemId={item.id} />}
+
       <div className="mt-3 flex flex-wrap gap-1.5">
         <ExistenceBadge v={item.existence} />
         <PositionBadge v={item.position} missing={item.missing} />
@@ -239,5 +243,40 @@ export function PoiSheet() {
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Quanto dista il punto scelto dalla mia posizione: percorso vero sul grafo (non in linea d'aria),
+ * con metri, minuti e cambi di piano. Senza posizione invita a impostarla.
+ */
+function DistanceFromMe({ itemId }: { itemId: string }) {
+  const { router, graph, searchIndex, state, data, dispatch } = useApp();
+  const pos = usePosition();
+  const p = pos.position;
+  const res = useMemo(() => {
+    if (!p || !router || !graph) return null;
+    const near = pos.nearestNode();
+    const it = searchIndex.find((x) => x.id === itemId);
+    let ep = it ? endpointFromItem(it, graph) : null;
+    if (ep && it?.kind === "asset" && it.asset!.levels.includes(state.level)) ep = { ...ep, nodeId: ep.nodeId.replace(/@\w+$/, `@${state.level}`) };
+    if (!near || !ep) return null;
+    const r = router.route(near.nodeId, ep.nodeId, { avoidStairs: state.avoidStairs });
+    return r ? { m: r.lengthM + near.distanceM, min: Math.max(1, Math.round((r.costS + near.distanceM / 1.25) / 60)), changes: r.levelChanges } : "none";
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p, router, graph, itemId, state.level, state.avoidStairs, searchIndex]);
+  if (!p)
+    return (
+      <button type="button" onClick={() => dispatch({ type: "pick", which: "me" })} className="mt-2 text-left text-[14px] font-semibold text-fs underline">
+        Imposta la tua posizione per sapere quanto dista
+      </button>
+    );
+  if (!res) return null;
+  if (res === "none") return <p className="mt-2 text-[14px] text-ink-2">Da te: nessun percorso mappato fin qui.</p>;
+  return (
+    <p className="mt-2 rounded-xl bg-fs/10 px-3 py-2 text-[15px]" data-testid="distance-from-me">
+      <span className="font-bold">Da te: {fmtDist(res.m)}</span> · circa {res.min} min a piedi
+      {res.changes > 0 ? ` · ${res.changes} ${res.changes === 1 ? "cambio" : "cambi"} di piano` : ` · stesso piano (${data.levels[p.level].name})`}
+    </p>
   );
 }

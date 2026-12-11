@@ -93,6 +93,17 @@ test("modalità viaggio passo passo", async ({ page }) => {
   await shot(page, "08-viaggio");
 });
 
+test("collegamenti tra piani e sezione verticale", async ({ page }) => {
+  await expect(page.getByRole("button", { name: /^Scale.*scende a piano −1/ }).first()).toBeAttached();
+  await page.getByRole("button", { name: /Sezione della stazione/ }).click();
+  const sec = page.getByRole("region", { name: "Sezione della stazione" });
+  await expect(sec).toContainText("Hall AV");
+  await expect(sec).toContainText("da verificare");
+  await sec.getByRole("button", { name: /Apri Hall AV/ }).click();
+  await expect(page.getByRole("radio", { name: /Hall AV/ })).toHaveAttribute("aria-checked", "true");
+  await shot(page, "09b-sezione");
+});
+
 test("vista 3D con piani impilati", async ({ page }) => {
   await page.getByRole("button", { name: "Passa alla vista 3D" }).click();
   await expect(page.getByText(/piani distanziati di \d+ m, non in scala/)).toBeVisible();

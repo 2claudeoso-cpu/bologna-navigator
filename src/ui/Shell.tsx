@@ -4,6 +4,7 @@ import { useApp, type Tab } from "../app/state";
 import { LocateButton, PositionBadge, PositionSheet } from "./PositionUi";
 import { IconHome, IconMap, IconRoute, IconSearch, IconStar } from "./icons";
 import { LevelPicker, LevelTitle } from "./LevelPicker";
+import { SectionView } from "./SectionView";
 
 export function SearchBar() {
   const { dispatch } = useApp();
@@ -30,9 +31,11 @@ export function SearchBar() {
 export function MapControls() {
   const { state, dispatch } = useApp();
   const [posOpen, setPosOpen] = useState(false);
+  const [secOpen, setSecOpen] = useState(false);
   return (
     <div className="absolute right-3 z-10 flex flex-col items-end gap-2" style={{ top: "calc(max(env(safe-area-inset-top), 12px) + 132px)" }}>
       {posOpen && createPortal(<PositionSheet onClose={() => setPosOpen(false)} />, document.querySelector("main")!)}
+      {secOpen && createPortal(<SectionView onClose={() => setSecOpen(false)} />, document.querySelector("main")!)}
       <LevelPicker />
       <LocateButton onOpen={() => setPosOpen((x) => !x)} />
       <div className="glass flex flex-col overflow-hidden rounded-2xl">
@@ -44,6 +47,18 @@ export function MapControls() {
           className="h-11 w-11 border-b border-line text-[14px] font-bold"
         >
           {state.mode3d ? "2D" : "3D"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setSecOpen((x) => !x)}
+          aria-pressed={secOpen}
+          aria-label="Sezione della stazione: tutti i piani in profondità"
+          className={`grid h-11 w-11 place-items-center border-b border-line ${secOpen ? "bg-fs text-white" : ""}`}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="M3 5h18M5 10h14M7 15h10M9 20h6" />
+            <path d="M12 5v15" strokeDasharray="2 2" />
+          </svg>
         </button>
         <button type="button" onClick={() => dispatch({ type: "resetView" })} aria-label="Torna alla vista iniziale" className="grid h-11 w-11 place-items-center">
           <IconHome />

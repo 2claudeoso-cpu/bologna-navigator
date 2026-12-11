@@ -46,7 +46,7 @@ const LIGHT: Palette = {
   platformLine: "#6f91c4",
   rail: "#9aa0a9",
   path: "#c1c6cd",
-  steps: "#79808a",
+  steps: "#3d4450",
   escalator: "#2a7de1",
   approx: "#d97a00",
   column: "#c4c9d0",
@@ -79,7 +79,7 @@ function levelLayers(l: Level, p: Palette, visible: boolean, stationBuildings: s
     { id: L("platform-line"), type: "line", source: src, filter: kind("platform") as never, layout: { visibility: vis }, paint: { "line-color": p.platformLine, "line-width": 1 } },
     { id: L("rail"), type: "line", source: src, filter: kind("rail") as never, layout: { visibility: vis, "line-cap": "butt" }, paint: { "line-color": p.rail, "line-width": ["interpolate", ["linear"], ["zoom"], 15, 0.6, 19, 2.2], "line-dasharray": [4, 2] } },
     { id: L("path"), type: "line", source: src, filter: kind("path") as never, layout: { visibility: vis, "line-cap": "round", "line-join": "round" }, paint: { "line-color": p.path, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 0.5, 20, 2] } },
-    { id: L("steps"), type: "line", source: src, filter: kind("steps") as never, layout: { visibility: vis }, paint: { "line-color": p.steps, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 2, 20, 6], "line-dasharray": [0.4, 0.4] } },
+    { id: L("steps"), type: "line", source: src, filter: kind("steps") as never, layout: { visibility: vis }, paint: { "line-color": p.steps, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 3, 20, 12], "line-dasharray": [0.25, 0.25] } },
     { id: L("escalator"), type: "line", source: src, filter: kind("escalator") as never, layout: { visibility: vis }, paint: { "line-color": p.escalator, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 2, 20, 6], "line-dasharray": [0.6, 0.3] } },
   ];
 }
@@ -150,6 +150,8 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, ass
       : EMPTY_FC) as never,
   };
   sources.route = { type: "geojson", data: EMPTY_FC as never };
+  // scale mobili orientate (dall'imbarco all'uscita), riempite quando arriva il grafo
+  sources.arrows = { type: "geojson", data: EMPTY_FC as never };
   sources.me = { type: "geojson", data: EMPTY_FC as never };
   // la pila 3D si calcola solo quando serve (vedi MapView), per non rallentare l'avvio
   sources.stack3d = { type: "geojson", data: EMPTY_FC as never };
@@ -167,6 +169,23 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, ass
       { id: "station:edge", type: "line", source: "station", paint: { "line-color": p.stationEdge, "line-width": ["interpolate", ["linear"], ["zoom"], 15, 1.5, 19, 3], "line-opacity": 0.55 } },
       ...contextLayers(p, current),
       ...LEVELS.flatMap((l) => levelLayers(l, p, l === current, station?.buildings ?? [])),
+      // verso delle scale mobili: frecce bianche lungo la rampa (solo icone, nessun glyph)
+      {
+        id: "conn:arrows-base",
+        type: "line",
+        source: "arrows",
+        filter: ["has", current] as never,
+        layout: { "line-cap": "round" },
+        paint: { "line-color": p.escalator, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 3, 20, 12] as never },
+      },
+      {
+        id: "conn:arrows",
+        type: "symbol",
+        source: "arrows",
+        minzoom: 17,
+        filter: ["has", current] as never,
+        layout: { "symbol-placement": "line", "symbol-spacing": 28, "icon-image": "esc-arrow", "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-rotation-alignment": "map", "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.7, 20, 1.3] as never },
+      },
       ...routeLayers("#0b4ea2", p.approx, "#ffffff"),
       // cerchio di incertezza della posizione (GPS)
       { id: "me:acc", type: "fill", source: "me", paint: { "fill-color": "#2a7de1", "fill-opacity": 0.12, "fill-outline-color": "#2a7de1" } },
@@ -186,6 +205,10 @@ export function applyLevelVisibility(map: MlMap, current: Level, mode3d = false)
     if (grp === "context") vis = !mode3d && current !== "L0";
     else if (LEVELS.includes(grp as Level)) vis = !mode3d && grp === current;
     else if (grp === "route" || grp === "me" || grp === "station") vis = !mode3d;
+    else if (grp === "conn") {
+      vis = !mode3d;
+      map.setFilter(layer.id, ["has", current]);
+    }
     else if (grp === "3d") {
       vis = mode3d;
       if (mode3d && LEVELS.includes(sub as Level)) map.setPaintProperty(layer.id, "fill-extrusion-opacity", sub === current ? 0.92 : 0.22);

@@ -8,11 +8,13 @@ import { LAYERS_3D_LEVELS, applyLevelVisibility, buildStyle } from "./style";
 import { buildStack, meStack, routeStack } from "./stack3d";
 import type { Level } from "../data/schema";
 import { renderMarkers } from "./markers";
+import { escalatorArrows } from "./connectors";
 import { applyRouteFilters, routeGeoJSON, setRouteData } from "./route";
 import { horizontalDistanceM } from "../routing/router";
 import { usePosition } from "../app/position";
 import { showToast, useUser } from "../app/user";
 import { movePoint } from "../position/pdr";
+import { floorLabel } from "../data/floors";
 import type { FeatureCollection } from "geojson";
 import type { GeoJSONSource } from "maplibre-gl";
 
@@ -72,6 +74,28 @@ export function MapView() {
       attributionControl: { compact: true },
     });
     map.touchZoomRotate.enableRotation();
+    // barra della scala in metri (in basso a sinistra, sopra la barra delle sezioni)
+    map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 110 }), "bottom-left");
+    // freccia per il verso delle scale mobili, disegnata al volo (lo stile non ha sprite)
+    map.on("styleimagemissing", (e: { id: string }) => {
+      if (e.id !== "esc-arrow" || map.hasImage("esc-arrow")) return;
+      const s = 2;
+      const c = document.createElement("canvas");
+      c.width = c.height = 16 * s;
+      const g = c.getContext("2d")!;
+      g.scale(s, s);
+      g.strokeStyle = "#ffffff";
+      g.lineWidth = 2.6;
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      g.beginPath();
+      g.moveTo(5, 3);
+      g.lineTo(11, 8);
+      g.lineTo(5, 13);
+      g.stroke();
+      const img = g.getImageData(0, 0, c.width, c.height);
+      map.addImage("esc-arrow", { width: c.width, height: c.height, data: new Uint8Array(img.data.buffer) }, { pixelRatio: s });
+    });
     const setBucket = () => (el.current!.dataset.z = zoomBucket(map.getZoom()));
     setBucket();
     map.on("zoom", setBucket);
@@ -82,6 +106,7 @@ export function MapView() {
       setRouteData(map, routeFc.current);
       applyRouteFilters(map, a.state.level, a.state.travel ? a.state.stepIndex : null);
       (map.getSource("me") as GeoJSONSource | undefined)?.setData(meFc.current);
+      (map.getSource("arrows") as GeoJSONSource | undefined)?.setData(escalatorArrows(a.graph));
       sync3d();
     });
     map.on("click", (e: MapMouseEvent) => {
@@ -249,11 +274,33 @@ export function MapView() {
     const map = mapRef.current;
     if (!map) return;
     for (const m of markersRef.current) m.remove();
-    markersRef.current = renderMarkers(map, data, state.level, state.selectedPoiId, (id, level) => {
-      if (appRef.current.state.pick) return; // in modalità scelta punto i marker non aprono schede
-      dispatch({ type: "select", id, level });
-    });
-  }, [data, state.level, state.selectedPoiId, dispatch]);
+    markersRef.current = renderMarkers(
+      map,
+      data,
+      app.graph,
+      state.level,
+      state.selectedPoiId,
+      (id, level) => {
+        if (appRef.current.state.pick) return; // in modalità scelta punto i marker non aprono schede
+        dispatch({ type: "select", id, level });
+      },
+      (level) => {
+        if (appRef.current.state.pick) return;
+        dispatch({ type: "level", level });
+        showToast(`Sei passato a ${data.levels[level].name} (${floorLabel(level)}).`);
+      },
+    );
+  }, [data, app.graph, state.level, state.selectedPoiId, dispatch]);
+
+  // frecce delle scale mobili: arrivano col grafo (caricato dopo la mappa)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !app.graph) return;
+    const apply = () => (map.getSource("arrows") as GeoJSONSource | undefined)?.setData(escalatorArrows(app.graph));
+    // il grafo può arrivare mentre lo stile sta ancora caricando: in quel caso si aspetta
+    if (map.isStyleLoaded()) apply();
+    else map.once("idle", apply);
+  }, [app.graph]);
 
   // modalità viaggio: livello e inquadratura del passo corrente
   useEffect(() => {
