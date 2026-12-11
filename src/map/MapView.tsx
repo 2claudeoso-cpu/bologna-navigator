@@ -4,7 +4,9 @@ import type { MapMouseEvent } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./worker";
 import { useApp } from "../app/state";
-import { applyLevelVisibility, buildStyle } from "./style";
+import { LAYERS_3D_LEVELS, applyLevelVisibility, buildStyle } from "./style";
+import { buildStack, meStack, routeStack } from "./stack3d";
+import type { Level } from "../data/schema";
 import { renderMarkers } from "./markers";
 import { applyRouteFilters, routeGeoJSON, setRouteData } from "./route";
 import { horizontalDistanceM } from "../routing/router";
@@ -44,6 +46,9 @@ export function MapView() {
   const extRef = useRef({ pos, user });
   extRef.current = { pos, user };
   const meMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const sync3dRef = useRef<() => void>(() => {});
+  const stackRef = useRef<ReturnType<typeof buildStack> | null>(null);
+  const stackLoadedRef = useRef(new WeakSet<object>());
   const meFc = useRef<FeatureCollection>({ type: "FeatureCollection", features: [] });
 
   const instructions = routeState.status === "ok" ? routeState.instructions : null;
@@ -55,7 +60,7 @@ export function MapView() {
     if (!el.current) return;
     const map = new maplibregl.Map({
       container: el.current,
-      style: buildStyle(data.levels, state.level, dark),
+      style: buildStyle(data.levels, state.level, dark, data.assets.assets),
       ...INITIAL_VIEW,
       maxBounds: [
         [11.325, 44.497],
@@ -73,14 +78,22 @@ export function MapView() {
     // dopo ogni (ri)caricamento dello stile ripristina livello, percorso e filtri
     map.on("style.load", () => {
       const a = appRef.current;
-      applyLevelVisibility(map, a.state.level);
+      applyLevelVisibility(map, a.state.level, a.state.mode3d);
       setRouteData(map, routeFc.current);
       applyRouteFilters(map, a.state.level, a.state.travel ? a.state.stepIndex : null);
       (map.getSource("me") as GeoJSONSource | undefined)?.setData(meFc.current);
+      sync3d();
     });
     map.on("click", (e: MapMouseEvent) => {
       if ((e.originalEvent.target as HTMLElement).closest(".bcn-marker")) return;
       const a = appRef.current;
+      if (a.state.mode3d) {
+        // in 3D un tocco su un piano lo rende quello corrente
+        const hit = map.queryRenderedFeatures(e.point, { layers: LAYERS_3D_LEVELS });
+        const lvl = hit[0]?.properties?.level as Level | undefined;
+        if (lvl && lvl !== a.state.level) a.dispatch({ type: "level", level: lvl });
+        return;
+      }
       if (a.state.pick) {
         pickNode(e.lngLat.toArray() as [number, number]);
         return;
@@ -125,6 +138,21 @@ export function MapView() {
       a.dispatch({ type: "endpoint", which, ep: { nodeId: best.id, label: `Punto sulla mappa (${lvlName})`, level: a.state.level } });
       a.dispatch({ type: "tab", tab: "routes" });
     }
+    function sync3d() {
+      const a = appRef.current;
+      if (!a.state.mode3d) return;
+      const src = map.getSource("stack3d") as GeoJSONSource | undefined;
+      if (src && !stackLoadedRef.current.has(src)) {
+        stackRef.current ??= buildStack(a.data.levels, a.data.assets.assets);
+        src.setData(stackRef.current as never);
+        stackLoadedRef.current.add(src);
+      }
+      const ins = a.routeState.status === "ok" ? a.routeState.instructions : null;
+      (map.getSource("route3d") as GeoJSONSource | undefined)?.setData(routeStack(ins, a.state.travel ? a.state.stepIndex : null) as never);
+      const p = extRef.current.pos.position;
+      (map.getSource("me3d") as GeoJSONSource | undefined)?.setData(meStack(p) as never);
+    }
+    sync3dRef.current = sync3d;
     mapRef.current = map;
     (window as unknown as { __map?: maplibregl.Map }).__map = map; // ispezione nei test e2e
     return () => {
@@ -136,16 +164,23 @@ export function MapView() {
 
   // tema: ricostruisce lo stile (sorgenti locali: immediato); "style.load" ripristina lo stato
   useEffect(() => {
-    mapRef.current?.setStyle(buildStyle(data.levels, appRef.current.state.level, dark), { diff: false });
-  }, [dark, data.levels]);
+    mapRef.current?.setStyle(buildStyle(data.levels, appRef.current.state.level, dark, data.assets.assets), { diff: false });
+  }, [dark, data.levels, data.assets]);
 
-  // livello
+  // livello e modalità 2D/3D
   useEffect(() => {
     const map = mapRef.current;
+    if (el.current) el.current.dataset.mode = state.mode3d ? "3d" : "2d";
     if (!map || !map.isStyleLoaded()) return;
-    applyLevelVisibility(map, state.level);
+    applyLevelVisibility(map, state.level, state.mode3d);
     applyRouteFilters(map, state.level, state.travel ? state.stepIndex : null);
-  }, [state.level, state.travel, state.stepIndex]);
+    sync3dRef.current();
+  }, [state.level, state.mode3d, state.travel, state.stepIndex]);
+
+  // dati 3D dinamici: percorso e posizione
+  useEffect(() => {
+    if (mapRef.current?.isStyleLoaded()) sync3dRef.current();
+  }, [routeState, pos.position]);
 
   // percorso
   useEffect(() => {
@@ -241,9 +276,17 @@ export function MapView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.travel, state.stepIndex, instructions]);
 
-  // 2D/3D (inclinazione; i livelli impilati arrivano in Fase 6)
+  // 2D/3D: in 3D inclina e allontana per vedere la pila dei piani
   useEffect(() => {
-    mapRef.current?.easeTo({ pitch: state.mode3d ? 55 : 0, duration: reducedMotion ? 0 : 500 });
+    const map = mapRef.current;
+    if (!map) return;
+    const z = map.getZoom();
+    map.easeTo(
+      state.mode3d
+        ? // la pila è sopra il terreno (fino a ~140 m): il padding in alto abbassa la scena sullo schermo
+          { pitch: 58, zoom: Math.min(z, 16.9), padding: { top: 320, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 700 }
+        : { pitch: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 500 },
+    );
   }, [state.mode3d, reducedMotion]);
 
   // vista iniziale

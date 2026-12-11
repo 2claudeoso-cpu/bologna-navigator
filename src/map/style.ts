@@ -2,6 +2,8 @@ import type { StyleSpecification, LayerSpecification, Map as MlMap } from "mapli
 import type { Level } from "../data/schema";
 import { LEVELS, type LevelData } from "../data/load";
 import { EMPTY_FC, routeLayers } from "./route";
+import { LEVEL_ORDER } from "./stack3d";
+import type { Asset } from "../data/schema";
 
 /** Stile MapLibre interamente locale: solo sorgenti GeoJSON, nessuna tile e nessun glyph remoto.
  *  Le etichette sono marker HTML (src/map/markers.ts), quindi lo stile non usa layer "symbol". */
@@ -103,7 +105,46 @@ function contextLayers(p: Palette, current: Level): LayerSpecification[] {
   ];
 }
 
-export function buildStyle(levels: Record<Level, LevelData>, current: Level, dark: boolean): StyleSpecification {
+function layers3d(p: Palette, dark: boolean): LayerSpecification[] {
+  const color = [
+    "match",
+    ["get", "kind"],
+    "building", p.building,
+    "platform", dark ? "#2a4670" : "#b9cdea",
+    ["room", "indoor-room"], p.room,
+    "indoor-column", p.column,
+    "hall-envelope", p.approx,
+    "elevator", dark ? "#3d84e6" : "#0b4ea2",
+    "escalator", p.escalator,
+    "path", dark ? "#6b7280" : "#a8a397",
+    "steps", p.steps,
+    p.walk,
+  ] as never;
+  const extr = (id: string, source: string, filter: unknown, paint: Record<string, unknown>): LayerSpecification =>
+    ({
+      id,
+      type: "fill-extrusion",
+      source,
+      filter,
+      layout: { visibility: "none" },
+      paint: { "fill-extrusion-base": ["get", "base"], "fill-extrusion-height": ["get", "top"], "fill-extrusion-vertical-gradient": false, ...paint },
+    }) as LayerSpecification;
+  return [
+    ...LEVEL_ORDER.map((l) =>
+      extr(`3d:${l}`, "stack3d", ["all", ["==", ["get", "level"], l], ["!=", ["get", "kind"], "hall-envelope"]], { "fill-extrusion-color": color, "fill-extrusion-opacity": 0.3 }),
+    ),
+    // ingombro stimato della hall AV: sempre tenue, per non sembrare un pavimento mappato
+    extr("3d:approx", "stack3d", ["==", ["get", "kind"], "hall-envelope"], { "fill-extrusion-color": p.approx, "fill-extrusion-opacity": 0.18 }),
+    extr("3d:vertical", "stack3d", ["==", ["get", "level"], "vertical"], { "fill-extrusion-color": color, "fill-extrusion-opacity": 0.9 }),
+    extr("3d:route", "route3d", ["boolean", true], {
+      "fill-extrusion-color": ["case", ["get", "active"], p.approx, ["==", ["get", "kind"], "route-approx"], p.approx, dark ? "#5aa2ff" : "#0b4ea2"] as never,
+      "fill-extrusion-opacity": 0.95,
+    }),
+    extr("3d:me", "me3d", ["boolean", true], { "fill-extrusion-color": "#2a7de1", "fill-extrusion-opacity": 0.95 }),
+  ];
+}
+
+export function buildStyle(levels: Record<Level, LevelData>, current: Level, dark: boolean, assets: Asset[] = []): StyleSpecification {
   const p = dark ? DARK : LIGHT;
   const sources: StyleSpecification["sources"] = {};
   for (const l of LEVELS) {
@@ -111,6 +152,11 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
   }
   sources.route = { type: "geojson", data: EMPTY_FC as never };
   sources.me = { type: "geojson", data: EMPTY_FC as never };
+  // la pila 3D si calcola solo quando serve (vedi MapView), per non rallentare l'avvio
+  sources.stack3d = { type: "geojson", data: EMPTY_FC as never };
+  void assets;
+  sources.route3d = { type: "geojson", data: EMPTY_FC as never };
+  sources.me3d = { type: "geojson", data: EMPTY_FC as never };
   return {
     version: 8,
     name: dark ? "bcn-dark" : "bcn-light",
@@ -122,18 +168,28 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
       ...routeLayers(dark ? "#3d84e6" : "#0b4ea2", p.approx, dark ? "#0b1d36" : "#ffffff"),
       // cerchio di incertezza della posizione (GPS)
       { id: "me:acc", type: "fill", source: "me", paint: { "fill-color": "#2a7de1", "fill-opacity": 0.12, "fill-outline-color": "#2a7de1" } },
+      ...layers3d(p, dark),
     ],
   };
 }
 
-/** Mostra solo i layer del livello corrente (senza ricostruire lo stile). */
-export function applyLevelVisibility(map: MlMap, current: Level) {
+/**
+ * 2D: solo i layer del livello corrente. 3D: piani impilati, quello corrente opaco e gli altri
+ * trasparenti; i layer 2D (a quota zero) sono nascosti per non confondersi con i prismi.
+ */
+export function applyLevelVisibility(map: MlMap, current: Level, mode3d = false) {
   for (const layer of map.getStyle().layers ?? []) {
-    const [lvl] = layer.id.split(":");
-    if (lvl === "context") {
-      map.setLayoutProperty(layer.id, "visibility", current === "L0" ? "none" : "visible");
-    } else if (LEVELS.includes(lvl as Level)) {
-      map.setLayoutProperty(layer.id, "visibility", lvl === current ? "visible" : "none");
+    const [grp, sub] = layer.id.split(":");
+    let vis: boolean | null = null;
+    if (grp === "context") vis = !mode3d && current !== "L0";
+    else if (LEVELS.includes(grp as Level)) vis = !mode3d && grp === current;
+    else if (grp === "route" || grp === "me") vis = !mode3d;
+    else if (grp === "3d") {
+      vis = mode3d;
+      if (mode3d && LEVELS.includes(sub as Level)) map.setPaintProperty(layer.id, "fill-extrusion-opacity", sub === current ? 0.92 : 0.22);
     }
+    if (vis !== null) map.setLayoutProperty(layer.id, "visibility", vis ? "visible" : "none");
   }
 }
+
+export const LAYERS_3D_LEVELS = LEVEL_ORDER.map((l) => `3d:${l}`);

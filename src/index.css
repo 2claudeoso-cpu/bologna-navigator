@@ -209,6 +209,13 @@ body,
   }
 }
 
+/* in 3D i marker HTML (a quota zero) non corrispondono ai piani impilati: nascosti */
+[data-mode="3d"] .bcn-marker,
+[data-mode="3d"] .end-marker,
+[data-mode="3d"] .me-marker {
+  display: none;
+}
+
 /* diradamento marker per zoom (data-z sul contenitore della mappa) */
 [data-z="lo"] .zmin-mid,
 [data-z="lo"] .zmin-hi,

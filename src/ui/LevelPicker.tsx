@@ -1,6 +1,7 @@
 import { useApp } from "../app/state";
 import { LEVELS } from "../data/load";
 import type { Level } from "../data/schema";
+import { LEVEL_SPACING_M } from "../map/stack3d";
 
 /** Etichette brevi per il selettore (verticale, dall'alto al basso come i piani reali). */
 export const LEVEL_SHORT: Record<Level, string> = { L0: "0", S: "S", K: "−7", H: "−15", AV: "AV" };
@@ -39,7 +40,12 @@ export function LevelTitle() {
       <div className="glass pointer-events-none rounded-full px-3 py-1 text-[13px] font-semibold">
         {l.name} · {l.z === 0 ? "superficie" : `${approxZ ? "≈ " : ""}${l.z} m`}
       </div>
-      {hasEnvelope && (
+      {state.mode3d && (
+        <div className="glass pointer-events-none rounded-full px-3 py-0.5 text-[12px] font-semibold text-ink-2">
+          3D: piani distanziati di {LEVEL_SPACING_M} m, non in scala · tocca un piano
+        </div>
+      )}
+      {!state.mode3d && hasEnvelope && (
         <div className="glass pointer-events-none rounded-full px-3 py-0.5 text-[12px] font-semibold text-approx">
           Area tratteggiata: ingombro stimato, non mappato
         </div>
