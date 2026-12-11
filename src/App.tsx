@@ -4,6 +4,7 @@ import { UserProvider, applyOverrides, useUser } from "./app/user";
 import { PositionProvider } from "./app/position";
 import { loadAppData, type AppData } from "./data/load";
 import { MapView } from "./map/MapView";
+import { Scene3D } from "./three/Scene3D";
 import { PoiSheet } from "./ui/PoiSheet";
 import { MapControls, SearchBar, TabBar } from "./ui/Shell";
 import { SearchScreen } from "./ui/SearchScreen";
@@ -23,6 +24,7 @@ function Screens() {
   return (
     <>
       <MapView />
+      {state.mode3d && <Scene3D />}
       {state.tab === "map" && state.travel && <TravelMode />}
       {state.tab === "map" && !state.travel && (
         <>

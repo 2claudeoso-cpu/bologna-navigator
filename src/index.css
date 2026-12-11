@@ -363,3 +363,13 @@ body,
 [data-z="mid"] .conn-dests {
   display: none;
 }
+
+/* vista 3D (Three.js): etichette HTML dei binari sopra il canvas */
+.three-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.three-label {
+  transform-origin: center;
+}

@@ -121,7 +121,14 @@ export function stairFeatures(s: Stair3D): F3[] {
     if (esc) {
       for (const side of [1, -1] as const) out.push({ type: "Feature", geometry: edge(side, 0.12), properties: { level: "vertical", kind: "esc-glass", base: top, top: top + 1.0 } });
     } else if (s.handrail !== "no") {
-      for (const side of [1, -1] as const) out.push({ type: "Feature", geometry: edge(side, 0.07), properties: { level: "vertical", kind: "handrail", base: top + 0.85, top: top + 0.95 } });
+      for (const side of [1, -1] as const) {
+        out.push({ type: "Feature", geometry: edge(side, 0.07), properties: { level: "vertical", kind: "handrail", base: top + 0.85, top: top + 0.95 } });
+        // montanti circa ogni 5 gradini, e all'inizio e alla fine della rampa
+        if (i % 5 === 0 || i === n - 1) {
+          const o = offset(a, b, (w / 2 - 0.05) * side);
+          out.push({ type: "Feature", geometry: square(o.a, 0.06), properties: { level: "vertical", kind: "handrail", base: top, top: top + 0.95 } });
+        }
+      }
     }
   }
   return out;

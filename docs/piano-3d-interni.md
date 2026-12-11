@@ -139,3 +139,14 @@ Fase 9 (2D leggibile), poi 10 (3D), poi 11A (omino nel modello), poi 11B (foto),
   - vani ascensore trasparenti.
 
   Resta da fare: pareti e banchine con il bordo giallo, contorni neri, Three.js per la vista interna (Fase 11).
+- Fase 10b: vista 3D in Three.js (`src/three/`), caricata solo all'apertura del 3D. Contiene:
+  - contorni neri;
+  - scale con gradini in legno, corrimano e montanti;
+  - scale mobili in acciaio con balaustre in vetro;
+  - binari con massicciata e rotaie (scartamento 1,435 m);
+  - banchine alte 0,55 m con la linea gialla a 0,6 m dal bordo;
+  - pareti dei locali a 1,2 m (spaccato) e pilastri;
+  - hall AV come pavimento stimato con bordo tratteggiato;
+  - cartelli dei binari.
+
+  Il piano scelto è pieno, quelli sopra sono quasi trasparenti; sono evidenziati solo i collegamenti che lo toccano. Un tocco su un piano lo seleziona. Percorso e posizione sono in 3D.

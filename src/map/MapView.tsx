@@ -29,6 +29,8 @@ export const INITIAL_BEARING = 11.4;
 /** Vista iniziale: fabbricato viaggiatori e binari 1–11 (la stazione è lunga ~1 km: Ovest/Est si raggiungono spostando la mappa). */
 export const INITIAL_VIEW = { center: [11.3428, 44.5063] as [number, number], zoom: 16.6, bearing: INITIAL_BEARING, pitch: 0 };
 const PICK_MAX_M = 60;
+/** La vista 3D ora è in Three.js (src/three/Scene3D.tsx): i layer 3D di MapLibre restano spenti. */
+const MAPLIBRE_3D = false as boolean;
 
 /** Fasce di zoom per diradare i marker: sotto 16,5 solo binari; poi ingressi e ascensori; da 17,5 tutti i servizi. */
 function zoomBucket(z: number) {
@@ -107,7 +109,7 @@ export function MapView() {
     // dopo ogni (ri)caricamento dello stile ripristina livello, percorso e filtri
     map.on("style.load", () => {
       const a = appRef.current;
-      applyLevelVisibility(map, a.state.level, a.state.mode3d);
+      applyLevelVisibility(map, a.state.level, MAPLIBRE_3D && a.state.mode3d);
       setRouteData(map, routeFc.current);
       applyRouteFilters(map, a.state.level, a.state.travel ? a.state.stepIndex : null);
       (map.getSource("me") as GeoJSONSource | undefined)?.setData(meFc.current);
@@ -117,7 +119,7 @@ export function MapView() {
     map.on("click", (e: MapMouseEvent) => {
       if ((e.originalEvent.target as HTMLElement).closest(".bcn-marker")) return;
       const a = appRef.current;
-      if (a.state.mode3d) {
+      if (MAPLIBRE_3D && a.state.mode3d) {
         // in 3D un tocco su un piano lo rende quello corrente
         const hit = map.queryRenderedFeatures(e.point, { layers: LAYERS_3D_LEVELS });
         const lvl = hit[0]?.properties?.level as Level | undefined;
@@ -170,7 +172,7 @@ export function MapView() {
     }
     function sync3d() {
       const a = appRef.current;
-      if (!a.state.mode3d) return;
+      if (!(MAPLIBRE_3D && a.state.mode3d)) return;
       const src = map.getSource("stack3d") as GeoJSONSource | undefined;
       // scale 3D: caricate alla prima apertura del 3D, poi la pila si ricostruisce con i gradini
       if (!stairsRef.current && !stairsLoadingRef.current) {
@@ -209,10 +211,10 @@ export function MapView() {
     const map = mapRef.current;
     if (el.current) el.current.dataset.mode = state.mode3d ? "3d" : "2d";
     if (!map || !map.isStyleLoaded()) return;
-    applyLevelVisibility(map, state.level, state.mode3d);
+    applyLevelVisibility(map, state.level, MAPLIBRE_3D && state.mode3d);
     applyRouteFilters(map, state.level, state.travel ? state.stepIndex : null);
     sync3dRef.current();
-    if (state.mode3d) map.easeTo({ elevation: LEVEL_BASE[state.level] - 4, duration: reducedMotion ? 0 : 500 });
+    if (MAPLIBRE_3D && state.mode3d) map.easeTo({ elevation: LEVEL_BASE[state.level] - 4, duration: reducedMotion ? 0 : 500 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.level, state.mode3d, state.travel, state.stepIndex]);
 
@@ -343,7 +345,7 @@ export function MapView() {
     if (!map) return;
     const z = map.getZoom();
     map.easeTo(
-      state.mode3d
+      MAPLIBRE_3D && state.mode3d
         ? // quote vere: la stazione è profonda 23 m, serve avvicinarsi per vedere scale e gradini
           { pitch: 62, zoom: Math.max(z, 17.8), elevation: LEVEL_BASE[appRef.current.state.level] - 4, padding: { top: 120, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 700 }
         : { pitch: 0, elevation: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: reducedMotion ? 0 : 500 },
