@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "@fontsource/titillium-web/400.css";
+@import "@fontsource/titillium-web/600.css";
+@import "@fontsource/titillium-web/700.css";
+
+/* Token di design. Blu ispirato alla segnaletica FS/RFI (non è un colore ufficiale fornito da RFI). */
+:root {
+  --fs-blue: #0b4ea2;
+  --fs-blue-ink: #ffffff;
+  --bg: #f4f3ef;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --ink: #15171a;
+  --ink-2: #5d6168;
+  --line: rgba(20, 24, 30, 0.1);
+  --ok: #1f8a4c;
+  --warn: #b26b00;
+  --muted: #7b8088;
+  --approx: #d97a00;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fs-blue: #3d84e6;
+    --bg: #111214;
+    --surface: rgba(30, 32, 36, 0.86);
+    --surface-solid: #1e2024;
+    --ink: #f2f3f5;
+    --ink-2: #a3a8b0;
+    --line: rgba(255, 255, 255, 0.1);
+    --ok: #3fbf74;
+    --warn: #e0a03a;
+    --muted: #8a9099;
+    --approx: #f0a040;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+@theme {
+  --font-sans: "Titillium Web", system-ui, -apple-system, sans-serif;
+  --color-fs: var(--fs-blue);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-muted: var(--muted);
+  --color-approx: var(--approx);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+.glass {
+  background: var(--surface);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow);
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 8px);
+}
+
+/* Cartello binario stile RFI: numero bianco in quadrato blu */
+.plat-sign {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto;
+}
+.plat-sign .sq {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--fs-blue);
+  color: var(--fs-blue-ink);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.plat-sign .suffix {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--fs-blue);
+  background: var(--surface-solid);
+  border-radius: 4px;
+  padding: 2px 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.poi-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--surface-solid);
+}
+.poi-dot.approx {
+  border-style: dashed;
+}
+.marker-hit {
+  /* area di tocco ≥ 44 px attorno a marker piccoli */
+  padding: 8px;
+  margin: -8px;
+  cursor: pointer;
+}
+.marker-selected .sq,
+.marker-selected .poi-dot {
+  outline: 3px solid var(--approx);
+  outline-offset: 2px;
+}
+
+/* diradamento marker per zoom (data-z sul contenitore della mappa) */
+[data-z="lo"] .zmin-mid,
+[data-z="lo"] .zmin-hi,
+[data-z="mid"] .zmin-hi {
+  display: none;
+}
+
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right {
+  bottom: calc(max(env(safe-area-inset-bottom), 8px) + 64px) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-sheet {
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
+  }
+}
