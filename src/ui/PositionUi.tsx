@@ -10,7 +10,7 @@ const TONE_CLS = {
   manual: "bg-fs text-white",
   detected: "bg-ok text-white",
   estimated: "bg-approx text-white",
-  none: "bg-black/10 text-ink-2 dark:bg-white/15",
+  none: "bg-black/10 text-ink-2",
 } as const;
 
 /** Badge sempre visibile: "Manuale", "Rilevata ±x m", "Stimata (passi)" o "non impostata". */
@@ -49,7 +49,7 @@ function Row({ title, sub, on, onClick, disabled }: { title: string; sub: string
         <span className="block text-[13px] text-ink-2">{sub}</span>
       </span>
       {on !== undefined && (
-        <span className={`h-7 w-12 shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-ok" : "bg-black/15 dark:bg-white/20"}`} aria-hidden>
+        <span className={`h-7 w-12 shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-ok" : "bg-black/15"}`} aria-hidden>
           <span className={`block h-6 w-6 rounded-full bg-white shadow ${on ? "translate-x-5" : ""}`} />
         </span>
       )}

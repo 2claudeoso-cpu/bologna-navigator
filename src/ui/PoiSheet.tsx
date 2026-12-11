@@ -157,7 +157,7 @@ export function PoiSheet() {
       )}
 
       {item.notes.length > 0 && (
-        <ul className="mt-3 space-y-1 rounded-xl bg-black/5 p-3 text-[13px] text-ink-2 dark:bg-white/5">
+        <ul className="mt-3 space-y-1 rounded-xl bg-black/5 p-3 text-[13px] text-ink-2">
           {item.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -190,7 +190,7 @@ export function PoiSheet() {
           <button type="button" onClick={() => go("to")} className="h-12 flex-[2] rounded-xl bg-fs text-[16px] font-bold text-white">
             Portami qui
           </button>
-          <button type="button" onClick={() => go("from")} className="h-12 flex-1 rounded-xl bg-black/5 text-[15px] font-semibold dark:bg-white/10">
+          <button type="button" onClick={() => go("from")} className="h-12 flex-1 rounded-xl bg-black/5 text-[15px] font-semibold">
             Parti da qui
           </button>
         </div>
@@ -200,7 +200,7 @@ export function PoiSheet() {
         {!item.missing && (
           <button
             type="button"
-            className="h-11 rounded-xl bg-black/5 px-3 dark:bg-white/10"
+            className="h-11 rounded-xl bg-black/5 px-3"
             onClick={() => {
               const c = coordOf();
               if (!c) return;
@@ -214,14 +214,14 @@ export function PoiSheet() {
         {item.category === "platform" && (
           <button
             type="button"
-            className={`h-11 rounded-xl px-3 ${user.favoritePlatform === item.id ? "bg-fs text-white" : "bg-black/5 dark:bg-white/10"}`}
+            className={`h-11 rounded-xl px-3 ${user.favoritePlatform === item.id ? "bg-fs text-white" : "bg-black/5"}`}
             onClick={() => user.setFavoritePlatform(user.favoritePlatform === item.id ? null : item.id)}
           >
             {user.favoritePlatform === item.id ? "Il mio binario ✓" : "Il mio binario"}
           </button>
         )}
         {!isAsset && (
-          <button type="button" className="h-11 rounded-xl bg-black/5 px-3 dark:bg-white/10" onClick={() => dispatch({ type: "pick", which: "fix", poiId: item.id })}>
+          <button type="button" className="h-11 rounded-xl bg-black/5 px-3" onClick={() => dispatch({ type: "pick", which: "fix", poiId: item.id })}>
             {item.missing ? "Segna dove si trova" : "Correggi posizione"}
           </button>
         )}

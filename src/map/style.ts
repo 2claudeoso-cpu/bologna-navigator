@@ -3,7 +3,7 @@ import type { Level } from "../data/schema";
 import { LEVELS, type LevelData } from "../data/load";
 import { EMPTY_FC, routeLayers } from "./route";
 import { LEVEL_ORDER } from "./stack3d";
-import type { Asset } from "../data/schema";
+import type { Asset, StationArea } from "../data/schema";
 
 /** Stile MapLibre interamente locale: solo sorgenti GeoJSON, nessuna tile e nessun glyph remoto.
  *  Le etichette sono marker HTML (src/map/markers.ts), quindi lo stile non usa layer "symbol". */
@@ -26,56 +26,49 @@ interface Palette {
   approx: string;
   column: string;
   context: string;
+  /** area della stazione: "isola" chiara con bordo blu, per staccarla dalla città */
+  stationArea: string;
+  stationEdge: string;
+  stationBuilding: string;
+  stationBuildingLine: string;
 }
 
 const LIGHT: Palette = {
-  bg: "#f4f3ef",
-  building: "#e6e3dc",
-  buildingLine: "#cbc7bd",
+  // città: grigi freddi e smorzati, per farla stare "dietro" alla stazione
+  bg: "#dfe2e6",
+  building: "#cfd3d9",
+  buildingLine: "#bcc1c8",
   walk: "#ffffff",
-  walkLine: "#d9d5cc",
-  room: "#e8edf6",
-  roomLine: "#bfcbe0",
-  platform: "#d6e2f3",
-  platformLine: "#7d9dcc",
-  rail: "#a39f95",
-  path: "#c9c4b9",
-  steps: "#8a8577",
+  walkLine: "#d3d8de",
+  room: "#e1e9f5",
+  roomLine: "#b5c4dc",
+  platform: "#cddbf0",
+  platformLine: "#6f91c4",
+  rail: "#9aa0a9",
+  path: "#c1c6cd",
+  steps: "#79808a",
   escalator: "#2a7de1",
   approx: "#d97a00",
-  column: "#cfcac0",
-  context: "#bdb8ad",
-};
-
-const DARK: Palette = {
-  bg: "#111214",
-  building: "#202226",
-  buildingLine: "#33363c",
-  walk: "#2a2d33",
-  walkLine: "#3a3e46",
-  room: "#232a36",
-  roomLine: "#3b4a63",
-  platform: "#1d2b40",
-  platformLine: "#4f77b3",
-  rail: "#5a5e66",
-  path: "#4a4e57",
-  steps: "#8a8f99",
-  escalator: "#5aa2ff",
-  approx: "#f0a040",
-  column: "#3a3d44",
-  context: "#3a3d44",
+  column: "#c4c9d0",
+  context: "#aab0b9",
+  stationArea: "#f8f9fb",
+  stationEdge: "#0b4ea2",
+  stationBuilding: "#c3d3ec",
+  stationBuildingLine: "#7f9cc9",
 };
 
 export const LEVEL_IDS = LEVELS;
 
 const kind = (k: string | string[]) => (Array.isArray(k) ? ["in", ["get", "kind"], ["literal", k]] : ["==", ["get", "kind"], k]);
 
-function levelLayers(l: Level, p: Palette, visible: boolean): LayerSpecification[] {
+function levelLayers(l: Level, p: Palette, visible: boolean, stationBuildings: string[]): LayerSpecification[] {
+  // edifici della stazione (building=train_station) in blu, quelli della città in grigio
+  const isStation = ["in", ["get", "osm"], ["literal", stationBuildings]];
   const src = `lvl-${l}`;
   const vis = visible ? "visible" : "none";
   const L = (id: string) => `${l}:${id}`;
   return [
-    { id: L("building"), type: "fill", source: src, filter: kind("building") as never, layout: { visibility: vis }, paint: { "fill-color": p.building, "fill-outline-color": p.buildingLine } },
+    { id: L("building"), type: "fill", source: src, filter: kind("building") as never, layout: { visibility: vis }, paint: { "fill-color": ["case", isStation, p.stationBuilding, p.building] as never, "fill-outline-color": ["case", isStation, p.stationBuildingLine, p.buildingLine] as never } },
     { id: L("ped"), type: "fill", source: src, filter: kind("pedestrian-area") as never, layout: { visibility: vis }, paint: { "fill-color": p.walk, "fill-opacity": 0.7 } },
     { id: L("hall-approx"), type: "fill", source: src, filter: kind("hall-envelope") as never, layout: { visibility: vis }, paint: { "fill-color": p.approx, "fill-opacity": 0.06 } },
     { id: L("hall-approx-line"), type: "line", source: src, filter: kind("hall-envelope") as never, layout: { visibility: vis }, paint: { "line-color": p.approx, "line-width": 1.5, "line-dasharray": [3, 2] } },
@@ -105,18 +98,18 @@ function contextLayers(p: Palette, current: Level): LayerSpecification[] {
   ];
 }
 
-function layers3d(p: Palette, dark: boolean): LayerSpecification[] {
+function layers3d(p: Palette): LayerSpecification[] {
   const color = [
     "match",
     ["get", "kind"],
     "building", p.building,
-    "platform", dark ? "#2a4670" : "#b9cdea",
+    "platform", "#b9cdea",
     ["room", "indoor-room"], p.room,
     "indoor-column", p.column,
     "hall-envelope", p.approx,
-    "elevator", dark ? "#3d84e6" : "#0b4ea2",
+    "elevator", "#0b4ea2",
     "escalator", p.escalator,
-    "path", dark ? "#6b7280" : "#a8a397",
+    "path", "#a8a397",
     "steps", p.steps,
     p.walk,
   ] as never;
@@ -137,19 +130,25 @@ function layers3d(p: Palette, dark: boolean): LayerSpecification[] {
     extr("3d:approx", "stack3d", ["==", ["get", "kind"], "hall-envelope"], { "fill-extrusion-color": p.approx, "fill-extrusion-opacity": 0.18 }),
     extr("3d:vertical", "stack3d", ["==", ["get", "level"], "vertical"], { "fill-extrusion-color": color, "fill-extrusion-opacity": 0.9 }),
     extr("3d:route", "route3d", ["boolean", true], {
-      "fill-extrusion-color": ["case", ["get", "active"], p.approx, ["==", ["get", "kind"], "route-approx"], p.approx, dark ? "#5aa2ff" : "#0b4ea2"] as never,
+      "fill-extrusion-color": ["case", ["get", "active"], p.approx, ["==", ["get", "kind"], "route-approx"], p.approx, "#0b4ea2"] as never,
       "fill-extrusion-opacity": 0.95,
     }),
     extr("3d:me", "me3d", ["boolean", true], { "fill-extrusion-color": "#2a7de1", "fill-extrusion-opacity": 0.95 }),
   ];
 }
 
-export function buildStyle(levels: Record<Level, LevelData>, current: Level, dark: boolean, assets: Asset[] = []): StyleSpecification {
-  const p = dark ? DARK : LIGHT;
+export function buildStyle(levels: Record<Level, LevelData>, current: Level, assets: Asset[] = [], station?: StationArea): StyleSpecification {
+  const p = LIGHT;
   const sources: StyleSpecification["sources"] = {};
   for (const l of LEVELS) {
     sources[`lvl-${l}`] = { type: "geojson", data: levels[l] as never, attribution: OSM_ATTRIBUTION };
   }
+  sources.station = {
+    type: "geojson",
+    data: (station && station.envelope.length > 3
+      ? { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [station.envelope] } }
+      : EMPTY_FC) as never,
+  };
   sources.route = { type: "geojson", data: EMPTY_FC as never };
   sources.me = { type: "geojson", data: EMPTY_FC as never };
   // la pila 3D si calcola solo quando serve (vedi MapView), per non rallentare l'avvio
@@ -159,16 +158,19 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
   sources.me3d = { type: "geojson", data: EMPTY_FC as never };
   return {
     version: 8,
-    name: dark ? "bcn-dark" : "bcn-light",
+    name: "bcn-light",
     sources,
     layers: [
       { id: "bg", type: "background", paint: { "background-color": p.bg } },
+      // area della stazione: isola chiara sopra la città, bordo blu segnaletica (confine visivo approssimato)
+      { id: "station:area", type: "fill", source: "station", paint: { "fill-color": p.stationArea } },
+      { id: "station:edge", type: "line", source: "station", paint: { "line-color": p.stationEdge, "line-width": ["interpolate", ["linear"], ["zoom"], 15, 1.5, 19, 3], "line-opacity": 0.55 } },
       ...contextLayers(p, current),
-      ...LEVELS.flatMap((l) => levelLayers(l, p, l === current)),
-      ...routeLayers(dark ? "#3d84e6" : "#0b4ea2", p.approx, dark ? "#0b1d36" : "#ffffff"),
+      ...LEVELS.flatMap((l) => levelLayers(l, p, l === current, station?.buildings ?? [])),
+      ...routeLayers("#0b4ea2", p.approx, "#ffffff"),
       // cerchio di incertezza della posizione (GPS)
       { id: "me:acc", type: "fill", source: "me", paint: { "fill-color": "#2a7de1", "fill-opacity": 0.12, "fill-outline-color": "#2a7de1" } },
-      ...layers3d(p, dark),
+      ...layers3d(p),
     ],
   };
 }
@@ -183,7 +185,7 @@ export function applyLevelVisibility(map: MlMap, current: Level, mode3d = false)
     let vis: boolean | null = null;
     if (grp === "context") vis = !mode3d && current !== "L0";
     else if (LEVELS.includes(grp as Level)) vis = !mode3d && grp === current;
-    else if (grp === "route" || grp === "me") vis = !mode3d;
+    else if (grp === "route" || grp === "me" || grp === "station") vis = !mode3d;
     else if (grp === "3d") {
       vis = mode3d;
       if (mode3d && LEVELS.includes(sub as Level)) map.setPaintProperty(layer.id, "fill-extrusion-opacity", sub === current ? 0.92 : 0.22);

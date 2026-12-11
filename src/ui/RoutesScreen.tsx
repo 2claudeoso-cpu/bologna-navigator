@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { endpointFromItem, useApp, type Endpoint } from "../app/state";
 import { fmtDist, turnCount, type Instruction } from "../routing/instructions";
-import { SearchInput, SearchList } from "./SearchList";
+import { SearchList } from "./SearchList";
 import { ManeuverIcon } from "./Maneuver";
 import { usePosition } from "../app/position";
 import { showToast, useUser } from "../app/user";
@@ -16,31 +16,66 @@ export function useStartTravel() {
   };
 }
 
-function EndpointField({ which, ep, onEdit }: { which: "from" | "to"; ep: Endpoint | null; onEdit: () => void }) {
+function EndpointField({
+  which,
+  ep,
+  editing,
+  query,
+  onQuery,
+  onEdit,
+}: {
+  which: "from" | "to";
+  ep: Endpoint | null;
+  editing: boolean;
+  query: string;
+  onQuery: (v: string) => void;
+  onEdit: () => void;
+}) {
+  const dot = <span className={`h-3.5 w-3.5 shrink-0 rounded-full ${which === "from" ? "bg-[#1f8a4c]" : "bg-[#d23b2f]"}`} aria-hidden />;
+  const title = <span className="block text-[12px] font-semibold uppercase tracking-wide text-ink-2">{which === "from" ? "Partenza" : "Arrivo"}</span>;
+  if (editing) {
+    // si scrive direttamente nel campo: è chiaro se si sta scegliendo la partenza o l'arrivo
+    return (
+      <label className="flex min-h-12 w-full items-center gap-3 bg-fs/5 px-3 pr-16">
+        {dot}
+        <span className="min-w-0 flex-1">
+          {title}
+          <input
+            type="search"
+            inputMode="search"
+            enterKeyHint="search"
+            autoFocus
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            aria-label={which === "from" ? "Cerca la partenza" : "Cerca l'arrivo"}
+            placeholder={ep?.label ?? "Binario, bagni, bar, ascensore…"}
+            value={query}
+            onChange={(e) => onQuery(e.target.value)}
+            className="block w-full bg-transparent text-[17px] font-semibold outline-none placeholder:font-normal placeholder:text-ink-2"
+          />
+        </span>
+      </label>
+    );
+  }
   return (
-    <button type="button" onClick={onEdit} className="flex min-h-12 w-full items-center gap-3 px-3 text-left">
-      <span className={`h-3.5 w-3.5 shrink-0 rounded-full ${which === "from" ? "bg-[#1f8a4c]" : "bg-[#d23b2f]"}`} aria-hidden />
+    <button type="button" onClick={onEdit} className="flex min-h-12 w-full items-center gap-3 px-3 pr-16 text-left">
+      {dot}
       <span className="min-w-0 flex-1">
-        <span className="block text-[12px] font-semibold uppercase tracking-wide text-ink-2">{which === "from" ? "Partenza" : "Arrivo"}</span>
+        {title}
         <span className={`block truncate text-[17px] ${ep ? "font-semibold" : "text-ink-2"}`}>{ep?.label ?? (which === "from" ? "Scegli da dove parti" : "Scegli dove vai")}</span>
       </span>
     </button>
   );
 }
 
-function Picker({ which, onClose, onPicked }: { which: "from" | "to"; onClose: () => void; onPicked: () => void }) {
+function Picker({ which, query, onClose, onPicked }: { which: "from" | "to"; query: string; onClose: () => void; onPicked: () => void }) {
   const { dispatch, graph } = useApp();
   const pos = usePosition();
-  const [q, setQ] = useState("");
+  const q = query;
   return (
     <div className="mt-3">
-      <div className="flex items-center gap-2">
-        <SearchInput value={q} onChange={setQ} autoFocus label={which === "from" ? "Cerca la partenza" : "Cerca l'arrivo"} />
-        <button type="button" onClick={onClose} className="h-12 shrink-0 px-2 text-[16px] font-semibold text-fs">
-          Annulla
-        </button>
-      </div>
-      <div className="mt-2 flex gap-2">
+      <div className="flex gap-2">
         {pos.position && (
           <button
             type="button"
@@ -64,6 +99,9 @@ function Picker({ which, onClose, onPicked }: { which: "from" | "to"; onClose: (
           className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-line text-[16px] font-semibold text-fs"
         >
           Scegli sulla mappa
+        </button>
+        <button type="button" onClick={onClose} className="h-12 shrink-0 px-2 text-[16px] font-semibold text-fs">
+          Annulla
         </button>
       </div>
       <div className="mt-2">
@@ -100,15 +138,20 @@ export function StepList({ ins, active }: { ins: Instruction[]; active?: number 
 export function RoutesScreen() {
   const { state, dispatch, routeState } = useApp();
   const startTravel = useStartTravel();
-  const [editing, setEditing] = useState<"from" | "to" | null>(state.from && state.to ? null : !state.from ? "from" : "to");
+  const [editing, setEditingRaw] = useState<"from" | "to" | null>(state.from && state.to ? null : !state.from ? "from" : "to");
+  const [query, setQuery] = useState("");
+  const setEditing = (w: "from" | "to" | null) => {
+    setEditingRaw(w);
+    setQuery("");
+  };
 
   return (
     <section className="absolute inset-0 z-20 overflow-y-auto bg-bg pt-safe" style={{ paddingBottom: "calc(max(env(safe-area-inset-bottom), 8px) + 72px)" }} aria-label="Percorsi">
       <div className="px-4 pt-2">
         <h1 className="mb-3 text-[28px] font-bold">Percorsi</h1>
         <div className="relative divide-y divide-line rounded-2xl bg-surface-solid shadow-sm">
-          <EndpointField which="from" ep={state.from} onEdit={() => setEditing("from")} />
-          <EndpointField which="to" ep={state.to} onEdit={() => setEditing("to")} />
+          <EndpointField key={`from-${editing === "from"}`} which="from" ep={state.from} editing={editing === "from"} query={query} onQuery={setQuery} onEdit={() => setEditing("from")} />
+          <EndpointField key={`to-${editing === "to"}`} which="to" ep={state.to} editing={editing === "to"} query={query} onQuery={setQuery} onEdit={() => setEditing("to")} />
           <button
             type="button"
             aria-label="Inverti partenza e arrivo"
@@ -123,6 +166,7 @@ export function RoutesScreen() {
           <Picker
             key={editing}
             which={editing}
+            query={query}
             onClose={() => setEditing(null)}
             // dopo la partenza, se manca l'arrivo, apre subito la sua scelta
             onPicked={() => setEditing(editing === "from" && !state.to ? "to" : editing === "to" && !state.from ? "from" : null)}

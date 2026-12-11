@@ -37,6 +37,8 @@ export interface LevelInfo {
   name: string;
   z: number;
   approxZ?: boolean;
+  /** numero del piano (vedi data/floors.ts): se c'è, si mostra al posto della quota */
+  floor?: number;
 }
 
 const TURN_MIN_DEG = 30;
@@ -71,6 +73,7 @@ const TURN_TEXT: Record<string, string> = {
 export const fmtDist = (m: number) => (m < 10 ? `${Math.max(1, Math.round(m))} m` : `${Math.round(m / 5) * 5} m`);
 
 export function fmtLevel(l: LevelInfo) {
+  if (l.floor !== undefined) return `${l.name} (piano ${l.floor < 0 ? `−${-l.floor}` : l.floor})`;
   return l.z === 0 ? `${l.name} (superficie)` : `${l.name} (${l.approxZ ? "≈ " : ""}${String(l.z).replace("-", "−")} m)`;
 }
 

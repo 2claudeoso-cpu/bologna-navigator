@@ -167,7 +167,7 @@ export function FavoritesScreen() {
             <button type="button" onClick={exportJson} disabled={!u.overrides.length && !u.reports.length} className="h-12 flex-1 rounded-xl bg-fs text-[16px] font-semibold text-white disabled:opacity-40">
               Esporta JSON
             </button>
-            <button type="button" onClick={() => fileRef.current?.click()} className="h-12 flex-1 rounded-xl bg-black/5 text-[16px] font-semibold dark:bg-white/10">
+            <button type="button" onClick={() => fileRef.current?.click()} className="h-12 flex-1 rounded-xl bg-black/5 text-[16px] font-semibold">
               Importa JSON
             </button>
             <input

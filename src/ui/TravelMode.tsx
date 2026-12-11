@@ -76,7 +76,7 @@ export function TravelMode() {
               type="button"
               disabled={i.index === 0}
               onClick={() => dispatch({ type: "step", index: i.index - 1 })}
-              className="h-14 flex-1 rounded-2xl bg-black/5 text-[18px] font-bold disabled:opacity-40 dark:bg-white/10"
+              className="h-14 flex-1 rounded-2xl bg-black/5 text-[18px] font-bold disabled:opacity-40"
             >
               Indietro
             </button>

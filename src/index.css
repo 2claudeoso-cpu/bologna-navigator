@@ -7,8 +7,8 @@
 :root {
   --fs-blue: #0b4ea2;
   --fs-blue-ink: #ffffff;
-  --bg: #f4f3ef;
-  --surface: rgba(255, 255, 255, 0.86);
+  --bg: #eceef1;
+  --surface: #ffffff;
   --surface-solid: #ffffff;
   --ink: #15171a;
   --ink-2: #5d6168;
@@ -17,25 +17,8 @@
   --warn: #b26b00;
   --muted: #7b8088;
   --approx: #d97a00;
-  --shadow: 0 8px 28px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fs-blue: #3d84e6;
-    --bg: #111214;
-    --surface: rgba(30, 32, 36, 0.86);
-    --surface-solid: #1e2024;
-    --ink: #f2f3f5;
-    --ink-2: #a3a8b0;
-    --line: rgba(255, 255, 255, 0.1);
-    --ok: #3fbf74;
-    --warn: #e0a03a;
-    --muted: #8a9099;
-    --approx: #f0a040;
-    --shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
-    color-scheme: dark;
-  }
 }
 
 @theme {
@@ -67,11 +50,19 @@ body,
   overscroll-behavior: none;
 }
 
+/* pannelli pieni e netti, come i cartelli di stazione: niente vetro sfocato */
 .glass {
   background: var(--surface);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid #c9ced6;
   box-shadow: var(--shadow);
+}
+
+/* cartello di stazione: fondo blu, testo bianco, angoli appena smussati */
+.station-sign {
+  background: var(--fs-blue);
+  color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.25);
 }
 
 .pt-safe {
@@ -210,11 +201,87 @@ body,
   }
 }
 
+/* scelta di un punto (posizione, partenza, arrivo, correzione): i marker lasciano passare il tocco
+   alla mappa, altrimenti toccando un binario o un ingresso non succederebbe nulla */
+[data-picking] .bcn-marker,
+[data-picking] .bcn-marker * {
+  pointer-events: none;
+}
+
 /* in 3D i marker HTML (a quota zero) non corrispondono ai piani impilati: nascosti */
 [data-mode="3d"] .bcn-marker,
+[data-mode="3d"] .map-label,
 [data-mode="3d"] .end-marker,
 [data-mode="3d"] .me-marker {
   display: none;
+}
+
+/* etichette di orientamento (hall, piazze, parcheggi, trasporti, riferimenti): non toccabili */
+.map-label {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 150px;
+  font-family: var(--font-sans);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink-2);
+  text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg);
+}
+.map-label .lm-text {
+  white-space: normal;
+}
+.lm-hall {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lm-square {
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  color: #6b6455;
+}
+.lm-street {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  color: #8a8577;
+}
+.lm-parking,
+.lm-transport {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fs-blue);
+}
+.lm-landmark {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.lm-badge {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--fs-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: normal;
+  text-shadow: none;
+}
+/* riferimenti in superficie visti da un piano interrato */
+.lm-above {
+  opacity: 0.45;
+}
+.lm-above .lm-text::before {
+  content: "↑ ";
 }
 
 /* diradamento marker per zoom (data-z sul contenitore della mappa) */

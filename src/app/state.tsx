@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, ty
 import type { Graph, Level } from "../data/schema";
 import { loadGraph, type AppData } from "../data/load";
 import { Router, horizontalDistanceM, type Route } from "../routing/router";
+import { FLOOR } from "../data/floors";
 import { buildInstructions, type Instruction, type LevelInfo } from "../routing/instructions";
 import { buildIndex, type SearchItem } from "../search/search";
 
@@ -99,7 +100,6 @@ interface Ctx {
   state: UiState;
   dispatch: (a: Action) => void;
   data: AppData;
-  dark: boolean;
   reducedMotion: boolean;
   graph: Graph | null;
   router: Router | null;
@@ -123,7 +123,6 @@ function useMedia(q: string): boolean {
 
 export function AppProvider({ data, blockedAssets, children }: { data: AppData; blockedAssets: ReadonlySet<string>; children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initial);
-  const dark = useMedia("(prefers-color-scheme: dark)");
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
   const [graph, setGraph] = useState<Graph | null>(null);
 
@@ -141,7 +140,7 @@ export function AppProvider({ data, blockedAssets, children }: { data: AppData; 
   const levelInfo = useMemo(
     () =>
       Object.fromEntries(
-        Object.entries(data.levels).map(([k, v]) => [k, { name: v.name, z: v.z, approxZ: v.zSource.startsWith("approssimata") }]),
+        Object.entries(data.levels).map(([k, v]) => [k, { name: v.name, z: v.z, approxZ: v.zSource.startsWith("approssimata"), floor: FLOOR[k as Level] }]),
       ) as Record<Level, LevelInfo>,
     [data],
   );
@@ -173,8 +172,8 @@ export function AppProvider({ data, blockedAssets, children }: { data: AppData; 
   }, [state.from, state.to, state.avoidStairs, router, levelInfo, assets, blockedAssets]);
 
   const value = useMemo(
-    () => ({ state, dispatch, data, dark, reducedMotion, graph, router, routeState, searchIndex, levelInfo }),
-    [state, data, dark, reducedMotion, graph, router, routeState, searchIndex, levelInfo],
+    () => ({ state, dispatch, data, reducedMotion, graph, router, routeState, searchIndex, levelInfo }),
+    [state, data, reducedMotion, graph, router, routeState, searchIndex, levelInfo],
   );
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

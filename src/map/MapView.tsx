@@ -34,7 +34,7 @@ function zoomBucket(z: number) {
 
 export function MapView() {
   const app = useApp();
-  const { state, dispatch, data, dark, reducedMotion, routeState } = app;
+  const { state, dispatch, data, reducedMotion, routeState } = app;
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
@@ -60,7 +60,7 @@ export function MapView() {
     if (!el.current) return;
     const map = new maplibregl.Map({
       container: el.current,
-      style: buildStyle(data.levels, state.level, dark, data.assets.assets),
+      style: buildStyle(data.levels, state.level, data.assets.assets, data.landmarks.station),
       ...INITIAL_VIEW,
       maxBounds: [
         [11.325, 44.497],
@@ -161,11 +161,6 @@ export function MapView() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // tema: ricostruisce lo stile (sorgenti locali: immediato); "style.load" ripristina lo stato
-  useEffect(() => {
-    mapRef.current?.setStyle(buildStyle(data.levels, appRef.current.state.level, dark, data.assets.assets), { diff: false });
-  }, [dark, data.levels, data.assets]);
 
   // livello e modalità 2D/3D
   useEffect(() => {
@@ -305,7 +300,7 @@ export function MapView() {
 
   // wrapper assoluto: MapLibre imposta position:relative sul proprio contenitore
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0" data-picking={state.pick ? "true" : undefined}>
       <div ref={el} className="h-full w-full" data-testid="map" aria-label="Mappa della stazione" role="application" />
     </div>
   );

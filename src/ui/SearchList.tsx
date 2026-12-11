@@ -13,7 +13,7 @@ export function SearchList({ query, onPick, requirePosition }: { query: string; 
         <p
           key={n.text}
           role={n.tone === "warn" ? "alert" : "status"}
-          className={`mb-2 rounded-2xl px-4 py-3 text-[15px] ${n.tone === "warn" ? "bg-warn/15 text-ink" : "bg-black/5 text-ink-2 dark:bg-white/5"}`}
+          className={`mb-2 rounded-2xl px-4 py-3 text-[15px] ${n.tone === "warn" ? "bg-warn/15 text-ink" : "bg-black/5 text-ink-2"}`}
         >
           {n.tone === "warn" && <strong className="mr-1 text-warn">Attenzione:</strong>}
           {n.text}
@@ -70,7 +70,7 @@ export function SearchInput({ value, onChange, autoFocus, label }: { value: stri
       placeholder="Binario, bagni, bar, ascensore…"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-12 w-full rounded-2xl bg-black/5 px-4 text-[17px] outline-none focus:ring-2 focus:ring-fs dark:bg-white/10"
+      className="h-12 w-full rounded-2xl bg-black/5 px-4 text-[17px] outline-none focus:ring-2 focus:ring-fs"
     />
   );
 }

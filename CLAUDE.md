@@ -13,9 +13,10 @@ PWA offline per orientarsi dentro la stazione di Bologna Centrale (superficie, s
 ## Dati
 - `data/sources/` è **immutabile**: file grezzi scaricati (PDF GS, `overpass.json`, PNG render), più `notes.md` con fatti estratti, URL e data di accesso.
 - `data/processed/` è generato solo dagli script (`scripts/py`, `scripts/ts`), mai editato a mano.
+- `data/processed/landmarks.json`: riferimenti di orientamento da OSM (`scripts/py/build_landmarks.py`, lista curata di nomi/tag).
 - `data/overrides/` contiene export JSON delle correzioni utente; `npm run merge-overrides` li fonde marcandoli `surveyed`.
 - Coordinate WGS84 in ordine GeoJSON `[lon, lat]`. Se serve un sistema locale in metri, la trasformazione è documentata in `docs/georeferenziazione.md` e `data/processed/georef.json`.
-- Livelli: `L0` piano binari (0 m), `S` sottopassaggi (quota da verificare), `K` Kiss&Ride (−7 m), `H` hall AV (−15 m), `AV` binari AV (~−23 m). Un GeoJSON per livello.
+- Livelli (in app si mostra il numero del piano OSM, `src/data/floors.ts`: 0, −1, −2, −3, −4; niente metri): `L0` piano binari (0 m), `S` sottopassaggi (quota da verificare), `K` Kiss&Ride (−7 m), `H` hall AV (−15 m), `AV` binari AV (~−23 m). Un GeoJSON per livello.
 - Grafo di navigazione separato (`graph.json`): archi `walk | stairs | escalator | elevator | ramp`, flag `accessible`, costo in **secondi**. Parametri di velocità/tempi fissi documentati nel codice e in `docs/`.
 
 ## Binari (nomi canonici)
@@ -27,7 +28,7 @@ PWA offline per orientarsi dentro la stazione di Bologna Centrale (superficie, s
 - React + TypeScript (strict) + Vite + Tailwind. MapLibre GL JS con stile e glyph locali, sorgenti GeoJSON, nessuna tile online. 3D con `fill-extrusion` a livelli impilati; Three.js solo se motivato.
 - Zod per gli schemi; `idb` per IndexedDB; vite-plugin-pwa (Workbox).
 - Font Titillium Web incluso localmente (OFL). Attribuzione OpenStreetMap (ODbL) obbligatoria nell'app.
-- UI: target touch ≥ 44 px, nessun hover, safe-area, chiaro/scuro, `prefers-reduced-motion`, uso a una mano.
+- UI: target touch ≥ 44 px, nessun hover, safe-area, solo tema chiaro (scuro rimosso su richiesta), `prefers-reduced-motion`, uso a una mano.
 - Posizione solo manuale (o da provider futuri QR/beacon tramite `PositionProvider`). Web Bluetooth non esiste su Safari iOS.
 
 ## Comandi

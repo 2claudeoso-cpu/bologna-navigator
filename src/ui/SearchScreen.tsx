@@ -15,7 +15,7 @@ export function SearchScreen() {
         {!q && (
           <div className="mt-4 flex flex-wrap gap-2">
             {QUICK.map((x) => (
-              <button key={x} type="button" onClick={() => setQ(x)} className="h-11 rounded-full bg-black/5 px-4 text-[15px] font-semibold dark:bg-white/10">
+              <button key={x} type="button" onClick={() => setQ(x)} className="h-11 rounded-full bg-black/5 px-4 text-[15px] font-semibold">
                 {x}
               </button>
             ))}

@@ -1,5 +1,5 @@
 import type { FeatureCollection } from "geojson";
-import { AssetFile, Graph, Level, PoiFile } from "./schema";
+import { AssetFile, Graph, LandmarkFile, Level, PoiFile } from "./schema";
 
 export const LEVELS: Level[] = ["L0", "S", "K", "H", "AV"];
 
@@ -13,6 +13,7 @@ export interface LevelData extends FeatureCollection {
 export interface AppData {
   pois: PoiFile;
   assets: AssetFile;
+  landmarks: LandmarkFile;
   levels: Record<Level, LevelData>;
 }
 
@@ -26,13 +27,14 @@ async function getJson(f: string): Promise<unknown> {
 
 /** Carica e valida i dati della mappa. Il grafo si carica a parte (serve solo ai percorsi). */
 export async function loadAppData(): Promise<AppData> {
-  const [pois, assets, ...lv] = await Promise.all([
+  const [pois, assets, landmarks, ...lv] = await Promise.all([
     getJson("pois.json"),
     getJson("assets.json"),
+    getJson("landmarks.json"),
     ...LEVELS.map((l) => getJson(`levels/${l}.geojson`)),
   ]);
   const levels = Object.fromEntries(LEVELS.map((l, i) => [l, lv[i] as LevelData])) as Record<Level, LevelData>;
-  return { pois: PoiFile.parse(pois), assets: AssetFile.parse(assets), levels };
+  return { pois: PoiFile.parse(pois), assets: AssetFile.parse(assets), landmarks: LandmarkFile.parse(landmarks), levels };
 }
 
 let graphPromise: Promise<Graph> | null = null;

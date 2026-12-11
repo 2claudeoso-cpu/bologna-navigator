@@ -92,6 +92,41 @@ export const PoiFile = z.object({
 });
 export type PoiFile = z.infer<typeof PoiFile>;
 
+/** Punti di riferimento per orientarsi (piazze, edifici, parcheggi, trasporti): da OSM, vedi scripts/py/build_landmarks.py. */
+export const LandmarkKind = z.enum(["hall", "square", "street", "parking", "transport", "landmark"]);
+export const Landmark = z.object({
+  id: z.string(),
+  name: z.string(),
+  label: z.string(),
+  kind: LandmarkKind,
+  levels: z.array(Level).min(1),
+  /** all'aperto: sui piani interrati si mostra in trasparenza, come riferimento "sopra di te" */
+  outdoor: z.boolean(),
+  coord: LonLat,
+  osm: z.string(),
+  existence: Existence,
+  position: Position,
+  sources: z.array(z.string()),
+});
+export type Landmark = z.infer<typeof Landmark>;
+/** Area della stazione: edifici building=train_station e inviluppo visivo (derivato, approssimato). */
+export const StationArea = z.object({
+  buildings: z.array(z.string()),
+  envelope: z.array(LonLat),
+  derivation: z.string(),
+  existence: Existence,
+  position: Position,
+});
+export type StationArea = z.infer<typeof StationArea>;
+export const LandmarkFile = z.object({
+  generated: z.string(),
+  osmBase: z.string().optional(),
+  attribution: z.string(),
+  landmarks: z.array(Landmark),
+  station: StationArea,
+});
+export type LandmarkFile = z.infer<typeof LandmarkFile>;
+
 export const AssetStatus = z.enum(["unknown", "in_service", "out_of_service"]);
 export type AssetStatus = z.infer<typeof AssetStatus>;
 

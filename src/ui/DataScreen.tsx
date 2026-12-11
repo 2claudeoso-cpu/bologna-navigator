@@ -71,7 +71,7 @@ export function DataScreen() {
           Safari su iPhone non permette di leggere il Wi-Fi e non ha Web Bluetooth: la posizione è manuale, eventualmente aggiornata contando i passi con bussola e accelerometro. Il GPS è usato solo come indizio in superficie e non indica mai il piano.
         </p>
 
-        <p className="mt-6 rounded-2xl bg-black/5 p-3 text-[13px] dark:bg-white/5">
+        <p className="mt-6 rounded-2xl bg-black/5 p-3 text-[13px]">
           Mappa: © <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, dati disponibili con licenza{" "}
           <a className="underline" href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL 1.0</a>. Planimetria: Grandi Stazioni Rail (delibera ART 106/2018). Informazioni: RFI, FS Italiane. Font: Titillium Web (SIL OFL). Dati generati il {data.pois.generated}.
         </p>

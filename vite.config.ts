@@ -26,7 +26,7 @@ export default defineConfig({
         display: "standalone",
         orientation: "portrait",
         theme_color: "#0b4ea2",
-        background_color: "#f4f3ef",
+        background_color: "#eceef1",
         categories: ["navigation", "travel", "utilities"],
         icons: [
           { src: "icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

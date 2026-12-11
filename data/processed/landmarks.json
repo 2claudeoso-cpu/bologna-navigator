@@ -1,0 +1,586 @@
+{
+ "generated": "2026-12-11",
+ "osmBase": "2026-07-28T02:16:18Z",
+ "attribution": "© OpenStreetMap contributors (ODbL)",
+ "landmarks": [
+  {
+   "id": "lm-way-149899913",
+   "name": "Bologna Centrale",
+   "label": "Fabbricato viaggiatori",
+   "kind": "hall",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.342913,
+    44.505958
+   ],
+   "osm": "way/149899913",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-447910981",
+   "name": "Bologna Centrale Alta Velocità",
+   "label": "Stazione Alta Velocità",
+   "kind": "hall",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.342893,
+    44.507273
+   ],
+   "osm": "way/447910981",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-relation-6650476",
+   "name": "Piazzale Ovest",
+   "label": "Piazzale Ovest",
+   "kind": "square",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.341259,
+    44.505878
+   ],
+   "osm": "relation/6650476",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-447736881",
+   "name": "Piazzale Est",
+   "label": "Piazzale Est",
+   "kind": "square",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.346862,
+    44.505293
+   ],
+   "osm": "way/447736881",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-relation-16864414",
+   "name": "Piazza delle Medaglie d'Oro",
+   "label": "Piazza delle Medaglie d'Oro",
+   "kind": "square",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.34322,
+    44.505404
+   ],
+   "osm": "relation/16864414",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-1171562891",
+   "name": "Galleria 2 Agosto 1980",
+   "label": "Galleria 2 Agosto 1980",
+   "kind": "square",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.343896,
+    44.504529
+   ],
+   "osm": "way/1171562891",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-relation-2030396",
+   "name": "Piazza dei Martiri 1943-1945",
+   "label": "Piazza dei Martiri",
+   "kind": "square",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.339953,
+    44.502169
+   ],
+   "osm": "relation/2030396",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-148750345",
+   "name": "Piazza Liber Paradisus",
+   "label": "Piazza Liber Paradisus",
+   "kind": "square",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.340318,
+    44.50913
+   ],
+   "osm": "way/148750345",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-1390948329",
+   "name": "Via Giacomo Matteotti",
+   "label": "Via Matteotti",
+   "kind": "street",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.345744,
+    44.506021
+   ],
+   "osm": "way/1390948329",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-148808954",
+   "name": "Parcheggio P1",
+   "label": "Parcheggio P1",
+   "kind": "parking",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.348413,
+    44.506379
+   ],
+   "osm": "way/148808954",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-node-4449687705",
+   "name": "Kiss & Ride",
+   "label": "Kiss & Ride",
+   "kind": "parking",
+   "levels": [
+    "K"
+   ],
+   "outdoor": false,
+   "coord": [
+    11.343291,
+    44.506984
+   ],
+   "osm": "node/4449687705",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-148996646",
+   "name": "Nuovo Parcheggio Stazione Multipiano",
+   "label": "Parcheggio Multipiano",
+   "kind": "parking",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.339816,
+    44.5088
+   ],
+   "osm": "way/148996646",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-node-12210808057",
+   "name": "Bologna Centrale P3",
+   "label": "Parcheggio P3",
+   "kind": "parking",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.338396,
+    44.507753
+   ],
+   "osm": "node/12210808057",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-relation-19201185",
+   "name": "Autostazione di Bologna",
+   "label": "Autostazione (bus)",
+   "kind": "transport",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.346364,
+    44.504125
+   ],
+   "osm": "relation/19201185",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-node-1628367568",
+   "name": "Stazione Centrale",
+   "label": "Bus · Stazione Centrale",
+   "kind": "transport",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.343119,
+    44.505651
+   ],
+   "osm": "node/1628367568",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-node-4449722184",
+   "name": "Carracci Stazione AV",
+   "label": "Bus · Carracci Stazione AV",
+   "kind": "transport",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.344584,
+    44.507115
+   ],
+   "osm": "node/4449722184",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-1396968787",
+   "name": "ExDynamo - la Velostazione di Bologna",
+   "label": "Velostazione Dynamo",
+   "kind": "transport",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.345613,
+    44.503504
+   ],
+   "osm": "way/1396968787",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-relation-2009756",
+   "name": "Torre A",
+   "label": "Torre A",
+   "kind": "landmark",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.339986,
+    44.510095
+   ],
+   "osm": "relation/2009756",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-148997604",
+   "name": "Torre B",
+   "label": "Torre B",
+   "kind": "landmark",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.33972,
+    44.509709
+   ],
+   "osm": "way/148997604",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-148997330",
+   "name": "Torre C",
+   "label": "Torre C",
+   "kind": "landmark",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.339814,
+    44.509259
+   ],
+   "osm": "way/148997330",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-1173756093",
+   "name": "Porta Galliera",
+   "label": "Porta Galliera",
+   "kind": "landmark",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.344752,
+    44.504068
+   ],
+   "osm": "way/1173756093",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-848907411",
+   "name": "Chiesa del Sacro Cuore di Gesù",
+   "label": "Chiesa del Sacro Cuore",
+   "kind": "landmark",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.34683,
+    44.507884
+   ],
+   "osm": "way/848907411",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lm-way-148747987",
+   "name": "Zanhotel Europa",
+   "label": "Zanhotel Europa",
+   "kind": "landmark",
+   "levels": [
+    "L0"
+   ],
+   "outdoor": true,
+   "coord": [
+    11.339552,
+    44.504912
+   ],
+   "osm": "way/148747987",
+   "existence": "secondary",
+   "position": "derived",
+   "sources": [
+    "osm"
+   ]
+  }
+ ],
+ "station": {
+  "buildings": [
+   "relation/2020096",
+   "relation/2020100",
+   "relation/2020104",
+   "way/1233796556",
+   "way/149899620",
+   "way/149899646",
+   "way/149899780",
+   "way/149899858",
+   "way/149899913",
+   "way/149899970",
+   "way/149900014",
+   "way/149900093",
+   "way/149900230",
+   "way/149900345",
+   "way/149900414",
+   "way/149900438",
+   "way/447910981",
+   "way/448003974"
+  ],
+  "envelope": [
+   [
+    11.336649,
+    44.506574
+   ],
+   [
+    11.336673,
+    44.506511
+   ],
+   [
+    11.336738,
+    44.506465
+   ],
+   [
+    11.341274,
+    44.505435
+   ],
+   [
+    11.341362,
+    44.505418
+   ],
+   [
+    11.342307,
+    44.505272
+   ],
+   [
+    11.342553,
+    44.505239
+   ],
+   [
+    11.350954,
+    44.504534
+   ],
+   [
+    11.351042,
+    44.504551
+   ],
+   [
+    11.351107,
+    44.504597
+   ],
+   [
+    11.35112,
+    44.504628
+   ],
+   [
+    11.351144,
+    44.504691
+   ],
+   [
+    11.35112,
+    44.504754
+   ],
+   [
+    11.351056,
+    44.5048
+   ],
+   [
+    11.346246,
+    44.507334
+   ],
+   [
+    11.346158,
+    44.507351
+   ],
+   [
+    11.342249,
+    44.507528
+   ],
+   [
+    11.337755,
+    44.507372
+   ],
+   [
+    11.337667,
+    44.507355
+   ],
+   [
+    11.33675,
+    44.506717
+   ],
+   [
+    11.336686,
+    44.506671
+   ],
+   [
+    11.336662,
+    44.506608
+   ],
+   [
+    11.336649,
+    44.506574
+   ]
+  ],
+  "derivation": "involucro convesso di banchine (railway=platform) ed edifici building=train_station OSM, margine 14 m",
+  "existence": "secondary",
+  "position": "approximate"
+ }
+}
