@@ -1,16 +1,34 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
-import type { Level } from "../data/schema";
-import type { AppData } from "../data/load";
+import type { Graph, Level } from "../data/schema";
+import { loadGraph, type AppData } from "../data/load";
+import { Router, type Route } from "../routing/router";
+import { buildInstructions, type Instruction, type LevelInfo } from "../routing/instructions";
+import { buildIndex, type SearchItem } from "../search/search";
 
 export type Tab = "map" | "search" | "routes" | "favorites";
+
+/** Estremo di un percorso: sempre un nodo del grafo. */
+export interface Endpoint {
+  nodeId: string;
+  label: string;
+  level: Level;
+  /** POI o impianto di origine, se scelto da lista */
+  ref?: string;
+}
 
 export interface UiState {
   tab: Tab;
   level: Level;
   mode3d: boolean;
   selectedPoiId: string | null;
-  /** incrementato per chiedere alla mappa di tornare alla vista iniziale */
   resetViewTick: number;
+  from: Endpoint | null;
+  to: Endpoint | null;
+  avoidStairs: boolean;
+  /** scelta di un estremo toccando la mappa */
+  pick: "from" | "to" | null;
+  travel: boolean;
+  stepIndex: number;
 }
 
 type Action =
@@ -18,12 +36,18 @@ type Action =
   | { type: "level"; level: Level }
   | { type: "toggle3d" }
   | { type: "select"; id: string | null; level?: Level }
-  | { type: "resetView" };
+  | { type: "resetView" }
+  | { type: "endpoint"; which: "from" | "to"; ep: Endpoint | null }
+  | { type: "swap" }
+  | { type: "avoidStairs"; value: boolean }
+  | { type: "pick"; which: "from" | "to" | null }
+  | { type: "travel"; on: boolean }
+  | { type: "step"; index: number };
 
 function reducer(s: UiState, a: Action): UiState {
   switch (a.type) {
     case "tab":
-      return { ...s, tab: a.tab };
+      return { ...s, tab: a.tab, pick: a.tab === "map" ? s.pick : null };
     case "level":
       return { ...s, level: a.level };
     case "toggle3d":
@@ -32,10 +56,40 @@ function reducer(s: UiState, a: Action): UiState {
       return { ...s, selectedPoiId: a.id, level: a.level ?? s.level, tab: a.id ? "map" : s.tab };
     case "resetView":
       return { ...s, resetViewTick: s.resetViewTick + 1, mode3d: false };
+    case "endpoint":
+      return { ...s, [a.which]: a.ep, pick: null, travel: false, stepIndex: 0 };
+    case "swap":
+      return { ...s, from: s.to, to: s.from, travel: false, stepIndex: 0 };
+    case "avoidStairs":
+      return { ...s, avoidStairs: a.value, travel: false, stepIndex: 0 };
+    case "pick":
+      return { ...s, pick: a.which, tab: a.which ? "map" : s.tab, selectedPoiId: null };
+    case "travel":
+      return { ...s, travel: a.on, stepIndex: 0, tab: a.on ? "map" : s.tab, selectedPoiId: null };
+    case "step":
+      return { ...s, stepIndex: a.index };
   }
 }
 
-const initial: UiState = { tab: "map", level: "L0", mode3d: false, selectedPoiId: null, resetViewTick: 0 };
+const initial: UiState = {
+  tab: "map",
+  level: "L0",
+  mode3d: false,
+  selectedPoiId: null,
+  resetViewTick: 0,
+  from: null,
+  to: null,
+  avoidStairs: false,
+  pick: null,
+  travel: false,
+  stepIndex: 0,
+};
+
+export type RouteState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "none"; reason: string }
+  | { status: "ok"; route: Route; instructions: Instruction[] };
 
 interface Ctx {
   state: UiState;
@@ -43,6 +97,11 @@ interface Ctx {
   data: AppData;
   dark: boolean;
   reducedMotion: boolean;
+  graph: Graph | null;
+  router: Router | null;
+  routeState: RouteState;
+  searchIndex: SearchItem[];
+  levelInfo: Record<Level, LevelInfo>;
 }
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -62,7 +121,48 @@ export function AppProvider({ data, children }: { data: AppData; children: React
   const [state, dispatch] = useReducer(reducer, initial);
   const dark = useMedia("(prefers-color-scheme: dark)");
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
-  const value = useMemo(() => ({ state, dispatch, data, dark, reducedMotion }), [state, data, dark, reducedMotion]);
+  const [graph, setGraph] = useState<Graph | null>(null);
+
+  // il grafo serve solo per i percorsi e per scegliere punti sulla mappa: caricato in background
+  useEffect(() => {
+    loadGraph().then(setGraph, (e) => console.error("grafo non caricato", e));
+  }, []);
+
+  const router = useMemo(() => (graph ? new Router(graph) : null), [graph]);
+  const assets = useMemo(() => new Map(data.assets.assets.map((a) => [a.id, a])), [data]);
+  const levelInfo = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(data.levels).map(([k, v]) => [k, { name: v.name, z: v.z, approxZ: v.zSource.startsWith("approssimata") }]),
+      ) as Record<Level, LevelInfo>,
+    [data],
+  );
+  const searchIndex = useMemo(() => buildIndex(data.pois.pois, data.assets.assets), [data]);
+
+  const routeState = useMemo<RouteState>(() => {
+    const { from, to, avoidStairs } = state;
+    if (!from || !to) return { status: "idle" };
+    if (!router) return { status: "loading" };
+    if (from.nodeId === to.nodeId) return { status: "none", reason: "Partenza e arrivo coincidono." };
+    const route = router.route(from.nodeId, to.nodeId, { avoidStairs });
+    if (!route) {
+      const withStairs = avoidStairs ? router.route(from.nodeId, to.nodeId) : null;
+      return {
+        status: "none",
+        reason: avoidStairs
+          ? withStairs
+            ? "Nessun percorso senza scale con i dati attuali. Esiste un percorso con scale o scale mobili: disattiva \"Senza scale\" per vederlo, oppure chiedi assistenza alla Sala Blu."
+            : "Nessun percorso trovato: in questo tratto i collegamenti pedonali non sono ancora mappati."
+          : "Nessun percorso trovato: in questo tratto i collegamenti pedonali non sono ancora mappati.",
+      };
+    }
+    return { status: "ok", route, instructions: buildInstructions(route, { levels: levelInfo, assets, fromLabel: from.label, toLabel: to.label }) };
+  }, [state.from, state.to, state.avoidStairs, router, levelInfo, assets]);
+
+  const value = useMemo(
+    () => ({ state, dispatch, data, dark, reducedMotion, graph, router, routeState, searchIndex, levelInfo }),
+    [state, data, dark, reducedMotion, graph, router, routeState, searchIndex, levelInfo],
+  );
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
 
@@ -70,4 +170,15 @@ export function useApp(): Ctx {
   const c = useContext(AppCtx);
   if (!c) throw new Error("useApp fuori da AppProvider");
   return c;
+}
+
+/** Converte un risultato di ricerca in estremo di percorso (null se senza posizione). */
+export function endpointFromItem(it: SearchItem): Endpoint | null {
+  if (it.kind === "poi") {
+    if (!it.poi?.nodeId) return null;
+    return { nodeId: it.poi.nodeId, label: it.name, level: it.level, ref: it.id };
+  }
+  const a = it.asset!;
+  const osm = a.osm.split("/")[1];
+  return { nodeId: `n${osm}@${a.levels[0]}`, label: a.name, level: a.levels[0]!, ref: it.id };
 }

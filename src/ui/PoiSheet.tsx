@@ -1,4 +1,4 @@
-import { useApp } from "../app/state";
+import { endpointFromItem, useApp } from "../app/state";
 import { catInfo } from "./categories";
 import { ExistenceBadge, PositionBadge } from "./Badges";
 import { IconClose } from "./icons";
@@ -77,9 +77,21 @@ function useSelected(): SheetItem | null {
 }
 
 export function PoiSheet() {
-  const { dispatch, data } = useApp();
+  const { dispatch, data, searchIndex, state } = useApp();
   const item = useSelected();
   if (!item) return null;
+  const go = (which: "from" | "to") => {
+    const it = searchIndex.find((x) => x.id === item.id);
+    let ep = it ? endpointFromItem(it) : null;
+    // impianto aperto su un piano specifico: parto/arrivo a quel piano
+    if (ep && it?.kind === "asset" && it.asset!.levels.includes(state.level)) {
+      ep = { ...ep, nodeId: ep.nodeId.replace(/@\w+$/, `@${state.level}`), level: state.level, label: `${ep.label} (${data.levels[state.level].name})` };
+    }
+    if (!ep) return;
+    dispatch({ type: "endpoint", which, ep });
+    dispatch({ type: "select", id: null });
+    dispatch({ type: "tab", tab: "routes" });
+  };
   const c = catInfo(item.category);
   const srcById = new Map(data.pois.sources.map((s) => [s.id, s]));
   return (
@@ -147,9 +159,18 @@ export function PoiSheet() {
         })}
       </p>
 
-      <button type="button" disabled className="mt-3 h-11 w-full rounded-xl bg-fs/40 text-[16px] font-semibold text-white" title="Disponibile con la navigazione (Fase 4)">
-        Portami qui · in arrivo
-      </button>
+      {item.missing ? (
+        <p className="mt-3 text-[14px] text-ink-2">Senza una posizione mappata non è possibile calcolare un percorso fin qui.</p>
+      ) : (
+        <div className="mt-3 flex gap-2">
+          <button type="button" onClick={() => go("to")} className="h-12 flex-[2] rounded-xl bg-fs text-[16px] font-bold text-white">
+            Portami qui
+          </button>
+          <button type="button" onClick={() => go("from")} className="h-12 flex-1 rounded-xl bg-black/5 text-[15px] font-semibold dark:bg-white/10">
+            Parti da qui
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import type { StyleSpecification, LayerSpecification, Map as MlMap } from "maplibre-gl";
 import type { Level } from "../data/schema";
 import { LEVELS, type LevelData } from "../data/load";
+import { EMPTY_FC, routeLayers } from "./route";
 
 /** Stile MapLibre interamente locale: solo sorgenti GeoJSON, nessuna tile e nessun glyph remoto.
  *  Le etichette sono marker HTML (src/map/markers.ts), quindi lo stile non usa layer "symbol". */
@@ -108,6 +109,7 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
   for (const l of LEVELS) {
     sources[`lvl-${l}`] = { type: "geojson", data: levels[l] as never, attribution: OSM_ATTRIBUTION };
   }
+  sources.route = { type: "geojson", data: EMPTY_FC as never };
   return {
     version: 8,
     name: dark ? "bcn-dark" : "bcn-light",
@@ -116,6 +118,7 @@ export function buildStyle(levels: Record<Level, LevelData>, current: Level, dar
       { id: "bg", type: "background", paint: { "background-color": p.bg } },
       ...contextLayers(p, current),
       ...LEVELS.flatMap((l) => levelLayers(l, p, l === current)),
+      ...routeLayers(dark ? "#3d84e6" : "#0b4ea2", p.approx, dark ? "#0b1d36" : "#ffffff"),
     ],
   };
 }

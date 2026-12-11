@@ -4,23 +4,28 @@ import { loadAppData, type AppData } from "./data/load";
 import { MapView } from "./map/MapView";
 import { PoiSheet } from "./ui/PoiSheet";
 import { MapControls, PendingScreen, SearchBar, TabBar } from "./ui/Shell";
+import { SearchScreen } from "./ui/SearchScreen";
+import { RoutesScreen } from "./ui/RoutesScreen";
+import { PickBanner, TravelMode } from "./ui/TravelMode";
 import { EXISTENCE_LABEL, POSITION_LABEL, ExistenceBadge, PositionBadge } from "./ui/Badges";
 import type { Existence, Position } from "./data/schema";
 
 function Screens() {
-  const { state, data } = useApp();
+  const { state, data, routeState } = useApp();
   return (
     <>
       <MapView />
-      {state.tab === "map" && (
+      {state.tab === "map" && state.travel && <TravelMode />}
+      {state.tab === "map" && !state.travel && (
         <>
-          <SearchBar />
+          {state.pick ? <PickBanner /> : <SearchBar />}
           <MapControls />
-          <PoiSheet />
+          {!state.pick && <PoiSheet />}
+          {!state.pick && routeState.status === "ok" && !state.selectedPoiId && <RouteChip />}
         </>
       )}
-      {state.tab === "search" && <PendingScreen title="Cerca" phase="Fase 4 (ricerca con sinonimi e regole sui binari)" />}
-      {state.tab === "routes" && <PendingScreen title="Percorsi" phase="Fase 4 (navigazione passo passo)" />}
+      {state.tab === "search" && <SearchScreen />}
+      {state.tab === "routes" && <RoutesScreen />}
       {state.tab === "favorites" && (
         <PendingScreen title="Preferiti" phase="Fase 5 (preferiti, binario preferito, cronologia)">
           <h2 className="mt-6 text-[17px] font-bold">Legenda degli stati dei dati</h2>
@@ -39,8 +44,29 @@ function Screens() {
           <p className="mt-4 text-[12px] text-ink-2">{data.pois.attribution}</p>
         </PendingScreen>
       )}
-      <TabBar />
+      {!state.travel && <TabBar />}
     </>
+  );
+}
+
+/** Riepilogo compatto del percorso attivo sopra la tab bar. */
+function RouteChip() {
+  const { routeState, dispatch, state } = useApp();
+  if (routeState.status !== "ok") return null;
+  return (
+    <div className="absolute inset-x-2 z-20" style={{ bottom: "calc(max(env(safe-area-inset-bottom), 8px) + 66px)" }}>
+      <div className="glass flex items-center gap-2 rounded-2xl p-2 pl-4">
+        <button type="button" onClick={() => dispatch({ type: "tab", tab: "routes" })} className="min-w-0 flex-1 text-left">
+          <span className="block truncate text-[15px] font-semibold">→ {state.to?.label}</span>
+          <span className="block text-[13px] text-ink-2">
+            {Math.max(1, Math.round(routeState.route.costS / 60))} min · {Math.round(routeState.route.lengthM)} m{state.avoidStairs ? " · senza scale" : ""}
+          </span>
+        </button>
+        <button type="button" onClick={() => dispatch({ type: "travel", on: true })} className="h-11 rounded-xl bg-fs px-5 text-[16px] font-bold text-white">
+          Avvia
+        </button>
+      </div>
+    </div>
   );
 }
 
