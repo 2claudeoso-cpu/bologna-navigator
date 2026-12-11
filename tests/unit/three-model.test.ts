@@ -16,10 +16,10 @@ const stairs = Stairs3DFile.parse(raw("stairs3d.json")).items;
 
 describe("modello 3D (Three.js)", () => {
   const labels: string[] = [];
-  const model = buildStation(data, stairs, (t) => {
+  const model = buildStation(data, stairs, { zone: () => new THREE.Object3D(), platform: (t) => {
     labels.push(t);
     return new THREE.Object3D();
-  });
+  } });
 
   it("proiezione locale: 1 m a est e a nord dall'origine", () => {
     const [e, n] = en([11.3428 + 1 / 78_000, 44.5063 + 1 / 111_000]);
@@ -48,5 +48,25 @@ describe("modello 3D (Three.js)", () => {
     expect(fromH).toContain("K");
     expect(fromH).toContain("AV");
     for (const k of model.links) expect(k.group.children.length).toBeGreaterThan(0);
+  });
+
+  it("pensiline solo dalle tettoie OSM dentro la stazione", () => {
+    expect(data.landmarks.station.roofs.length).toBeGreaterThan(0);
+  });
+});
+
+describe("scale 3D", () => {
+  it("nessuna rampa sullo stesso piano fuori dalla stazione", () => {
+    const env = data.landmarks.station.envelope;
+    const inside = ([x, y]: [number, number]) => {
+      let c = false;
+      for (let i = 0; i < env.length - 1; i++) {
+        const [x1, y1] = env[i]!;
+        const [x2, y2] = env[i + 1]!;
+        if (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) c = !c;
+      }
+      return c;
+    };
+    for (const s of stairs.filter((x) => x.sameLevel)) expect(s.coords.some((c) => inside(c as [number, number])), s.id).toBe(true);
   });
 });

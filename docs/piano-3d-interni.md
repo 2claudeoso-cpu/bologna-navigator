@@ -150,3 +150,10 @@ Fase 9 (2D leggibile), poi 10 (3D), poi 11A (omino nel modello), poi 11B (foto),
   - cartelli dei binari.
 
   Il piano scelto è pieno, quelli sopra sono quasi trasparenti; sono evidenziati solo i collegamenti che lo toccano. Un tocco su un piano lo seleziona. Percorso e posizione sono in 3D.
+- Fase 10c: ritocchi al 3D.
+  - Tolte 13 rampine della città che cadevano fuori dal confine della stazione (giardini, marciapiedi). Restano le rampe tra piani diversi e quelle dentro la stazione.
+  - L'inquadratura parte più vicina e sul piano scelto; se il punto inquadrato è fuori dal piano, si sposta al suo centro.
+  - I piani sopra quello scelto sono nascosti; un tasto li mostra in trasparenza.
+  - Cartelli dei collegamenti in 3D (gli stessi della mappa: ▲/▼ e piano), nomi degli edifici al piano 0 e dei piani sotto. Hall AV indicata come "area stimata".
+  - Bussola (tocco: nord in alto) e tasto per la vista dall'alto.
+  - Pensiline dalle tettoie OSM (building=roof) dentro la stazione, a 4 m: altezza dichiarata come stima. Pavimenti dei corridoi chiari con contorno.

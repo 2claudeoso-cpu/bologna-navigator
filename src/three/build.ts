@@ -115,6 +115,8 @@ export interface StationModel {
   links: VerticalLink[];
   /** centro di ogni piano (per inquadrarlo) */
   centers: Record<Level, THREE.Vector3>;
+  /** ingombro orizzontale di ogni piano (per tenere l'inquadratura sul piano) */
+  boxes: Record<Level, THREE.Box3>;
 }
 
 function mat(color: number, opts: Partial<THREE.MeshLambertMaterialParameters> = {}) {
@@ -133,7 +135,7 @@ function addBuckets(target: THREE.Group, b: Bucket, materials: Record<string, TH
     mesh.userData.kind = k;
     target.add(mesh);
     if (!collect.includes(m)) collect.push(m);
-    if (pickables && (k === "slab" || k === "platform" || k === "floorPath" || k === "approxFloor")) pickables.push(mesh);
+    if (pickables && (k === "slab" || k === "platform" || k === "floorPath" || k === "approxFloor" || k === "corridor")) pickables.push(mesh);
     if (edgeMat && edgeKinds.has(k)) {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 28), edgeMat);
       target.add(e);
@@ -145,12 +147,19 @@ function addBuckets(target: THREE.Group, b: Bucket, materials: Record<string, TH
  * Costruisce il modello. `labelFor` crea l'etichetta HTML di un binario (CSS2DObject),
  * passata da fuori per non legare questo modulo al renderer delle etichette.
  */
-export function buildStation(data: AppData, stairs: Stair3D[], labelFor: (text: string, suffix?: string) => THREE.Object3D): StationModel {
+export interface LabelMakers {
+  platform: (text: string, suffix?: string) => THREE.Object3D;
+  zone: (text: string, approximate?: boolean) => THREE.Object3D;
+}
+
+export function buildStation(data: AppData, stairs: Stair3D[], makers: LabelMakers): StationModel {
   const root = new THREE.Group();
   const stack = buildStack(data.levels, data.assets.assets); // qui servono solo i vani ascensore
   const stationOsm = new Set(data.landmarks.station.buildings);
+  const roofs = new Set(data.landmarks.station.roofs ?? []);
   const levels = {} as Record<Level, LevelModel>;
   const centers = {} as Record<Level, THREE.Vector3>;
+  const boxes = {} as Record<Level, THREE.Box3>;
 
   for (const l of LEVEL_ORDER) {
     const y = DEPTH_M[l];
@@ -213,6 +222,10 @@ export function buildStation(data: AppData, stairs: Stair3D[], labelFor: (text: 
             const yl = beam([a[0] + nx * 0.6, a[1] + ny * 0.6], [c[0] + nx * 0.6, c[1] + ny * 0.6], 0.12, y + 0.55, y + 0.57);
             if (yl) push(b, "yellow", yl);
           }
+        } else if (kind === "building" && roofs.has(String(f.properties?.osm ?? ""))) {
+          // pensilina (building=roof OSM): lastra sottile a 4 m, la banchina resta visibile sotto
+          const p = prism(rings, y + 4, y + 4.25);
+          if (p) push(b, "canopy", p);
         } else if (kind === "building") {
           const st = stationOsm.has(String(f.properties?.osm ?? ""));
           const p = prism(rings, y, y + (st ? 9 : 6));
@@ -239,8 +252,9 @@ export function buildStation(data: AppData, stairs: Stair3D[], labelFor: (text: 
           line.computeLineDistances();
           group.add(line);
         } else if (kind === "pedestrian-area" || kind === "indoor-corridor" || kind === "indoor-yes" || kind === "indoor-area") {
+          // corridoi e aree pedonali: pavimento chiaro con contorno (si distinguono dai locali)
           const p = prism(rings, y - 0.1, y);
-          if (p) push(b, "slab", p);
+          if (p) push(b, "corridor", p);
         }
       }
     }
@@ -261,11 +275,13 @@ export function buildStation(data: AppData, stairs: Stair3D[], labelFor: (text: 
       building: mat(COLORS.building),
       stationBuilding: mat(COLORS.stationBuilding),
       approxFloor: mat(0xf1e6d6),
+      corridor: mat(0xfbfbfc),
+      canopy: mat(0xb9c6d6, { transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }),
     };
     const edgeMat = new THREE.LineBasicMaterial({ color: COLORS.edge, transparent: true, opacity: 0.55 });
     materials.push(edgeMat, ...extraMats);
     const pickables: THREE.Object3D[] = [];
-    addBuckets(group, b, M, edgeMat, new Set(["platform", "wall", "column", "stationBuilding", "slab"]), materials, pickables);
+    addBuckets(group, b, M, edgeMat, new Set(["platform", "wall", "column", "stationBuilding", "slab", "corridor", "canopy"]), materials, pickables);
 
     // cartelli dei binari (come sulla mappa) sopra le banchine
     const labels: THREE.Object3D[] = [];
@@ -279,14 +295,33 @@ export function buildStation(data: AppData, stairs: Stair3D[], labelFor: (text: 
       const c = k.split(",").map(Number);
       const suffix = names[0]!.match(/(Ovest|Est)$/)?.[1];
       const text = names.map((n) => n.replace(/^Binario /, "").replace(/ (Ovest|Est)$/, "")).join(" ");
-      const o = labelFor(text, suffix);
+      const o = makers.platform(text, suffix);
       o.position.copy(v3(c, y + 2.2));
+      group.add(o);
+      labels.push(o);
+    }
+
+    // nomi delle zone: sul piano 0 gli edifici della stazione (landmarks), sotto il nome del piano
+    if (l === "L0") {
+      for (const lm of data.landmarks.landmarks) {
+        if (lm.kind !== "hall" || !lm.levels.includes("L0")) continue;
+        const o = makers.zone(lm.label);
+        o.position.copy(v3(lm.coord, y + 10));
+        group.add(o);
+        labels.push(o);
+      }
+    } else if (!box.isEmpty()) {
+      const hasEnvelope = data.levels[l].features.some((f) => f.properties?.kind === "hall-envelope");
+      const o = makers.zone(data.levels[l].name + (hasEnvelope ? " (area stimata)" : ""), hasEnvelope);
+      const c = box.getCenter(new THREE.Vector3());
+      o.position.set(c.x, y + 3, box.min.z); // bordo nord (z = −nord), lontano dai cartelli al centro
       group.add(o);
       labels.push(o);
     }
 
     root.add(group);
     levels[l] = { level: l, group, materials, pickables, labels };
+    boxes[l] = box.clone();
     centers[l] = box.isEmpty() ? new THREE.Vector3(0, y, 0) : box.getCenter(new THREE.Vector3()).setY(y);
   }
 
@@ -335,5 +370,5 @@ export function buildStation(data: AppData, stairs: Stair3D[], labelFor: (text: 
   }
   root.add(vertical);
 
-  return { root, levels, vertical, links, centers };
+  return { root, levels, vertical, links, centers, boxes };
 }

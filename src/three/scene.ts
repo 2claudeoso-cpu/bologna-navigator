@@ -2,15 +2,24 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DObject, CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import type { AppData } from "../data/load";
-import type { Level, Stair3D } from "../data/schema";
+import type { Graph, Level, Stair3D } from "../data/schema";
 import type { Instruction } from "../routing/instructions";
 import { DEPTH_M, LEVEL_ORDER } from "../map/stack3d";
+import { connectorsOnLevel } from "../map/connectors";
+import { connectorBox } from "../map/connectorBox";
 import { COLORS, buildStation, v3, type StationModel } from "./build";
 
 export interface SceneApi {
   setLevel(l: Level): void;
   setRoute(ins: Instruction[] | null, active: number | null): void;
   setMe(p: { coord: [number, number]; level: Level } | null): void;
+  setGraph(g: Graph | null): void;
+  /** mostra (in trasparenza) anche i piani sopra quello corrente */
+  setShowAbove(on: boolean): void;
+  /** ruota la vista con il nord in alto */
+  northUp(): void;
+  /** vista dall'alto (pianta) o inclinata */
+  setTopView(on: boolean): void;
   dispose(): void;
 }
 
@@ -21,7 +30,11 @@ export interface SceneOpts {
   bearing: number;
   reducedMotion: boolean;
   onPickLevel: (l: Level) => void;
+  /** direzione della vista in gradi (0 = nord in alto), per la bussola */
+  onHeading: (deg: number) => void;
 }
+
+const TILT = (50 * Math.PI) / 180;
 
 function platLabel(text: string, suffix?: string) {
   const el = document.createElement("div");
@@ -41,32 +54,11 @@ function platLabel(text: string, suffix?: string) {
   return new CSS2DObject(el);
 }
 
-/** Opacità dei piani rispetto a quello corrente: sopra quasi invisibili (si guarda "dentro"), sotto tenui. */
-function styleLevels(model: StationModel, current: Level) {
-  const ci = LEVEL_ORDER.indexOf(current);
-  for (const l of LEVEL_ORDER) {
-    const i = LEVEL_ORDER.indexOf(l);
-    const op = l === current ? 1 : i > ci ? 0.07 : 0.4;
-    for (const m of model.levels[l].materials) {
-      m.transparent = op < 1;
-      m.opacity = m instanceof THREE.LineBasicMaterial ? op * 0.55 : op;
-      m.depthWrite = op === 1;
-      m.needsUpdate = true;
-    }
-    for (const lab of model.levels[l].labels) lab.visible = l === current;
-  }
-  // collegamenti: pieni quelli che toccano il piano corrente, appena accennati gli altri
-  for (const k of model.links) {
-    const on = k.levels.includes(current);
-    for (const m of k.materials) {
-      const base = (m.userData.baseOpacity as number | undefined) ?? 1;
-      const op = on ? base : base * 0.12;
-      m.transparent = op < 1;
-      m.opacity = op;
-      m.depthWrite = op === 1;
-      m.needsUpdate = true;
-    }
-  }
+function zoneLabel(text: string, approximate = false) {
+  const el = document.createElement("div");
+  el.className = `three-zone${approximate ? " approx" : ""}`;
+  el.textContent = text;
+  return new CSS2DObject(el);
 }
 
 export function createScene(container: HTMLElement, data: AppData, stairs: Stair3D[], opts: SceneOpts): SceneApi {
@@ -89,25 +81,31 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   sun.position.set(-120, 200, 80);
   scene.add(sun);
 
-  const model = buildStation(data, stairs, platLabel);
+  const model: StationModel = buildStation(data, stairs, { platform: platLabel, zone: zoneLabel });
   scene.add(model.root);
 
   const camera = new THREE.PerspectiveCamera(45, w() / h(), 0.5, 4000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !opts.reducedMotion;
   controls.dampingFactor = 0.12;
-  controls.minDistance = 8;
+  controls.minDistance = 6;
   controls.maxDistance = 900;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.screenSpacePanning = false;
 
-  // inquadratura iniziale: stesso centro e orientamento della mappa 2D, sul piano corrente
-  const start = v3(opts.center, DEPTH_M[opts.level]);
+  // inquadratura iniziale: stesso centro e orientamento della mappa 2D, vicina al piano corrente
+  // (sul telefono più vicina: lo schermo è stretto)
+  /** Punto da inquadrare su un piano: quello chiesto se cade nel piano, altrimenti il centro del piano. */
+  const onLevel = (p: THREE.Vector3, l: Level) => {
+    const b = model.boxes[l];
+    const inside = !b.isEmpty() && p.x >= b.min.x && p.x <= b.max.x && p.z >= b.min.z && p.z <= b.max.z;
+    return inside ? p.clone().setY(DEPTH_M[l]) : model.centers[l].clone();
+  };
+  const start = onLevel(v3(opts.center, DEPTH_M[opts.level]), opts.level);
   controls.target.copy(start);
-  const az = (opts.bearing * Math.PI) / 180;
-  const dist = 150;
-  const polar = (52 * Math.PI) / 180;
-  camera.position.set(start.x - Math.sin(az) * Math.sin(polar) * dist, start.y + Math.cos(polar) * dist, start.z + Math.cos(az) * Math.sin(polar) * dist);
+  const dist0 = w() < 560 ? 95 : 130;
+  const sph = new THREE.Spherical(dist0, TILT, (opts.bearing * Math.PI) / 180);
+  camera.position.copy(start).add(new THREE.Vector3().setFromSpherical(sph));
   controls.update();
 
   // percorso e posizione
@@ -119,10 +117,54 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   const routeActive = new THREE.MeshLambertMaterial({ color: 0x0b4ea2 });
 
   let current = opts.level;
-  styleLevels(model, current);
+  let showAbove = false;
+  const connLabels = new Map<Level, THREE.Object3D[]>();
+
+  /** Piano corrente pieno; sotto tenui; sopra nascosti (o appena accennati se richiesto). */
+  function styleLevels() {
+    const ci = LEVEL_ORDER.indexOf(current);
+    for (const l of LEVEL_ORDER) {
+      const i = LEVEL_ORDER.indexOf(l);
+      const above = i > ci;
+      model.levels[l].group.visible = !above || showAbove;
+      const op = l === current ? 1 : above ? 0.07 : 0.4;
+      for (const m of model.levels[l].materials) {
+        m.transparent = op < 1 || (m.userData.alwaysTransparent as boolean | undefined) === true;
+        m.opacity = m instanceof THREE.LineBasicMaterial ? op * 0.55 : op * ((m.userData.baseOpacity as number | undefined) ?? 1);
+        m.depthWrite = op === 1 && !m.transparent;
+        m.needsUpdate = true;
+      }
+      for (const lab of [...model.levels[l].labels, ...(connLabels.get(l) ?? [])]) lab.visible = l === current;
+    }
+    // collegamenti: pieni quelli che toccano il piano corrente, accennati quelli sotto, nascosti quelli solo sopra
+    for (const k of model.links) {
+      const on = k.levels.includes(current);
+      const onlyAbove = k.levels.every((l) => LEVEL_ORDER.indexOf(l) > ci);
+      k.group.visible = !onlyAbove || showAbove;
+      for (const m of k.materials) {
+        const base = (m.userData.baseOpacity as number | undefined) ?? 1;
+        const op = on ? base : base * 0.12;
+        m.transparent = op < 1;
+        m.opacity = op;
+        m.depthWrite = op === 1;
+        m.needsUpdate = true;
+      }
+    }
+    dirty = true;
+  }
+
+  // materiali già trasparenti di natura (pensiline): ricordano la loro opacità
+  for (const l of LEVEL_ORDER)
+    for (const m of model.levels[l].materials) {
+      if (m.transparent && !(m instanceof THREE.LineBasicMaterial)) {
+        m.userData.baseOpacity = m.opacity;
+        m.userData.alwaysTransparent = true;
+      }
+    }
 
   let dirty = true;
   let raf = 0;
+  let lastHeading = NaN;
   const loop = () => {
     raf = requestAnimationFrame(loop);
     const moved = controls.update();
@@ -130,9 +172,15 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
       renderer.render(scene, camera);
       labels.render(scene, camera);
       dirty = false;
+      const hd = Math.round(((controls.getAzimuthalAngle() * 180) / Math.PI + 360) % 360);
+      if (hd !== lastHeading) {
+        lastHeading = hd;
+        opts.onHeading(hd);
+      }
     }
   };
   controls.addEventListener("change", () => (dirty = true));
+  styleLevels();
   loop();
 
   const ro = new ResizeObserver(() => {
@@ -153,8 +201,7 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
     const r = el.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-    // si provano prima i piani visibili pieni (corrente), poi gli altri dall'alto
-    const order = [current, ...LEVEL_ORDER.slice().reverse().filter((l) => l !== current)];
+    const order = [current, ...LEVEL_ORDER.slice().reverse().filter((l) => l !== current && model.levels[l].group.visible)];
     for (const l of order) {
       const hit = ray.intersectObjects(model.levels[l].pickables, false)[0];
       if (hit && l !== current) {
@@ -168,24 +215,32 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
   el.addEventListener("pointerup", onUp);
 
   let anim = 0;
-  function glideTo(target: THREE.Vector3) {
+  /** Sposta bersaglio e/o orientamento della camera con un'animazione breve. */
+  function glide(target: THREE.Vector3, to?: { theta?: number; phi?: number; radius?: number }) {
     cancelAnimationFrame(anim);
-    const from = controls.target.clone();
-    const camFrom = camera.position.clone();
-    const delta = target.clone().sub(from);
-    if (opts.reducedMotion) {
-      controls.target.copy(target);
-      camera.position.copy(camFrom.add(delta));
-      dirty = true;
-      return;
+    const fromT = controls.target.clone();
+    const s0 = new THREE.Spherical().setFromVector3(camera.position.clone().sub(fromT));
+    const s1 = s0.clone();
+    if (to?.theta !== undefined) {
+      // via più corta tra i due angoli
+      let d = to.theta - s0.theta;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      s1.theta = s0.theta + d;
     }
+    if (to?.phi !== undefined) s1.phi = to.phi;
+    if (to?.radius !== undefined) s1.radius = to.radius;
+    const apply = (e: number) => {
+      controls.target.lerpVectors(fromT, target, e);
+      const s = new THREE.Spherical(s0.radius + (s1.radius - s0.radius) * e, s0.phi + (s1.phi - s0.phi) * e, s0.theta + (s1.theta - s0.theta) * e);
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));
+      camera.lookAt(controls.target);
+      dirty = true;
+    };
+    if (opts.reducedMotion) return apply(1);
     const t0 = performance.now();
     const step = () => {
       const t = Math.min(1, (performance.now() - t0) / 600);
-      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-      controls.target.copy(from).addScaledVector(delta, e);
-      camera.position.copy(camFrom).addScaledVector(delta, e);
-      dirty = true;
+      apply(t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
       if (t < 1) anim = requestAnimationFrame(step);
     };
     step();
@@ -195,9 +250,37 @@ export function createScene(container: HTMLElement, data: AppData, stairs: Stair
     setLevel(l) {
       if (l === current) return;
       current = l;
-      styleLevels(model, l);
-      // stessa posizione orizzontale, si scende o sale alla quota del piano
-      glideTo(controls.target.clone().setY(DEPTH_M[l]));
+      styleLevels();
+      glide(onLevel(controls.target, l));
+    },
+    setShowAbove(on) {
+      showAbove = on;
+      styleLevels();
+    },
+    northUp() {
+      glide(controls.target.clone(), { theta: 0 });
+    },
+    setTopView(on) {
+      controls.minPolarAngle = 0;
+      glide(controls.target.clone(), { phi: on ? 0.0001 : TILT });
+    },
+    setGraph(g) {
+      for (const [l, list] of connLabels) for (const o of list) model.levels[l].group.remove(o);
+      connLabels.clear();
+      if (!g) return;
+      for (const l of LEVEL_ORDER) {
+        const list: THREE.Object3D[] = [];
+        for (const c of connectorsOnLevel(data, g, l)) {
+          const box = connectorBox(c);
+          box.classList.add("three-conn");
+          const o = new CSS2DObject(box);
+          o.position.copy(v3(c.at, DEPTH_M[l] + 2.6));
+          model.levels[l].group.add(o);
+          list.push(o);
+        }
+        connLabels.set(l, list);
+      }
+      styleLevels();
     },
     setRoute(ins, active) {
       for (const c of routeGroup.children) (c as THREE.Mesh).geometry.dispose();

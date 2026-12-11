@@ -193,8 +193,28 @@ def station_area(els):
                 grown.append((x + ENVELOPE_MARGIN_M * math.cos(a), y + ENVELOPE_MARGIN_M * math.sin(a)))
         ring = [[r6(c) for c in from_m(*q)] for q in convex_hull(grown)]
         ring.append(ring[0])
+    # tettoie (building=roof) con almeno metà dei vertici dentro l'inviluppo: pensiline della stazione
+    roofs = []
+    if ring:
+        poly = [to_m(tuple(c)) for c in ring]
+
+        def in_poly(q):
+            x, y, c = q[0], q[1], False
+            for i in range(len(poly) - 1):
+                (x1, y1), (x2, y2) = poly[i], poly[i + 1]
+                if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                    c = not c
+            return c
+
+        for e in els:
+            if e["type"] != "way" or e.get("tags", {}).get("building") != "roof" or not e.get("geometry"):
+                continue
+            g = [to_m((p["lon"], p["lat"])) for p in e["geometry"]]
+            if sum(in_poly(q) for q in g) * 2 >= len(g):
+                roofs.append(f"way/{e['id']}")
     return {
         "buildings": sorted(buildings),
+        "roofs": sorted(roofs),
         "envelope": ring,
         "derivation": f"involucro convesso di banchine (railway=platform) ed edifici building=train_station OSM, margine {ENVELOPE_MARGIN_M} m",
         "existence": "secondary",

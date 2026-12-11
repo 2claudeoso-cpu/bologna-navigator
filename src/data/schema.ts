@@ -112,6 +112,8 @@ export type Landmark = z.infer<typeof Landmark>;
 /** Area della stazione: edifici building=train_station e inviluppo visivo (derivato, approssimato). */
 export const StationArea = z.object({
   buildings: z.array(z.string()),
+  /** tettoie OSM (building=roof) dentro la stazione: in 3D diventano pensiline sottili */
+  roofs: z.array(z.string()).default([]),
   envelope: z.array(LonLat),
   derivation: z.string(),
   existence: Existence,

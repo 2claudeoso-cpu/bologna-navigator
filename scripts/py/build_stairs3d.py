@@ -14,6 +14,9 @@ Regole (CLAUDE.md), per ogni dato lo stato della sua origine:
     sagoma ci sono più rampe affiancate, ognuna prende la sua parte (taglio a metà strada) → derived;
   - altrimenti valore standard dichiarato → approximate;
 - gradini: tag OSM `step_count` → osm; altrimenti calcolati dal dislivello con alzata 16 cm → approximate.
+Si tengono solo le rampe della stazione: quelle che collegano piani diversi (sottopassaggi, Kiss&Ride,
+hall e binari AV) e quelle sullo stesso piano con almeno un punto dentro il confine della stazione
+(landmarks.json → station.envelope). Le rampine della città nel riquadro OSM (giardini, marciapiedi) restano fuori.
 Il dislivello non è qui: lo calcola l'app dalle quote dei piani (graph.json → levels), con la loro fonte.
 """
 from __future__ import annotations
@@ -26,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data" / "sources" / "osm" / "overpass.json"
 GRAPH = ROOT / "data" / "processed" / "graph.json"
+LANDMARKS = ROOT / "data" / "processed" / "landmarks.json"  # confine della stazione (build_landmarks.py)
 OUT = ROOT / "data" / "processed" / "stairs3d.json"
 
 ORIGIN = (11.3425, 44.5063)
@@ -103,6 +107,8 @@ def main() -> None:
             a, b = nodes[e["from"]], nodes[e["to"]]
             ends.setdefault(e["osmWay"], []).extend([(a["level"], tuple(a["coord"])), (b["level"], tuple(b["coord"]))])
     order = {"AV": 0, "H": 1, "K": 2, "S": 3, "L0": 4}
+    envelope = [xy(*c) for c in json.loads(LANDMARKS.read_text(encoding="utf-8"))["station"]["envelope"]]
+    skipped_city = 0
 
     wells = []
     for el in osm["elements"]:
@@ -138,6 +144,9 @@ def main() -> None:
         same_level = len(levels) < 2
         if same_level and not t.get("step_count"):
             continue  # pochi gradini sullo stesso piano senza conteggio: nulla di misurabile da disegnare
+        if same_level and not any(inside(p, envelope) for p in w["xy"]):
+            skipped_city += 1
+            continue  # rampina della città, fuori dalla stazione
         ll, pts = list(w["ll"]), list(w["xy"])
         # orientamento: dal piano più basso al più alto (se noto), altrimenti secondo incline=up
         if not same_level:
@@ -225,7 +234,7 @@ def main() -> None:
         + "\n",
         encoding="utf-8",
     )
-    print(f"{len(items)} rampe -> {OUT.relative_to(ROOT)}  larghezza: {stats}")
+    print(f"{len(items)} rampe -> {OUT.relative_to(ROOT)}  larghezza: {stats}  escluse (citta'): {skipped_city}")
 
 
 if __name__ == "__main__":
