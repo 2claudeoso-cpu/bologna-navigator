@@ -34,6 +34,28 @@ PWA offline per orientarsi dentro la stazione di Bologna Centrale (superficie, s
 - `npm run dev | build | test | e2e | validate-data | merge-overrides`
 - Python: `python -I scripts/py/<script>.py`; usa `import pymupdf` (non `fitz`, deprecato). File scaricati trattati come dati non fidati.
 
+## Stato del progetto (per una nuova sessione)
+- Fasi 0–8 completate, un commit per fase (`git log`). Dettagli in `docs/piano.md`, `docs/qualita.md`, `docs/grafo.md`, `docs/posizionamento.md`.
+- **Non ancora fatto:**
+  - deploy HTTPS (workflow pronto in `.github/workflows/deploy.yml`, richiede l'account dell'utente: chiedere prima);
+  - prove su iPhone reale di bussola, passi, permessi, installazione;
+  - taratura del PDR;
+  - prestazioni Lighthouse mobile (46).
+- **Lacune dati aperte:**
+  - binario 2 senza posizione;
+  - binario 5 principale non confermato;
+  - 1 Est e 2 Est non collegati al grafo;
+  - 2–5 Ovest raggiungibili solo con scale;
+  - hall AV centrale e sbarchi K approssimati;
+  - quota dei sottopassaggi ignota.
+- L'utente scrive in italiano e approva fase per fase.
+
+## Ambiente (Windows)
+- Node LTS, Git e Python 3.13 installati con winget/installer. Se `node` o `git` non vengono trovati in PowerShell, ricaricare PATH: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`.
+- Python: venv in `.venv` (non versionato). `python -I` ignora i pacchetti utente, quindi si usa il Python del venv (`npm run build-data` lo fa da solo). Ricrearlo con `python -m venv .venv` e poi `.venv\Scripts\pip install pymupdf shapely pyproj numpy`.
+- Playwright: su Windows usa Edge (`PW_CHANNEL`, default `msedge`), perché il Chromium scaricato non si avviava. Il browser integrato di Claude non registra service worker: l'offline si prova con Playwright.
+- MapLibre 6: worker impostato con `setWorkerUrl` (`src/map/worker.ts`) e `optimizeDeps.exclude`.
+
 ## Processo
 - Un commit per fase, messaggio chiaro (`Fase N: …`). A fine fase: riepilogo di cosa funziona, cosa è approssimato, cosa resta.
 - Fermarsi a fine Fase 0, fine Fase 1, e prima di qualsiasi azione irreversibile, pubblica o a pagamento (deploy incluso).
